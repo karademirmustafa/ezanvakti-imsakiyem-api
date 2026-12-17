@@ -150,7 +150,8 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9147/monthly?start
 ---
 **Not:** monthly ve yearly bulunduğu zaman aralığında ki ayı ve yılı alır.(Örn: 16 Mart aylık veri almak istendiğinde, 1-31 Mart arasını verir)
 ## **⚠️ Kullanım Sınırlamaları**  
-- **Rate Limit:** Varsayılan olarak IP başına 5 dakikada 100 istek. HTTP 429 durumunda `Retry-After` süresini bekleyin.
+- **Rate Limit:** Varsayılan olarak IP başına 5 dakikada 100 istek. Sunucu önbelleğinden dönen yanıtlar da kotaya dahildir. HTTP 429 aldığınızda aynı IP'den yeni istek göndermeden önce `Retry-After` başlığındaki saniye kadar bekleyin.
+- Konum listelerini cihazda saklayın, aynı anda yapılan aynı sorguları tek istekte birleştirin. Bir ay için her günü ayrı ayrı sorgulamak yerine `period=monthly` kullanın.
 - **Desteklenen Format:** `application/json`  
 
 ---
@@ -167,7 +168,7 @@ Sunucu kayıtları IP adresi, URL, sorgu parametreleri ve yanıt süresini içer
 |-----------|-----|----------------|
 | 400 | Geçersiz Parametre | Gerekli parametreleri kontrol edin |
 | 404 | Kaynak Bulunamadı | ID değerlerini doğrulayın |
-| 429 | Limit Aşıldı | 5 dakika bekleyip tekrar deneyin |
+| 429 | Limit Aşıldı | `Retry-After` süresini bekleyin |
 | 500 | Sunucu Hatası |  |
 
 ---

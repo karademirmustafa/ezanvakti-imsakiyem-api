@@ -1,7 +1,7 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 import { hideV2Fields } from './v1-compat.plugin';
 
-export interface IState extends Document {
+export interface IState {
   _id: string;
   name: string;
   name_en: string;

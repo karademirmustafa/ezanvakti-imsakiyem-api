@@ -151,7 +151,8 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9147/monthly?start
 **Note:** monthly and yearly return the month and year within the specified time range. (e.g., requesting monthly data for March 16 will return data for March 1-31)
 
 ## **⚠️ Usage Limitations**  
-- **Rate Limit:** 100 requests per IP per 5 minutes by default. For HTTP 429, observe `Retry-After`.
+- **Rate Limit:** 100 requests per IP per 5 minutes by default. Server cache hits count toward this limit. On HTTP 429, wait the number of seconds in `Retry-After` before sending more requests from that IP.
+- Cache location lists on the device and combine identical concurrent requests. Use `period=monthly` instead of sending a request for each day of a month.
 - **Supported Format:** `application/json`  
 
 ---
@@ -167,7 +168,7 @@ Server logs may include IP addresses, URLs, query parameters and timing. Prefer 
 |-----------|------|---------------------|
 | 400 | Invalid Parameter | Check required parameters |
 | 404 | Resource Not Found | Verify ID values |
-| 429 | Limit Exceeded | Wait 5 minutes and try again |
+| 429 | Limit Exceeded | Wait for the interval in `Retry-After` |
 | 500 | Server Error |  |
 
 ---

@@ -1,6 +1,6 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 
-export interface IPrayerTime extends Document {
+export interface IPrayerTime {
   district_id: string;
   date: Date;
   hijri_date: {

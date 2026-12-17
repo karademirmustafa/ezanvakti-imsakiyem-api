@@ -1,6 +1,6 @@
-import { Model, Document } from "mongoose";
+import { Model } from "mongoose";
 
-export abstract class BaseRepository<T extends Document> {
+export abstract class BaseRepository<T extends object> {
   constructor(protected readonly model: Model<T>) {}
 
   async create(data: Partial<T>): Promise<T> {
