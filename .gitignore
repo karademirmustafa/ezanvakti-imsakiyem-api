@@ -38,9 +38,15 @@ Thumbs.db
 
 # Ignore built ts files
 dist/**/*
+src/**/*.js
+/reports/
+open-data/prayer-times/tr-kktc/*.json.partial
 
 # ignore yarn.lock
 yarn.lock
 
+# Claude Code
+CLAUDE.md
+
 # Large JSON data files (exceed GitHub 100MB limit)
-open-data/prayer-times/tr-kktc/prayer-times.*.json
+open-data/prayer-times/tr-kktc/prayer-times.[0-9][0-9][0-9][0-9].json

@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import { hideV2Fields } from './v1-compat.plugin';
 
 export interface IDistrict extends Document {
   _id: string;
@@ -7,7 +8,8 @@ export interface IDistrict extends Document {
   url: string;
   state_id: string;
   country_id: string;
-  coordinates: {
+  location?: { type: "Point"; coordinates: [number, number] };
+  coordinates?: {
     latitude: number;
     longitude: number;
   };
@@ -22,6 +24,19 @@ const DistrictSchema: Schema = new Schema({
   url: { type: String, required: true },
   state_id: { type: String, required: true, ref: 'State', index: true },
   country_id: { type: String, required: true, ref: 'Country', index: true },
+  location: {
+    type: { type: String, enum: ["Point"] },
+    coordinates: { type: [Number], default: undefined },
+  },
+  names: Object,
+  name_search: [String],
+  name_normalized: String,
+  coordinates_confidence: String,
+  admin_region: String,
+  admin_region_code: String,
+  admin_region_names: Object,
+  display_name: String,
+  copied_from: String,
   coordinates: {
     latitude: Number,
     longitude: Number
@@ -35,5 +50,7 @@ const DistrictSchema: Schema = new Schema({
 });
 
 DistrictSchema.index({ name: 'text', name_en: 'text' });
+DistrictSchema.index({ location: '2dsphere' });
+DistrictSchema.plugin(hideV2Fields);
 
 export default mongoose.model<IDistrict>('District', DistrictSchema);

@@ -1,7 +1,13 @@
 {
+  "name": "ezanvakti-imsakiyem-api",
+  "version": "1.1.0",
+  "private": true,
   "scripts": {
     "dev": "nodemon --exec ts-node src/server.ts",
     "build": "tsc",
+    "test": "npm run build && jest --runInBand",
+    "benchmark:local": "node tools/benchmark.cjs",
+    "export:open-data": "node tools/export-open-data.cjs",
     "start": "node dist/server.js",
     "docker:dev": "docker-compose up --build",
     "docker:prod": "docker-compose -f docker-compose.prod.yml up --build"

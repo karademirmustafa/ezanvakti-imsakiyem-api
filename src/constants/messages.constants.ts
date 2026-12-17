@@ -1,5 +1,15 @@
 
 export const MESSAGES = {
+  V2: {
+    INCOMPLETE: "from ve to birlikte verilmelidir.",
+    INVALID_RANGE: "to, from'dan önce olamaz.",
+    TOO_LARGE: (days: number) => `En fazla ${days} günlük aralık istenebilir.`,
+    AMBIGUOUS: "district ile lat/lon birlikte verilemez.",
+    LOCATION: "district ya da lat ve lon verilmelidir.",
+    NO_DISTRICT: (km: number) => `${km} km yarıçapında ilçe bulunamadı.`,
+    NO_TIMES: "Bu aralık için vakit verisi yok.",
+    NEARBY_TIMES: "İstenen aralık için yakındaki ilçelerde vakit verisi yok.",
+  },
   // Validation Messages
   VALIDATION: {
     REQUIRED: 'Bu alan zorunludur.',

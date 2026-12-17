@@ -13,15 +13,12 @@ export function calculateDateRange(period: string, startDateStr?: string) {
       endDate.setDate(startDate.getDate() + 7);
       break;
     case PrayerTimePeriods.MONTHLY:
-      startDate.setDate(1); 
-      endDate.setMonth(startDate.getMonth() + 1);  
-      endDate.setDate(0);  
+      startDate.setTime(moment.tz(startDate, DEFAULT_TIMEZONE).startOf("month").valueOf());
+      endDate.setTime(moment.tz(startDate, DEFAULT_TIMEZONE).endOf("month").valueOf());
       break;
     case PrayerTimePeriods.YEARLY:
-      startDate.setMonth(0);  
-      startDate.setDate(1);  
-      endDate.setFullYear(startDate.getFullYear() + 1);
-      endDate.setDate(0); 
+      startDate.setTime(moment.tz(startDate, DEFAULT_TIMEZONE).startOf("year").valueOf());
+      endDate.setTime(moment.tz(startDate, DEFAULT_TIMEZONE).endOf("year").valueOf());
       break;
     case PrayerTimePeriods.RANGE:
       break;

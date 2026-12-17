@@ -1,0 +1,9 @@
+.env
+.env.*
+.git
+node_modules
+logs
+reports
+dist
+src/**/*.js
+open-data/prayer-times/tr-kktc/prayer-times.[0-9][0-9][0-9][0-9].json*

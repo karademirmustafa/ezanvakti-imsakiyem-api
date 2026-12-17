@@ -1,20 +1,19 @@
 # **Türkiye ve KKTC Namaz Vakitleri Açık Veri Seti**
 ---
-*v1.0.1 | Son güncelleme: 3 Ocak 2026*
+*v1.1.0 | Belge güncellemesi: 17 Aralık 2026*
+
+**2027 namaz vakitleri (Türkiye ve KKTC):** 373.395 kaydın `updated_at` alanına göre veritabanındaki son güncelleme **25 Ekim 2026 saat 20:39:28**. JSON dosyası **17 Aralık 2026 saat 18:55:47** tarihinde oluşturuldu. Saatler Türkiye saatidir (UTC+3). Bunlar Diyanet'in yayım tarihini değil, kendi kayıt ve dışa aktarım tarihlerimizi gösterir.
 
 **Language / Dil:** [🇹🇷 Türkçe](README.md) | [🇬🇧 English](README.en.md)
 ---
 
-Bu veri seti, Türkiye ve Kuzey Kıbrıs Türk Cumhuriyeti'ndeki **880 district** için namaz vakitlerini içermektedir.
+2027 dosyası **1.023 ilçeyi** (Türkiye 1.003, KKTC 20) kapsar. Her ilçe için 365 gün, toplam **373.395 kayıt** vardır. 2026 sürümünde 880 ilçe vardı. Eski yıllarda ilgili yılın dosyasındaki ilçe ID'lerini esas alın.
 
-## **📋 Güncellemeler**
+Türkiye'de 134 ilçenin vakitleri bağlı oldukları merkezle aynıdır. Örneğin Gölbaşı kendi `100008` ID'sini korur. İlçedeki `copied_from` ve günlük kayıttaki `meta.copied_from` Ankara Merkez'i (`9206`) gösterir. Kullanıcıya kaynak merkezin değil, seçilen ilçenin adını gösterin. Varsa `display_name` alanını kullanın (ör. `ANKARA MERKEZ`). Tarih yerel takvim gününü temsil eder. UTC saatini dönüştürerek günü kaydırmayın.
 
-**3 Ocak 2026:**
-- ✅ 2026 yılı namaz vakitleri verileri eklendi
+2027 dosyası: `prayer-times.2027.json` (205.539.663 bayt). Yayımlanan dosyalar için [GitHub Releases](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases) sayfasına bakın.
 
----
-
-## 📚 Hakkında
+SHA-256: `a3a127154916fa2c86dc4264d29e3ab2f2b8beb65f3b5a1f3f2e36235ee16f02`
 
 ## 📁 Dosya Yapısı
 
@@ -22,10 +21,10 @@ Bu veri seti, Türkiye ve Kuzey Kıbrıs Türk Cumhuriyeti'ndeki **880 district*
 prayer-times/tr-kktc/
 ├── prayer-times.2025.json         # 2025 yılı TR-KKTC tüm namaz vakitleri (GitHub Releases'den indirin)
 ├── prayer-times.2026.json         # 2026 yılı TR-KKTC tüm namaz vakitleri (GitHub Releases'den indirin)
+├── prayer-times.2027.json         # 2027 TR-KKTC (GitHub Releases)
 ├── prayer-times.districts.json    # District (İlçe) listesi
 ├── prayer-times.states.json       # State (İl) listesi
-├── prayer-times.countries.json    # Country (Ülke) listesi
-└── README.md
+└── prayer-times.countries.json    # Country (Ülke) listesi
 ```
 
 **📦 Büyük JSON Dosyalarını İndirme:**
@@ -35,39 +34,39 @@ prayer-times/tr-kktc/
 
 ## 📊 Veri Formatları
 
-### 1️⃣ Yıllık Namaz Vakitleri (prayer-times.2025.json, prayer-times.2026.json)
+### 1️⃣ Yıllık Namaz Vakitleri (prayer-times.2027.json)
 
 ```json
 {
   "meta": {
-    "year": 2026,
+    "year": 2027,
     "country": "TR-KKTC",
-    "total_districts": 880,
-    "total_records": 354515,
-    "generated_at": "2026-01-03T..."
+    "total_districts": 1023,
+    "total_records": 373395,
+    "generated_at": "2026-12-17T15:55:47.456Z"
   },
   "data": [
     {
       "district_id": "17914",
-      "date": "2026-01-01T00:00:00.000Z",
+      "date": "2027-01-01T00:00:00.000Z",
       "hijri_date": {
-        "day": 1,
+        "day": 23,
         "month": 7,
         "month_name": "Recep",
         "month_name_en": "Rajab",
-        "year": 1447,
-        "full_date": "1 Recep 1447"
+        "year": 1448,
+        "full_date": "23 Recep 1448"
       },
       "times": {
-        "imsak": "06:15",
-        "gunes": "07:45",
-        "ogle": "12:30",
-        "ikindi": "15:15",
-        "aksam": "17:45",
-        "yatsi": "19:15"
+        "imsak": "05:27",
+        "gunes": "06:51",
+        "ogle": "11:58",
+        "ikindi": "14:35",
+        "aksam": "16:56",
+        "yatsi": "18:15"
       },
       "meta": {
-        "source": "diyanet"
+        "source": "Diyanet İşleri Başkanlığı"
       }
     }
   ]
@@ -134,7 +133,7 @@ prayer-times/tr-kktc/
 const districts = require('./prayer-times.districts.json');
 const states = require('./prayer-times.states.json');
 const countries = require('./prayer-times.countries.json');
-const prayerTimes2026 = require('./prayer-times.2026.json');
+const prayerTimes2027 = require('./prayer-times.2027.json');
 
 // İlçe bilgisini bul
 const district = districts.find(d => d._id === '17914');
@@ -148,20 +147,18 @@ console.log(state.name); // "KUZEY KIBRIS"
 const country = countries.find(c => c._id === district.country_id);
 console.log(country.name); // "KUZEY KIBRIS"
 
-// Bugünkü namaz vakitlerini bul
-const today = new Date().toISOString().split('T')[0];
-const todayPrayer = prayerTimes2026.data.find(
-  p => p.district_id === '17914' && p.date.startsWith(today)
+const selectedDate = '2027-01-01';
+const selectedPrayer = prayerTimes2027.data.find(
+  p => p.district_id === '17914' && p.date.startsWith(selectedDate)
 );
-console.log(todayPrayer.times);
-// { imsak: "06:15", gunes: "07:45", ogle: "12:30", ... }
+console.log(selectedPrayer.times);
+// { imsak: "05:27", gunes: "06:51", ogle: "11:58", ... }
 ```
 
 ### Python
 
 ```python
 import json
-from datetime import datetime
 
 # Referans dosyalarını yükle
 with open('prayer-times.districts.json', 'r', encoding='utf-8') as f:
@@ -173,7 +170,7 @@ with open('prayer-times.states.json', 'r', encoding='utf-8') as f:
 with open('prayer-times.countries.json', 'r', encoding='utf-8') as f:
     countries = json.load(f)
 
-with open('2026.json', 'r', encoding='utf-8') as f:
+with open('prayer-times.2027.json', 'r', encoding='utf-8') as f:
     prayer_times = json.load(f)
 
 # İlçe bilgisi
@@ -188,17 +185,16 @@ print(f"İl: {state['name']}")
 country = next(c for c in countries if c['_id'] == district['country_id'])
 print(f"Ülke: {country['name']}")
 
-# Bugünkü namaz vakti
-today = datetime.now().strftime('%Y-%m-%d')
-today_prayer = next(
+selected_date = '2027-01-01'
+selected_prayer = next(
     p for p in prayer_times['data']
-    if p['district_id'] == '17914' and p['date'].startswith(today)
+    if p['district_id'] == '17914' and p['date'].startswith(selected_date)
 )
-print(today_prayer['times'])
+print(selected_prayer['times'])
 
 # İlişkili veri sorgulama örnekleri
-# İstanbul'daki tüm ilçeleri bul (İstanbul state_id: 34)
-istanbul_state_id = '34'
+# İstanbul'daki tüm ilçeleri bul (İstanbul state_id: 539)
+istanbul_state_id = '539'
 istanbul_districts = [d for d in districts if d['state_id'] == istanbul_state_id]
 print(f"İstanbul'da {len(istanbul_districts)} ilçe var")
 
@@ -211,8 +207,8 @@ print(f"Türkiye'de {len(turkey_states)} il var")
 ### İlişkili Veri Sorgulama
 
 ```javascript
-// İstanbul'daki tüm ilçeleri bul (İstanbul state_id: 34)
-const istanbulStateId = '34';
+// İstanbul'daki tüm ilçeleri bul (İstanbul state_id: 539)
+const istanbulStateId = '539';
 const istanbulDistricts = districts.filter(d => d.state_id === istanbulStateId);
 
 console.log(`İstanbul'da ${istanbulDistricts.length} ilçe var`);
@@ -248,10 +244,10 @@ Prayer Times (Namaz Vakitleri)
 
 - **Toplam Ülke:** 2
 - **Toplam İl:** 82
-- **Toplam İlçe:** 880
-- **Yıllar:** 2025, 2026
+- **Toplam İlçe:** 1.023
+- **Yıllar:** 2025, 2026, 2027
 - **Veri Kaynağı:** Diyanet İşleri Başkanlığı
-- **Son Güncelleme:** 3 Ocak 2026
+- **2027 vakitlerinin son güncellemesi:** 25 Ekim 2026
 
 
 ## **İletişim**

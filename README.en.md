@@ -1,6 +1,8 @@
 # **Prayer Times İmsakiyem API Documentation**
 ---
-*v1.0.1 | Last updated: January 3, 2026*
+*v1.1.0 | Documentation updated: December 17, 2026*
+
+**2027 prayer times (Türkiye and Northern Cyprus):** last database update on October 25, 2026 at 20:39:28 (UTC+3), based on `updated_at` across all 373,395 records. JSON exported on December 17, 2026 at 18:55:47 (UTC+3). These dates describe our database and export, not the date of publication by Diyanet.
 
 **Language / Dil:** [🇹🇷 Türkçe](README.md) | [🇬🇧 English](README.en.md)
 ---
@@ -50,6 +52,28 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9220/yearly" \
     - Tel Aviv → Yafa
 
 ---
+
+## API v2: locations and times
+
+Use `lang=tr|en|ar` or `Accept-Language` (default: Turkish). The response includes `success`, `data` and `meta`. For errors, read `error.code`. The request ID is in the `X-Request-ID` header.
+
+| GET | Result |
+| --- | --- |
+| `/api/v2/locations/countries` | Countries |
+| `/api/v2/locations/countries/{id}` | Country and regions |
+| `/api/v2/locations/districts?countryId=2&stateId=506&page=1&limit=50` | Districts, up to 500 per page |
+| `/api/v2/locations/districts/100008` | Gölbaşı, Ankara |
+| `/api/v2/locations/search?q=yuksekova&country=2` | District search |
+| `/api/v2/locations/nearest?lat=37.54627&lon=44.25827` | Nearest districts |
+| `/api/v2/times?district=100008&date=2027-01-01` | Times by district ID |
+| `/api/v2/times?lat=37.54627&lon=44.25827&period=monthly&date=2027-01-01` | Monthly times by coordinates |
+| `/api/v2/times/next?district=9206` | Current and next prayer |
+
+Use either `district` or both `lat` and `lon`. Coordinates select a nearby district, not an exact administrative boundary. Check `location.match.distance_km`. The default search radius is 50 km (`radius_km`: 1 to 500). Store the selected district ID for later requests.
+
+For `times`, choose `period=daily|weekly|monthly|yearly` with an optional `date=YYYY-MM-DD`, or specify both `from` and `to` (inclusive, at most 366 days). The default is the district's local day. The response lists available dates only. No records: HTTP 404, `NO_TIMES_FOR_RANGE`. Use `location.label` for display. Gölbaşı retains ID `100008` while `source.center_district_id` points to Ankara Merkez (`9206`).
+
+The [2027 Türkiye and KKTC dataset](open-data/prayer-times/README.en.md) covers 1,023 districts and 373,395 daily records.
 
 ## **API Endpoints**  
 
@@ -127,17 +151,14 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9147/monthly?start
 **Note:** monthly and yearly return the month and year within the specified time range. (e.g., requesting monthly data for March 16 will return data for March 1-31)
 
 ## **⚠️ Usage Limitations**  
-- **Rate Limit:** 100 requests / 5 minutes  
+- **Rate Limit:** 100 requests per IP per 5 minutes by default. For HTTP 429, observe `Retry-After`.
 - **Supported Format:** `application/json`  
 
 ---
 
 ### **Logging Policy**  
 
-**Important Notes:**  
-- All IP addresses are anonymized in compliance with GDPR  
-- Performance metrics are used for server optimization  
-- Logs are automatically deleted after 14 days  
+Server logs may include IP addresses, URLs, query parameters and timing. Prefer district IDs over repeatedly sending precise coordinates.
 
 ---
 
@@ -156,7 +177,7 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9147/monthly?start
  [Swagger Documentation](https://ezanvakti.imsakiyem.com/api-docs)  
  [Swagger JSON Documentation](https://ezanvakti.imsakiyem.com/api-docs/json)  
  [Postman Collection](https://raw.githubusercontent.com/karademirmustafa/ezanvakti-imsakiyem-api/refs/heads/main/postman/ezanvakti-imsakiyem.postman_collection.json)  
- [Open Data Set](open-data/prayer-times/README.md) - JSON format prayer times data for Türkiye and KKTC ([v1.0.0 Release](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/tag/v1.0.0))  
+ [Open Data Set](open-data/prayer-times/README.en.md) - JSON format prayer times data for Türkiye and KKTC ([GitHub Releases](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases))
 
 ## 📝 License
 This project is licensed under the GNU General Public License v3.0 (GPL-3.0). You may use, modify, and distribute this software. However:
@@ -183,17 +204,14 @@ You can contact us through the following channels for errors, suggestions, reque
 
 
 
-## **Planned Features**  
-  1. **Geographic Coordinate Support**  
-   - Latitude/Longitude based location queries  
-   - Precise geographic region detection  
-   - Latitude/Longitude based prayer times data
-  2. **Multi-language Response**  
-   - Language parameter (`lang=tr/en`) support  
-   - Fully separated English/Turkish field names  
- 3. **Ramadan and special times integration**
-4. **Sun, moon and qibla data**
-5. **Real-time notifications via WebSocket**
-6. **Mobile SDKs (Android/iOS)**
-7. **Prayer times data by calculation methods**
+## Local preview
+
+Additional hierarchy and prayer-time shortcuts such as `GET /api/v2/districts/9206/prayer-times/week` use camelCase fields. These are separate from the public v2 routes above.
+
+## **Planned Features**
+1. **Ramadan and special times integration**
+2. **Sun, moon and qibla data**
+3. **Real-time notifications via WebSocket**
+4. **Mobile SDKs (Android/iOS)**
+5. **Prayer times data by calculation methods**
 

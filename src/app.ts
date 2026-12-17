@@ -50,7 +50,7 @@ server.setConfig((app) => {
 
   app.get("/api-docs/json", (req, res) => {
     res.setHeader("Content-Type", "application/json");
-    res.json(swaggerSpec);
+    res.send(JSON.stringify(swaggerSpec));
   });
   app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
   

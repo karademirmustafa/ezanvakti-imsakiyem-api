@@ -201,7 +201,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ADANA MERKEZ"
   },
   {
     "_id": "9147",
@@ -405,7 +406,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ADIYAMAN MERKEZ"
   },
   {
     "_id": "9159",
@@ -558,7 +560,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "AFYONKARAHİSAR MERKEZ"
   },
   {
     "_id": "9168",
@@ -864,7 +867,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "AĞRI MERKEZ"
   },
   {
     "_id": "9186",
@@ -1000,7 +1004,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "AKSARAY MERKEZ"
   },
   {
     "_id": "9194",
@@ -1119,7 +1124,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "AMASYA MERKEZ"
   },
   {
     "_id": "9199",
@@ -1255,7 +1261,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ANKARA MERKEZ"
   },
   {
     "_id": "9207",
@@ -1578,7 +1585,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ANTALYA MERKEZ"
   },
   {
     "_id": "9226",
@@ -1799,7 +1807,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ARDAHAN MERKEZ"
   },
   {
     "_id": "9239",
@@ -1935,7 +1944,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ARTVİN MERKEZ"
   },
   {
     "_id": "9247",
@@ -2054,7 +2064,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "AYDIN MERKEZ"
   },
   {
     "_id": "9253",
@@ -2360,7 +2371,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "BALIKESİR MERKEZ"
   },
   {
     "_id": "9271",
@@ -2666,7 +2678,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "BARTIN MERKEZ"
   },
   {
     "_id": "9286",
@@ -2717,7 +2730,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "BATMAN MERKEZ"
   },
   {
     "_id": "9289",
@@ -2836,7 +2850,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "BAYBURT MERKEZ"
   },
   {
     "_id": "9296",
@@ -2870,7 +2885,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "BİLECİK MERKEZ"
   },
   {
     "_id": "9298",
@@ -3023,7 +3039,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "BİNGÖL MERKEZ"
   },
   {
     "_id": "9304",
@@ -3159,7 +3176,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "BİTLİS MERKEZ"
   },
   {
     "_id": "17887",
@@ -3244,7 +3262,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "BOLU MERKEZ"
   },
   {
     "_id": "9316",
@@ -3448,7 +3467,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "BURDUR MERKEZ"
   },
   {
     "_id": "9328",
@@ -3584,7 +3604,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "BURSA MERKEZ"
   },
   {
     "_id": "9336",
@@ -3907,7 +3928,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ÇANAKKALE MERKEZ"
   },
   {
     "_id": "17882",
@@ -4043,7 +4065,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ÇANKIRI MERKEZ"
   },
   {
     "_id": "9360",
@@ -4230,7 +4253,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ÇORUM MERKEZ"
   },
   {
     "_id": "9371",
@@ -4604,7 +4628,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "DENİZLİ MERKEZ"
   },
   {
     "_id": "9381",
@@ -4808,7 +4833,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "DİYARBAKIR MERKEZ"
   },
   {
     "_id": "9403",
@@ -5012,7 +5038,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "DÜZCE MERKEZ"
   },
   {
     "_id": "9415",
@@ -5097,7 +5124,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "EDİRNE MERKEZ"
   },
   {
     "_id": "9420",
@@ -5318,7 +5346,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ELAZIĞ MERKEZ"
   },
   {
     "_id": "9433",
@@ -5454,7 +5483,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ERZİNCAN MERKEZ"
   },
   {
     "_id": "9441",
@@ -5641,7 +5671,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ERZURUM MERKEZ"
   },
   {
     "_id": "9452",
@@ -5964,7 +5995,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ESKİŞEHİR MERKEZ"
   },
   {
     "_id": "9471",
@@ -6151,7 +6183,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "GAZİANTEP MERKEZ"
   },
   {
     "_id": "9480",
@@ -6270,7 +6303,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "GÜMÜŞHANE MERKEZ"
   },
   {
     "_id": "16746",
@@ -6406,7 +6440,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "HAKKARİ MERKEZ"
   },
   {
     "_id": "9508",
@@ -6559,7 +6594,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "HATAY MERKEZ"
   },
   {
     "_id": "9516",
@@ -6712,7 +6748,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "IĞDIR MERKEZ"
   },
   {
     "_id": "9523",
@@ -6848,7 +6885,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ISPARTA MERKEZ"
   },
   {
     "_id": "9529",
@@ -7120,7 +7158,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "İSTANBUL MERKEZ"
   },
   {
     "_id": "9542",
@@ -7443,7 +7482,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "İZMİR MERKEZ"
   },
   {
     "_id": "9561",
@@ -7800,7 +7840,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "GİRESUN MERKEZ"
   },
   {
     "_id": "9495",
@@ -8038,7 +8079,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "KAHRAMANMARAŞ MERKEZ"
   },
   {
     "_id": "9578",
@@ -8140,7 +8182,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "KARABÜK MERKEZ"
   },
   {
     "_id": "9582",
@@ -8242,7 +8285,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "KARAMAN MERKEZ"
   },
   {
     "_id": "9588",
@@ -8361,7 +8405,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "KARS MERKEZ"
   },
   {
     "_id": "9595",
@@ -8650,7 +8695,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "KASTAMONU MERKEZ"
   },
   {
     "_id": "9610",
@@ -8854,7 +8900,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "KAYSERİ MERKEZ"
   },
   {
     "_id": "9621",
@@ -9007,7 +9054,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "KİLİS MERKEZ"
   },
   {
     "_id": "9630",
@@ -9143,7 +9191,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "KIRIKKALE MERKEZ"
   },
   {
     "_id": "9636",
@@ -9211,7 +9260,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "KIRKLARELİ MERKEZ"
   },
   {
     "_id": "9639",
@@ -9364,7 +9414,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "KIRŞEHİR MERKEZ"
   },
   {
     "_id": "9647",
@@ -9517,7 +9568,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "KOCAELİ MERKEZ"
   },
   {
     "_id": "9655",
@@ -9925,7 +9977,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "KONYA MERKEZ"
   },
   {
     "_id": "9677",
@@ -10231,7 +10284,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "KÜTAHYA MERKEZ"
   },
   {
     "_id": "9690",
@@ -10469,7 +10523,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "MALATYA MERKEZ"
   },
   {
     "_id": "9704",
@@ -10690,7 +10745,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "MANİSA MERKEZ"
   },
   {
     "_id": "9717",
@@ -10860,7 +10916,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "MARDİN MERKEZ"
   },
   {
     "_id": "9727",
@@ -11064,7 +11121,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "MERSİN MERKEZ"
   },
   {
     "_id": "9738",
@@ -11251,7 +11309,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "MUĞLA MERKEZ"
   },
   {
     "_id": "9748",
@@ -11404,7 +11463,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "MUŞ MERKEZ"
   },
   {
     "_id": "9756",
@@ -11506,7 +11566,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "NEVŞEHİR MERKEZ"
   },
   {
     "_id": "9761",
@@ -11608,7 +11669,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "NİĞDE MERKEZ"
   },
   {
     "_id": "9767",
@@ -11880,7 +11942,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ORDU MERKEZ"
   },
   {
     "_id": "9783",
@@ -11982,7 +12045,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "OSMANİYE MERKEZ"
   },
   {
     "_id": "9789",
@@ -12169,7 +12233,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "RİZE MERKEZ"
   },
   {
     "_id": "9800",
@@ -12305,7 +12370,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "SAKARYA MERKEZ"
   },
   {
     "_id": "9808",
@@ -12526,7 +12592,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "SAMSUN MERKEZ"
   },
   {
     "_id": "9820",
@@ -12730,7 +12797,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ŞANLIURFA MERKEZ"
   },
   {
     "_id": "9832",
@@ -12866,7 +12934,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "SİİRT MERKEZ"
   },
   {
     "_id": "17888",
@@ -13019,7 +13088,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "SİNOP MERKEZ"
   },
   {
     "_id": "9848",
@@ -13138,7 +13208,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "ŞIRNAK MERKEZ"
   },
   {
     "_id": "9855",
@@ -13376,7 +13447,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "SİVAS MERKEZ"
   },
   {
     "_id": "9869",
@@ -13614,7 +13686,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "TEKİRDAĞ MERKEZ"
   },
   {
     "_id": "9880",
@@ -13767,7 +13840,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "TOKAT MERKEZ"
   },
   {
     "_id": "9888",
@@ -14073,7 +14147,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "TRABZON MERKEZ"
   },
   {
     "_id": "9906",
@@ -14226,7 +14301,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "TUNCELİ MERKEZ"
   },
   {
     "_id": "9915",
@@ -14328,7 +14404,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "UŞAK MERKEZ"
   },
   {
     "_id": "9920",
@@ -14532,7 +14609,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "VAN MERKEZ"
   },
   {
     "_id": "9931",
@@ -14617,7 +14695,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "YALOVA MERKEZ"
   },
   {
     "_id": "9936",
@@ -14855,7 +14934,8 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
-    }
+    },
+    "display_name": "YOZGAT MERKEZ"
   },
   {
     "_id": "9950",
@@ -14957,6 +15037,2572 @@
     },
     "updated_at": {
       "$date": "2026-01-03T10:49:30.681Z"
+    },
+    "display_name": "ZONGULDAK MERKEZ"
+  },
+  {
+    "_id": "100001",
+    "name": "SARIÇAM",
+    "name_en": "SARIÇAM",
+    "url": "/tr-TR/9146/adana-icin-namaz-vakti",
+    "state_id": "500",
+    "country_id": "2",
+    "copied_from": "9146",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
     }
+  },
+  {
+    "_id": "100002",
+    "name": "SEYHAN",
+    "name_en": "SEYHAN",
+    "url": "/tr-TR/9146/adana-icin-namaz-vakti",
+    "state_id": "500",
+    "country_id": "2",
+    "copied_from": "9146",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100003",
+    "name": "YÜREĞİR",
+    "name_en": "YÜREĞİR",
+    "url": "/tr-TR/9146/adana-icin-namaz-vakti",
+    "state_id": "500",
+    "country_id": "2",
+    "copied_from": "9146",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100004",
+    "name": "ÇUKUROVA",
+    "name_en": "ÇUKUROVA",
+    "url": "/tr-TR/9146/adana-icin-namaz-vakti",
+    "state_id": "500",
+    "country_id": "2",
+    "copied_from": "9146",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100005",
+    "name": "HAMUR",
+    "name_en": "HAMUR",
+    "url": "/tr-TR/9185/agri-icin-namaz-vakti",
+    "state_id": "503",
+    "country_id": "2",
+    "copied_from": "9185",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100006",
+    "name": "ALTINDAĞ",
+    "name_en": "ALTINDAĞ",
+    "url": "/tr-TR/9206/ankara-icin-namaz-vakti",
+    "state_id": "506",
+    "country_id": "2",
+    "copied_from": "9206",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100007",
+    "name": "ETİMESGUT",
+    "name_en": "ETİMESGUT",
+    "url": "/tr-TR/9206/ankara-icin-namaz-vakti",
+    "state_id": "506",
+    "country_id": "2",
+    "copied_from": "9206",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100008",
+    "name": "GÖLBAŞI",
+    "name_en": "GÖLBAŞI",
+    "url": "/tr-TR/9206/ankara-icin-namaz-vakti",
+    "state_id": "506",
+    "country_id": "2",
+    "copied_from": "9206",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100009",
+    "name": "KEÇİÖREN",
+    "name_en": "KEÇİÖREN",
+    "url": "/tr-TR/9206/ankara-icin-namaz-vakti",
+    "state_id": "506",
+    "country_id": "2",
+    "copied_from": "9206",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100010",
+    "name": "MAMAK",
+    "name_en": "MAMAK",
+    "url": "/tr-TR/9206/ankara-icin-namaz-vakti",
+    "state_id": "506",
+    "country_id": "2",
+    "copied_from": "9206",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100011",
+    "name": "PURSAKLAR",
+    "name_en": "PURSAKLAR",
+    "url": "/tr-TR/9206/ankara-icin-namaz-vakti",
+    "state_id": "506",
+    "country_id": "2",
+    "copied_from": "9206",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100012",
+    "name": "SİNCAN",
+    "name_en": "SİNCAN",
+    "url": "/tr-TR/9206/ankara-icin-namaz-vakti",
+    "state_id": "506",
+    "country_id": "2",
+    "copied_from": "9206",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100013",
+    "name": "YENİMAHALLE",
+    "name_en": "YENİMAHALLE",
+    "url": "/tr-TR/9206/ankara-icin-namaz-vakti",
+    "state_id": "506",
+    "country_id": "2",
+    "copied_from": "9206",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100014",
+    "name": "ÇANKAYA",
+    "name_en": "ÇANKAYA",
+    "url": "/tr-TR/9206/ankara-icin-namaz-vakti",
+    "state_id": "506",
+    "country_id": "2",
+    "copied_from": "9206",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100015",
+    "name": "DÖŞEMEALTI",
+    "name_en": "DÖŞEMEALTI",
+    "url": "/tr-TR/9225/antalya-icin-namaz-vakti",
+    "state_id": "507",
+    "country_id": "2",
+    "copied_from": "9225",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100016",
+    "name": "KEPEZ",
+    "name_en": "KEPEZ",
+    "url": "/tr-TR/9225/antalya-icin-namaz-vakti",
+    "state_id": "507",
+    "country_id": "2",
+    "copied_from": "9225",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100017",
+    "name": "KONYAALTI",
+    "name_en": "KONYAALTI",
+    "url": "/tr-TR/9225/antalya-icin-namaz-vakti",
+    "state_id": "507",
+    "country_id": "2",
+    "copied_from": "9225",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100018",
+    "name": "MURATPAŞA",
+    "name_en": "MURATPAŞA",
+    "url": "/tr-TR/9225/antalya-icin-namaz-vakti",
+    "state_id": "507",
+    "country_id": "2",
+    "copied_from": "9225",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100019",
+    "name": "EFELER",
+    "name_en": "EFELER",
+    "url": "/tr-TR/9252/aydin-icin-namaz-vakti",
+    "state_id": "510",
+    "country_id": "2",
+    "copied_from": "9252",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100020",
+    "name": "ALTIEYLÜL",
+    "name_en": "ALTIEYLÜL",
+    "url": "/tr-TR/9270/balikesir-icin-namaz-vakti",
+    "state_id": "511",
+    "country_id": "2",
+    "copied_from": "9270",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100021",
+    "name": "KARESİ",
+    "name_en": "KARESİ",
+    "url": "/tr-TR/9270/balikesir-icin-namaz-vakti",
+    "state_id": "511",
+    "country_id": "2",
+    "copied_from": "9270",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100022",
+    "name": "AMASRA",
+    "name_en": "AMASRA",
+    "url": "/tr-TR/9285/bartin-icin-namaz-vakti",
+    "state_id": "512",
+    "country_id": "2",
+    "copied_from": "9285",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100023",
+    "name": "GENÇ",
+    "name_en": "GENÇ",
+    "url": "/tr-TR/9303/bingol-icin-namaz-vakti",
+    "state_id": "516",
+    "country_id": "2",
+    "copied_from": "9303",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100024",
+    "name": "GÜRSU",
+    "name_en": "GÜRSU",
+    "url": "/tr-TR/9335/bursa-icin-namaz-vakti",
+    "state_id": "520",
+    "country_id": "2",
+    "copied_from": "9335",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100025",
+    "name": "NİLÜFER",
+    "name_en": "NİLÜFER",
+    "url": "/tr-TR/9335/bursa-icin-namaz-vakti",
+    "state_id": "520",
+    "country_id": "2",
+    "copied_from": "9335",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100026",
+    "name": "OSMANGAZİ",
+    "name_en": "OSMANGAZİ",
+    "url": "/tr-TR/9335/bursa-icin-namaz-vakti",
+    "state_id": "520",
+    "country_id": "2",
+    "copied_from": "9335",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100027",
+    "name": "YILDIRIM",
+    "name_en": "YILDIRIM",
+    "url": "/tr-TR/9335/bursa-icin-namaz-vakti",
+    "state_id": "520",
+    "country_id": "2",
+    "copied_from": "9335",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100028",
+    "name": "ECEABAT",
+    "name_en": "ECEABAT",
+    "url": "/tr-TR/9352/canakkale-icin-namaz-vakti",
+    "state_id": "521",
+    "country_id": "2",
+    "copied_from": "9352",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100029",
+    "name": "ELDİVAN",
+    "name_en": "ELDİVAN",
+    "url": "/tr-TR/9359/cankiri-icin-namaz-vakti",
+    "state_id": "522",
+    "country_id": "2",
+    "copied_from": "9359",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100030",
+    "name": "KORGUN",
+    "name_en": "KORGUN",
+    "url": "/tr-TR/9359/cankiri-icin-namaz-vakti",
+    "state_id": "522",
+    "country_id": "2",
+    "copied_from": "9359",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100031",
+    "name": "MERKEZEFENDİ",
+    "name_en": "MERKEZEFENDİ",
+    "url": "/tr-TR/9392/denizli-icin-namaz-vakti",
+    "state_id": "524",
+    "country_id": "2",
+    "copied_from": "9392",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100032",
+    "name": "PAMUKKALE",
+    "name_en": "PAMUKKALE",
+    "url": "/tr-TR/9392/denizli-icin-namaz-vakti",
+    "state_id": "524",
+    "country_id": "2",
+    "copied_from": "9392",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100033",
+    "name": "BAĞLAR",
+    "name_en": "BAĞLAR",
+    "url": "/tr-TR/9402/diyarbakir-icin-namaz-vakti",
+    "state_id": "525",
+    "country_id": "2",
+    "copied_from": "9402",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100034",
+    "name": "KAYAPINAR",
+    "name_en": "KAYAPINAR",
+    "url": "/tr-TR/9402/diyarbakir-icin-namaz-vakti",
+    "state_id": "525",
+    "country_id": "2",
+    "copied_from": "9402",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100035",
+    "name": "SUR",
+    "name_en": "SUR",
+    "url": "/tr-TR/9402/diyarbakir-icin-namaz-vakti",
+    "state_id": "525",
+    "country_id": "2",
+    "copied_from": "9402",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100036",
+    "name": "YENİŞEHİR",
+    "name_en": "YENİŞEHİR",
+    "url": "/tr-TR/9402/diyarbakir-icin-namaz-vakti",
+    "state_id": "525",
+    "country_id": "2",
+    "copied_from": "9402",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100037",
+    "name": "PALANDÖKEN",
+    "name_en": "PALANDÖKEN",
+    "url": "/tr-TR/9451/erzurum-icin-namaz-vakti",
+    "state_id": "530",
+    "country_id": "2",
+    "copied_from": "9451",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100038",
+    "name": "YAKUTİYE",
+    "name_en": "YAKUTİYE",
+    "url": "/tr-TR/9451/erzurum-icin-namaz-vakti",
+    "state_id": "530",
+    "country_id": "2",
+    "copied_from": "9451",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100039",
+    "name": "ODUNPAZARI",
+    "name_en": "ODUNPAZARI",
+    "url": "/tr-TR/9470/eskisehir-icin-namaz-vakti",
+    "state_id": "531",
+    "country_id": "2",
+    "copied_from": "9470",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100040",
+    "name": "TEPEBAŞI",
+    "name_en": "TEPEBAŞI",
+    "url": "/tr-TR/9470/eskisehir-icin-namaz-vakti",
+    "state_id": "531",
+    "country_id": "2",
+    "copied_from": "9470",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100041",
+    "name": "ŞAHİNBEY",
+    "name_en": "ŞAHİNBEY",
+    "url": "/tr-TR/9479/gaziantep-icin-namaz-vakti",
+    "state_id": "532",
+    "country_id": "2",
+    "copied_from": "9479",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100042",
+    "name": "ŞEHİTKAMİL",
+    "name_en": "ŞEHİTKAMİL",
+    "url": "/tr-TR/9479/gaziantep-icin-namaz-vakti",
+    "state_id": "532",
+    "country_id": "2",
+    "copied_from": "9479",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100043",
+    "name": "ANTAKYA",
+    "name_en": "ANTAKYA",
+    "url": "/tr-TR/20089/hatay-icin-namaz-vakti",
+    "state_id": "536",
+    "country_id": "2",
+    "copied_from": "20089",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100044",
+    "name": "DEFNE",
+    "name_en": "DEFNE",
+    "url": "/tr-TR/20089/hatay-icin-namaz-vakti",
+    "state_id": "536",
+    "country_id": "2",
+    "copied_from": "20089",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100045",
+    "name": "ADALAR",
+    "name_en": "ADALAR",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100046",
+    "name": "ATAŞEHİR",
+    "name_en": "ATAŞEHİR",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100047",
+    "name": "BAHÇELİEVLER",
+    "name_en": "BAHÇELİEVLER",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100048",
+    "name": "BAKIRKÖY",
+    "name_en": "BAKIRKÖY",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100049",
+    "name": "BAYRAMPAŞA",
+    "name_en": "BAYRAMPAŞA",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100050",
+    "name": "BAĞCILAR",
+    "name_en": "BAĞCILAR",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100051",
+    "name": "BEYKOZ",
+    "name_en": "BEYKOZ",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100052",
+    "name": "BEYOĞLU",
+    "name_en": "BEYOĞLU",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100053",
+    "name": "BEŞİKTAŞ",
+    "name_en": "BEŞİKTAŞ",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100054",
+    "name": "ESENLER",
+    "name_en": "ESENLER",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100055",
+    "name": "EYÜPSULTAN",
+    "name_en": "EYÜPSULTAN",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100056",
+    "name": "FATİH",
+    "name_en": "FATİH",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100057",
+    "name": "GAZİOSMANPAŞA",
+    "name_en": "GAZİOSMANPAŞA",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100058",
+    "name": "GÜNGÖREN",
+    "name_en": "GÜNGÖREN",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100059",
+    "name": "KADIKÖY",
+    "name_en": "KADIKÖY",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100060",
+    "name": "KÂĞITHANE",
+    "name_en": "KÂĞITHANE",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100061",
+    "name": "SARIYER",
+    "name_en": "SARIYER",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100062",
+    "name": "ZEYTİNBURNU",
+    "name_en": "ZEYTİNBURNU",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100063",
+    "name": "ÜMRANİYE",
+    "name_en": "ÜMRANİYE",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100064",
+    "name": "ÜSKÜDAR",
+    "name_en": "ÜSKÜDAR",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100065",
+    "name": "ŞİŞLİ",
+    "name_en": "ŞİŞLİ",
+    "url": "/tr-TR/9541/istanbul-icin-namaz-vakti",
+    "state_id": "539",
+    "country_id": "2",
+    "copied_from": "9541",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100066",
+    "name": "BALÇOVA",
+    "name_en": "BALÇOVA",
+    "url": "/tr-TR/9560/izmir-icin-namaz-vakti",
+    "state_id": "540",
+    "country_id": "2",
+    "copied_from": "9560",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100067",
+    "name": "BAYRAKLI",
+    "name_en": "BAYRAKLI",
+    "url": "/tr-TR/9560/izmir-icin-namaz-vakti",
+    "state_id": "540",
+    "country_id": "2",
+    "copied_from": "9560",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100068",
+    "name": "BORNOVA",
+    "name_en": "BORNOVA",
+    "url": "/tr-TR/9560/izmir-icin-namaz-vakti",
+    "state_id": "540",
+    "country_id": "2",
+    "copied_from": "9560",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100069",
+    "name": "BUCA",
+    "name_en": "BUCA",
+    "url": "/tr-TR/9560/izmir-icin-namaz-vakti",
+    "state_id": "540",
+    "country_id": "2",
+    "copied_from": "9560",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100070",
+    "name": "GAZİEMİR",
+    "name_en": "GAZİEMİR",
+    "url": "/tr-TR/9560/izmir-icin-namaz-vakti",
+    "state_id": "540",
+    "country_id": "2",
+    "copied_from": "9560",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100071",
+    "name": "KARABAĞLAR",
+    "name_en": "KARABAĞLAR",
+    "url": "/tr-TR/9560/izmir-icin-namaz-vakti",
+    "state_id": "540",
+    "country_id": "2",
+    "copied_from": "9560",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100072",
+    "name": "KARŞIYAKA",
+    "name_en": "KARŞIYAKA",
+    "url": "/tr-TR/9560/izmir-icin-namaz-vakti",
+    "state_id": "540",
+    "country_id": "2",
+    "copied_from": "9560",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100073",
+    "name": "KONAK",
+    "name_en": "KONAK",
+    "url": "/tr-TR/9560/izmir-icin-namaz-vakti",
+    "state_id": "540",
+    "country_id": "2",
+    "copied_from": "9560",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100074",
+    "name": "NARLIDERE",
+    "name_en": "NARLIDERE",
+    "url": "/tr-TR/9560/izmir-icin-namaz-vakti",
+    "state_id": "540",
+    "country_id": "2",
+    "copied_from": "9560",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100075",
+    "name": "ÇİĞLİ",
+    "name_en": "ÇİĞLİ",
+    "url": "/tr-TR/9560/izmir-icin-namaz-vakti",
+    "state_id": "540",
+    "country_id": "2",
+    "copied_from": "9560",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100076",
+    "name": "DULKADİROĞLU",
+    "name_en": "DULKADİROĞLU",
+    "url": "/tr-TR/9577/kahramanmaras-icin-namaz-vakti",
+    "state_id": "541",
+    "country_id": "2",
+    "copied_from": "9577",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100077",
+    "name": "ONİKİŞUBAT",
+    "name_en": "ONİKİŞUBAT",
+    "url": "/tr-TR/9577/kahramanmaras-icin-namaz-vakti",
+    "state_id": "541",
+    "country_id": "2",
+    "copied_from": "9577",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100078",
+    "name": "SAFRANBOLU",
+    "name_en": "SAFRANBOLU",
+    "url": "/tr-TR/9581/karabuk-icin-namaz-vakti",
+    "state_id": "542",
+    "country_id": "2",
+    "copied_from": "9581",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100079",
+    "name": "HACILAR",
+    "name_en": "HACILAR",
+    "url": "/tr-TR/9620/kayseri-icin-namaz-vakti",
+    "state_id": "546",
+    "country_id": "2",
+    "copied_from": "9620",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100080",
+    "name": "KOCASİNAN",
+    "name_en": "KOCASİNAN",
+    "url": "/tr-TR/9620/kayseri-icin-namaz-vakti",
+    "state_id": "546",
+    "country_id": "2",
+    "copied_from": "9620",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100081",
+    "name": "MELİKGAZİ",
+    "name_en": "MELİKGAZİ",
+    "url": "/tr-TR/9620/kayseri-icin-namaz-vakti",
+    "state_id": "546",
+    "country_id": "2",
+    "copied_from": "9620",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100082",
+    "name": "TALAS",
+    "name_en": "TALAS",
+    "url": "/tr-TR/9620/kayseri-icin-namaz-vakti",
+    "state_id": "546",
+    "country_id": "2",
+    "copied_from": "9620",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100083",
+    "name": "BAHŞILI",
+    "name_en": "BAHŞILI",
+    "url": "/tr-TR/9635/kirikkale-icin-namaz-vakti",
+    "state_id": "548",
+    "country_id": "2",
+    "copied_from": "9635",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100084",
+    "name": "YAHŞİHAN",
+    "name_en": "YAHŞİHAN",
+    "url": "/tr-TR/9635/kirikkale-icin-namaz-vakti",
+    "state_id": "548",
+    "country_id": "2",
+    "copied_from": "9635",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100085",
+    "name": "KOFÇAZ",
+    "name_en": "KOFÇAZ",
+    "url": "/tr-TR/9638/kirklareli-icin-namaz-vakti",
+    "state_id": "549",
+    "country_id": "2",
+    "copied_from": "9638",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100086",
+    "name": "BOZTEPE",
+    "name_en": "BOZTEPE",
+    "url": "/tr-TR/9646/kirsehir-icin-namaz-vakti",
+    "state_id": "550",
+    "country_id": "2",
+    "copied_from": "9646",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100087",
+    "name": "BAŞİSKELE",
+    "name_en": "BAŞİSKELE",
+    "url": "/tr-TR/9654/kocaeli-icin-namaz-vakti",
+    "state_id": "551",
+    "country_id": "2",
+    "copied_from": "9654",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100088",
+    "name": "DERİNCE",
+    "name_en": "DERİNCE",
+    "url": "/tr-TR/9654/kocaeli-icin-namaz-vakti",
+    "state_id": "551",
+    "country_id": "2",
+    "copied_from": "9654",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100089",
+    "name": "GÖLCÜK",
+    "name_en": "GÖLCÜK",
+    "url": "/tr-TR/9654/kocaeli-icin-namaz-vakti",
+    "state_id": "551",
+    "country_id": "2",
+    "copied_from": "9654",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100090",
+    "name": "İZMİT",
+    "name_en": "İZMİT",
+    "url": "/tr-TR/9654/kocaeli-icin-namaz-vakti",
+    "state_id": "551",
+    "country_id": "2",
+    "copied_from": "9654",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100091",
+    "name": "BATTALGAZİ",
+    "name_en": "BATTALGAZİ",
+    "url": "/tr-TR/9703/malatya-icin-namaz-vakti",
+    "state_id": "554",
+    "country_id": "2",
+    "copied_from": "9703",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100092",
+    "name": "YUNUSEMRE",
+    "name_en": "YUNUSEMRE",
+    "url": "/tr-TR/9716/manisa-icin-namaz-vakti",
+    "state_id": "555",
+    "country_id": "2",
+    "copied_from": "9716",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100093",
+    "name": "ŞEHZADELER",
+    "name_en": "ŞEHZADELER",
+    "url": "/tr-TR/9716/manisa-icin-namaz-vakti",
+    "state_id": "555",
+    "country_id": "2",
+    "copied_from": "9716",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100094",
+    "name": "ARTUKLU",
+    "name_en": "ARTUKLU",
+    "url": "/tr-TR/9726/mardin-icin-namaz-vakti",
+    "state_id": "556",
+    "country_id": "2",
+    "copied_from": "9726",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100095",
+    "name": "YEŞİLLİ",
+    "name_en": "YEŞİLLİ",
+    "url": "/tr-TR/9726/mardin-icin-namaz-vakti",
+    "state_id": "556",
+    "country_id": "2",
+    "copied_from": "9726",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100096",
+    "name": "AKDENİZ",
+    "name_en": "AKDENİZ",
+    "url": "/tr-TR/9737/mersin-icin-namaz-vakti",
+    "state_id": "557",
+    "country_id": "2",
+    "copied_from": "9737",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100097",
+    "name": "MEZİTLİ",
+    "name_en": "MEZİTLİ",
+    "url": "/tr-TR/9737/mersin-icin-namaz-vakti",
+    "state_id": "557",
+    "country_id": "2",
+    "copied_from": "9737",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100098",
+    "name": "TOROSLAR",
+    "name_en": "TOROSLAR",
+    "url": "/tr-TR/9737/mersin-icin-namaz-vakti",
+    "state_id": "557",
+    "country_id": "2",
+    "copied_from": "9737",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100099",
+    "name": "YENİŞEHİR",
+    "name_en": "YENİŞEHİR",
+    "url": "/tr-TR/9737/mersin-icin-namaz-vakti",
+    "state_id": "557",
+    "country_id": "2",
+    "copied_from": "9737",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100100",
+    "name": "KAVAKLIDERE",
+    "name_en": "KAVAKLIDERE",
+    "url": "/tr-TR/9747/mugla-icin-namaz-vakti",
+    "state_id": "558",
+    "country_id": "2",
+    "copied_from": "9747",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100101",
+    "name": "MENTEŞE",
+    "name_en": "MENTEŞE",
+    "url": "/tr-TR/9747/mugla-icin-namaz-vakti",
+    "state_id": "558",
+    "country_id": "2",
+    "copied_from": "9747",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100102",
+    "name": "DERİNKUYU",
+    "name_en": "DERİNKUYU",
+    "url": "/tr-TR/9760/nevsehir-icin-namaz-vakti",
+    "state_id": "560",
+    "country_id": "2",
+    "copied_from": "9760",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100103",
+    "name": "GÜLŞEHİR",
+    "name_en": "GÜLŞEHİR",
+    "url": "/tr-TR/9760/nevsehir-icin-namaz-vakti",
+    "state_id": "560",
+    "country_id": "2",
+    "copied_from": "9760",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100104",
+    "name": "ALTINORDU",
+    "name_en": "ALTINORDU",
+    "url": "/tr-TR/9782/ordu-icin-namaz-vakti",
+    "state_id": "562",
+    "country_id": "2",
+    "copied_from": "9782",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100105",
+    "name": "KABADÜZ",
+    "name_en": "KABADÜZ",
+    "url": "/tr-TR/9782/ordu-icin-namaz-vakti",
+    "state_id": "562",
+    "country_id": "2",
+    "copied_from": "9782",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100106",
+    "name": "PERŞEMBE",
+    "name_en": "PERŞEMBE",
+    "url": "/tr-TR/9782/ordu-icin-namaz-vakti",
+    "state_id": "562",
+    "country_id": "2",
+    "copied_from": "9782",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100107",
+    "name": "ULUBEY",
+    "name_en": "ULUBEY",
+    "url": "/tr-TR/9782/ordu-icin-namaz-vakti",
+    "state_id": "562",
+    "country_id": "2",
+    "copied_from": "9782",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100108",
+    "name": "DEREPAZARI",
+    "name_en": "DEREPAZARI",
+    "url": "/tr-TR/9799/rize-icin-namaz-vakti",
+    "state_id": "564",
+    "country_id": "2",
+    "copied_from": "9799",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100109",
+    "name": "GÜNEYSU",
+    "name_en": "GÜNEYSU",
+    "url": "/tr-TR/9799/rize-icin-namaz-vakti",
+    "state_id": "564",
+    "country_id": "2",
+    "copied_from": "9799",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100110",
+    "name": "KALKANDERE",
+    "name_en": "KALKANDERE",
+    "url": "/tr-TR/9799/rize-icin-namaz-vakti",
+    "state_id": "564",
+    "country_id": "2",
+    "copied_from": "9799",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100111",
+    "name": "ADAPAZARI",
+    "name_en": "ADAPAZARI",
+    "url": "/tr-TR/9807/sakarya-icin-namaz-vakti",
+    "state_id": "565",
+    "country_id": "2",
+    "copied_from": "9807",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100112",
+    "name": "ARİFİYE",
+    "name_en": "ARİFİYE",
+    "url": "/tr-TR/9807/sakarya-icin-namaz-vakti",
+    "state_id": "565",
+    "country_id": "2",
+    "copied_from": "9807",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100113",
+    "name": "ERENLER",
+    "name_en": "ERENLER",
+    "url": "/tr-TR/9807/sakarya-icin-namaz-vakti",
+    "state_id": "565",
+    "country_id": "2",
+    "copied_from": "9807",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100114",
+    "name": "FERİZLİ",
+    "name_en": "FERİZLİ",
+    "url": "/tr-TR/9807/sakarya-icin-namaz-vakti",
+    "state_id": "565",
+    "country_id": "2",
+    "copied_from": "9807",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100115",
+    "name": "KARAPÜRÇEK",
+    "name_en": "KARAPÜRÇEK",
+    "url": "/tr-TR/9807/sakarya-icin-namaz-vakti",
+    "state_id": "565",
+    "country_id": "2",
+    "copied_from": "9807",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100116",
+    "name": "SAPANCA",
+    "name_en": "SAPANCA",
+    "url": "/tr-TR/9807/sakarya-icin-namaz-vakti",
+    "state_id": "565",
+    "country_id": "2",
+    "copied_from": "9807",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100117",
+    "name": "SERDİVAN",
+    "name_en": "SERDİVAN",
+    "url": "/tr-TR/9807/sakarya-icin-namaz-vakti",
+    "state_id": "565",
+    "country_id": "2",
+    "copied_from": "9807",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100118",
+    "name": "SÖĞÜTLÜ",
+    "name_en": "SÖĞÜTLÜ",
+    "url": "/tr-TR/9807/sakarya-icin-namaz-vakti",
+    "state_id": "565",
+    "country_id": "2",
+    "copied_from": "9807",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100119",
+    "name": "CANİK",
+    "name_en": "CANİK",
+    "url": "/tr-TR/9819/samsun-icin-namaz-vakti",
+    "state_id": "566",
+    "country_id": "2",
+    "copied_from": "9819",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100120",
+    "name": "İLKADIM",
+    "name_en": "İLKADIM",
+    "url": "/tr-TR/9819/samsun-icin-namaz-vakti",
+    "state_id": "566",
+    "country_id": "2",
+    "copied_from": "9819",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100121",
+    "name": "EYYÜBİYE",
+    "name_en": "EYYÜBİYE",
+    "url": "/tr-TR/9831/sanliurfa-icin-namaz-vakti",
+    "state_id": "567",
+    "country_id": "2",
+    "copied_from": "9831",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100122",
+    "name": "HALİLİYE",
+    "name_en": "HALİLİYE",
+    "url": "/tr-TR/9831/sanliurfa-icin-namaz-vakti",
+    "state_id": "567",
+    "country_id": "2",
+    "copied_from": "9831",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100123",
+    "name": "KARAKÖPRÜ",
+    "name_en": "KARAKÖPRÜ",
+    "url": "/tr-TR/9831/sanliurfa-icin-namaz-vakti",
+    "state_id": "567",
+    "country_id": "2",
+    "copied_from": "9831",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100124",
+    "name": "TİLLO",
+    "name_en": "TİLLO",
+    "url": "/tr-TR/9839/siirt-icin-namaz-vakti",
+    "state_id": "568",
+    "country_id": "2",
+    "copied_from": "9839",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100125",
+    "name": "MURATLI",
+    "name_en": "MURATLI",
+    "url": "/tr-TR/9879/tekirdag-icin-namaz-vakti",
+    "state_id": "572",
+    "country_id": "2",
+    "copied_from": "9879",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100126",
+    "name": "SÜLEYMANPAŞA",
+    "name_en": "SÜLEYMANPAŞA",
+    "url": "/tr-TR/9879/tekirdag-icin-namaz-vakti",
+    "state_id": "572",
+    "country_id": "2",
+    "copied_from": "9879",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100127",
+    "name": "MAÇKA",
+    "name_en": "MAÇKA",
+    "url": "/tr-TR/9905/trabzon-icin-namaz-vakti",
+    "state_id": "574",
+    "country_id": "2",
+    "copied_from": "9905",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100128",
+    "name": "ORTAHİSAR",
+    "name_en": "ORTAHİSAR",
+    "url": "/tr-TR/9905/trabzon-icin-namaz-vakti",
+    "state_id": "574",
+    "country_id": "2",
+    "copied_from": "9905",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100129",
+    "name": "MAZGİRT",
+    "name_en": "MAZGİRT",
+    "url": "/tr-TR/9914/tunceli-icin-namaz-vakti",
+    "state_id": "575",
+    "country_id": "2",
+    "copied_from": "9914",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100130",
+    "name": "TUŞBA",
+    "name_en": "TUŞBA",
+    "url": "/tr-TR/9930/van-icin-namaz-vakti",
+    "state_id": "577",
+    "country_id": "2",
+    "copied_from": "9930",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100131",
+    "name": "İPEKYOLU",
+    "name_en": "İPEKYOLU",
+    "url": "/tr-TR/9930/van-icin-namaz-vakti",
+    "state_id": "577",
+    "country_id": "2",
+    "copied_from": "9930",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100132",
+    "name": "ÇİFTLİKKÖY",
+    "name_en": "ÇİFTLİKKÖY",
+    "url": "/tr-TR/9935/yalova-icin-namaz-vakti",
+    "state_id": "578",
+    "country_id": "2",
+    "copied_from": "9935",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100133",
+    "name": "KİLİMLİ",
+    "name_en": "KİLİMLİ",
+    "url": "/tr-TR/9955/zonguldak-icin-namaz-vakti",
+    "state_id": "580",
+    "country_id": "2",
+    "copied_from": "9955",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "100134",
+    "name": "KOZLU",
+    "name_en": "KOZLU",
+    "url": "/tr-TR/9955/zonguldak-icin-namaz-vakti",
+    "state_id": "580",
+    "country_id": "2",
+    "copied_from": "9955",
+    "createdAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:39:28.720Z"
+    }
+  },
+  {
+    "_id": "33416",
+    "country_id": "1",
+    "createdAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "name": "BÜYÜKKONUK",
+    "name_en": "BÜYÜKKONUK",
+    "state_id": "751",
+    "updatedAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "url": "/tr-TR/33416/buyukkonuk-icin-namaz-vakti"
+  },
+  {
+    "_id": "33417",
+    "country_id": "1",
+    "createdAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "name": "GEÇİTKALE",
+    "name_en": "GEÇİTKALE",
+    "state_id": "751",
+    "updatedAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "url": "/tr-TR/33417/gecitkale-icin-namaz-vakti"
+  },
+  {
+    "_id": "33418",
+    "country_id": "1",
+    "createdAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "name": "PAŞAKÖY",
+    "name_en": "PAŞAKÖY",
+    "state_id": "751",
+    "updatedAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "url": "/tr-TR/33418/pasakoy-icin-namaz-vakti"
+  },
+  {
+    "_id": "33419",
+    "country_id": "1",
+    "createdAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "name": "AKINCILAR",
+    "name_en": "AKINCILAR",
+    "state_id": "751",
+    "updatedAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "url": "/tr-TR/33419/akincilar-icin-namaz-vakti"
+  },
+  {
+    "_id": "33420",
+    "country_id": "1",
+    "createdAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "name": "ALAYKÖY",
+    "name_en": "ALAYKÖY",
+    "state_id": "751",
+    "updatedAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "url": "/tr-TR/33420/alaykoy-icin-namaz-vakti"
+  },
+  {
+    "_id": "33421",
+    "country_id": "1",
+    "createdAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "name": "DEĞİRMENLİK",
+    "name_en": "DEĞİRMENLİK",
+    "state_id": "751",
+    "updatedAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "url": "/tr-TR/33421/degirmenlik-icin-namaz-vakti"
+  },
+  {
+    "_id": "33422",
+    "country_id": "1",
+    "createdAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "name": "LAPTA",
+    "name_en": "LAPTA",
+    "state_id": "751",
+    "updatedAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "url": "/tr-TR/33422/lapta-icin-namaz-vakti"
+  },
+  {
+    "_id": "33423",
+    "country_id": "1",
+    "createdAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "name": "TATLISU",
+    "name_en": "TATLISU",
+    "state_id": "751",
+    "updatedAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "url": "/tr-TR/33423/tatlisu-icin-namaz-vakti"
+  },
+  {
+    "_id": "33424",
+    "country_id": "1",
+    "createdAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "name": "BEYARMUDU",
+    "name_en": "BEYARMUDU",
+    "state_id": "751",
+    "updatedAt": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "updated_at": {
+      "$date": "2026-10-25T17:20:15.837Z"
+    },
+    "url": "/tr-TR/33424/beyarmudu-icin-namaz-vakti"
   }
 ]

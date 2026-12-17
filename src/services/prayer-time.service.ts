@@ -45,11 +45,38 @@ async getPrayerTimesBetweenDates(
     startDate: Date,
     endDate: Date
   ): Promise<number> {
-    const filter = {
-      district_id: districtId,
-      date: { $gte: startDate, $lte: endDate },
-    };
-    return this.prayerTimeRepo.countDocuments(filter);
+    const adjustedStartDate = adjustDateToTimezone(startDate);
+    const adjustedEndDate = adjustDateToTimezone(endDate, "Europe/Istanbul", true);
+
+    return this.prayerTimeRepo.countBetweenDates(
+      districtId,
+      adjustedStartDate,
+      adjustedEndDate
+    );
+  }
+
+  // v2: konum populate edilmeden sadece vakit kayıtlarını getirir.
+  async getRawPrayerTimesBetweenDates(
+    districtId: string,
+    startDate: Date,
+    endDate: Date,
+    skip?: number,
+    limit?: number
+  ): Promise<any[]> {
+    const adjustedStartDate = adjustDateToTimezone(startDate);
+    const adjustedEndDate = adjustDateToTimezone(
+      endDate,
+      "Europe/Istanbul",
+      true
+    );
+
+    return this.prayerTimeRepo.findRawBetweenDates(
+      districtId,
+      adjustedStartDate,
+      adjustedEndDate,
+      skip,
+      limit
+    );
   }
   // async getWeeklyPrayerTimes(districtId: string) {
   //   const today = new Date();

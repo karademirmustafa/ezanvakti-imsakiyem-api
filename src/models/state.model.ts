@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import { hideV2Fields } from './v1-compat.plugin';
 
 export interface IState extends Document {
   _id: string;
@@ -20,4 +21,5 @@ const StateSchema: Schema = new Schema({
   versionKey: false 
 });
 
+StateSchema.plugin(hideV2Fields);
 export default mongoose.model<IState>('State', StateSchema);

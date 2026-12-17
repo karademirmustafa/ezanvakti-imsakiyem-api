@@ -1,13 +1,31 @@
 import { redisClient } from "../config/redis.config";
 
-export async function getFromCache(key: string): Promise<string | null> {
+const CACHE_TIMEOUT_MS = 100;
+const RETRY_DELAY_MS = 1000;
+let retryAt = 0;
+
+// isReady does not detect an open but stalled socket. Limit waiting and avoid
+// queueing more commands during a stall. Expiry in the cached payload also
+// prevents late writes from extending the lifetime of a prayer response.
+async function tryCache<T>(execute: () => Promise<T>): Promise<T | null> {
+  if (!redisClient.isReady || Date.now() < retryAt) return null;
+  let timer: NodeJS.Timeout;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("Redis timeout")), CACHE_TIMEOUT_MS);
+  });
   try {
-    const value = await redisClient.get(key);
-    return value;
-  } catch (error) {
-    console.error("Redis getFromCache error:", error);
+    return await Promise.race([execute(), deadline]);
+  } catch (err) {
+    if (Date.now() >= retryAt) console.error("Redis cache:", err.message);
+    retryAt = Date.now() + RETRY_DELAY_MS;
     return null;
+  } finally {
+    clearTimeout(timer);
   }
+}
+
+export async function getFromCache(key: string): Promise<string | null> {
+  return tryCache(() => redisClient.get(key));
 }
 
 export async function setToCache(
@@ -15,17 +33,9 @@ export async function setToCache(
   value: string,
   ttlInSeconds: number = 3600
 ): Promise<void> {
-  try {
-    await redisClient.setEx(key, ttlInSeconds, value);
-  } catch (error) {
-    console.error("Redis setToCache error:", error);
-  }
+  await tryCache(() => redisClient.setEx(key, ttlInSeconds, value));
 }
 
 export async function deleteFromCache(key: string): Promise<void> {
-  try {
-    await redisClient.del(key);
-  } catch (error) {
-    console.error("Redis deleteFromCache error:", error);
-  }
+  await tryCache(() => redisClient.del(key));
 }

@@ -1,4 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import { hideV2Fields } from './v1-compat.plugin';
 
 export interface ICountry extends Document {
   _id: string;
@@ -18,4 +19,5 @@ const CountrySchema: Schema = new Schema({
   versionKey: false 
 });
 
+CountrySchema.plugin(hideV2Fields);
 export default mongoose.model<ICountry>('Country', CountrySchema);

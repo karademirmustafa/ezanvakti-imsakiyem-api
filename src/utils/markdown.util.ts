@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import marked from "marked";
+import { marked } from "marked";
 
 export const renderMarkdown = (filePath: string, lang: string = "tr"): string => {
   try {

@@ -24,6 +24,7 @@ export const requestIdMiddleware = (req: any, res: any, next: any) => {
   };
 
   res.json = function (body: any): any {
+    if (res.locals.compactV2) return originalJson.call(this, body);
     body = {
       ...body,
       requestId: req.id,

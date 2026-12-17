@@ -12,6 +12,9 @@ export function extendResponse() {
       statusCode: number = 200,
       meta: any = {}
     ) {
+      if (res.locals.compactV2) {
+        return this.status(statusCode).json({ success: true, data, meta: { version: "2", ...meta } });
+      }
       this.status(statusCode).json({
         success: true,
         code:statusCode,

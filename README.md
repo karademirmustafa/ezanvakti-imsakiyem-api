@@ -1,6 +1,8 @@
 # **Ezan Vakti İmsakiyem API Dokümantasyonu** 
 ---
-*v1.0.1 | Son güncelleme: 3 Ocak 2026*
+*v1.1.0 | Belge güncellemesi: 17 Aralık 2026*
+
+**2027 namaz vakitleri (Türkiye ve KKTC):** 373.395 kaydın `updated_at` alanına göre veritabanındaki son güncelleme **25 Ekim 2026 saat 20:39:28**. JSON dosyası **17 Aralık 2026 saat 18:55:47** tarihinde oluşturuldu. Saatler Türkiye saatidir (UTC+3). Bunlar Diyanet'in yayım tarihini değil, kendi kayıt ve dışa aktarım tarihlerimizi gösterir.
 
 **Language / Dil:** [🇹🇷 Türkçe](README.md) | [🇬🇧 English](README.en.md)
 ---
@@ -50,6 +52,28 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9220/yearly" \
     - Tel Aviv → Yafa
 
 ---
+
+## API v2: konum ve vakitler
+
+Dil için `lang=tr|en|ar` veya `Accept-Language` kullanın (varsayılan Türkçe). Yanıt `success`, `data` ve `meta` içerir. Hatalarda `error.code` alanına bakın. İstek kimliği `X-Request-ID` başlığındadır.
+
+| GET | Sonuç |
+| --- | --- |
+| `/api/v2/locations/countries` | Ülkeler |
+| `/api/v2/locations/countries/{id}` | Ülke ve bölge bilgisi |
+| `/api/v2/locations/districts?countryId=2&stateId=506&page=1&limit=50` | İlçeler, sayfa başına en çok 500 |
+| `/api/v2/locations/districts/100008` | Gölbaşı, Ankara |
+| `/api/v2/locations/search?q=yuksekova&country=2` | İlçe ara |
+| `/api/v2/locations/nearest?lat=37.54627&lon=44.25827` | En yakın ilçeler |
+| `/api/v2/times?district=100008&date=2027-01-01` | İlçe ID'siyle vakitler |
+| `/api/v2/times?lat=37.54627&lon=44.25827&period=monthly&date=2027-01-01` | Koordinatla aylık vakitler |
+| `/api/v2/times/next?district=9206` | Şu anki ve sıradaki vakit |
+
+Ya `district` ya da birlikte `lat` ve `lon` gönderin. Koordinat sorgusu idari sınır tespiti yapmaz, en yakın ilçeyi arar. `location.match.distance_km` değerini kontrol edin. Varsayılan yarıçap 50 km'dir (`radius_km`: 1-500). Sonraki sorgular için seçilen ilçe ID'sini saklayın.
+
+`times` için `period=daily|weekly|monthly|yearly` ile isteğe bağlı `date=YYYY-MM-DD` veya birlikte `from` ve `to` gönderin (iki uç dahil en fazla 366 gün). Varsayılan tarih ilçenin yerel günüdür. Yalnızca verisi bulunan günler listelenir. Hiç kayıt yoksa HTTP 404 ve `NO_TIMES_FOR_RANGE` döner. Kullanıcıya `location.label` gösterin. Gölbaşı'nın ID'si `100008` olarak kalır, `source.center_district_id` Ankara Merkez'i (`9206`) belirtir.
+
+[2027 Türkiye ve KKTC veri seti](open-data/prayer-times/README.md) 1.023 ilçe ve 373.395 günlük kayıt içerir.
 
 ## **API Endpoint'leri**  
 
@@ -126,7 +150,7 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9147/monthly?start
 ---
 **Not:** monthly ve yearly bulunduğu zaman aralığında ki ayı ve yılı alır.(Örn: 16 Mart aylık veri almak istendiğinde, 1-31 Mart arasını verir)
 ## **⚠️ Kullanım Sınırlamaları**  
-- **Rate Limit:** 100 istek / 5 dakika  
+- **Rate Limit:** Varsayılan olarak IP başına 5 dakikada 100 istek. HTTP 429 durumunda `Retry-After` süresini bekleyin.
 - **Desteklenen Format:** `application/json`  
 
 ---
@@ -134,10 +158,7 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9147/monthly?start
 
 ### **Loglama Politikası**  
 
-**Önemli Notlar:**  
-- Tüm IP adresleri GDPR uyumlu şekilde anonimleştirilir  
-- Performans metrikleri sunucu optimizasyonu için kullanılır  
-- Günlükler otomatik olarak 14 gün sonra silinir  
+Sunucu kayıtları IP adresi, URL, sorgu parametreleri ve yanıt süresini içerebilir. Aynı konumu tekrar sorgularken hassas koordinatlar yerine ilçe ID’sini kullanın.
 
 ---
 
@@ -156,7 +177,7 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9147/monthly?start
  [Swagger Dokümanı](https://ezanvakti.imsakiyem.com/api-docs)  
  [Swagger JSON Dokümanı](https://ezanvakti.imsakiyem.com/api-docs/json)  
  [Postman Koleksiyonu](https://raw.githubusercontent.com/karademirmustafa/ezanvakti-imsakiyem-api/refs/heads/main/postman/ezanvakti-imsakiyem.postman_collection.json)  
- [Açık Veri Seti](open-data/prayer-times/README.md) - Türkiye ve KKTC için JSON formatında namaz vakitleri verileri ([v1.0.0 Release](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/tag/v1.0.0))  
+ [Açık Veri Seti](open-data/prayer-times/README.md) - Türkiye ve KKTC için JSON formatında namaz vakitleri verileri ([GitHub Releases](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases))
 
 ## 📝 Lisans
 Bu proje GNU Genel Kamu Lisansı v3.0 (GPL-3.0) ile lisanslanmıştır. Bu yazılımı kullanabilir, değiştirebilir ve dağıtabilirsiniz. Ancak:
@@ -184,17 +205,44 @@ Hata, öneri, istek ve şikayet ne varsa alttaki iletişim kanallarından ileteb
 
 
 
-## **Ayrıca eklemeyi düşündüğüm özellikler**  
-  1. **Coğrafi Koordinat Desteği**  
-   - Enlem/Boylam bazlı konum sorgulama  
-   - Hassas coğrafi bölge tespiti  
-   - Enlem/Boylam bazlı namaz vakitleri verileri
-  2. **Çok Dilli Response**  
-   - Dil parametresi (`lang=tr/en`) desteği  
-   - Tamamen İngilizce/Türkçe ayrımı yapılmış alan adları  
- 3. **Ramazan ve özel vakitler entegrasyonu**
-4. **Güneş, ay ve kıble verileri**
-5. **Websocket üzerinden gerçek zamanlı bildirimler**
-6. **Mobil SDK'lar (Android/iOS)**
-7. **Hesaplama yöntemlerine göre namaz vakitleri verisi**
+## **🆕 v2 kısayolları (yerel önizleme)**
+
+Yukarıdaki v2 konum ve vakit uçlarından ayrı olan bu kısayollar, daha basit ve keşfedilebilir (RESTful) uçlar ile **çok dilli yanıt** (`?lang=tr|en|ar`, varsayılan `tr`) sunar. Yanıt alanları sadeleştirilmiş camelCase formatındadır ve namaz vakti yanıtlarında konum bilgisi tek seferde döner.
+
+**Konum**
+| Endpoint | Açıklama |
+|----------|----------|
+| `GET /api/v2/countries` | Tüm ülkeler |
+| `GET /api/v2/countries/{countryId}` | Ülke detayı |
+| `GET /api/v2/countries/{countryId}/states` | Ülkenin şehirleri |
+| `GET /api/v2/states/{stateId}` | Şehir detayı |
+| `GET /api/v2/states/{stateId}/districts` | Şehrin ilçeleri |
+| `GET /api/v2/districts/{districtId}` | İlçe detayı (şehir + ülke ile) |
+| `GET /api/v2/search?type=&q=` | Konum arama (`type`: countries/states/districts) |
+
+**Namaz Vakitleri**
+| Endpoint | Açıklama |
+|----------|----------|
+| `GET /api/v2/districts/{districtId}/prayer-times/today` | Bugün |
+| `GET /api/v2/districts/{districtId}/prayer-times/week` | Bugünden itibaren 7 gün |
+| `GET /api/v2/districts/{districtId}/prayer-times/month` | Bu ay |
+| `GET /api/v2/districts/{districtId}/prayer-times/year` | Bu yıl |
+| `GET /api/v2/districts/{districtId}/prayer-times?from=&to=&page=&limit=` | Tarih aralığı |
+
+**Örnek:**
+```bash
+curl -X GET "http://localhost:3000/api/v2/districts/9220/prayer-times/today?lang=en" \
+-H "Accept: application/json"
+```
+
+---
+
+## **🗺️ Yol Haritası**
+- [x] **Çok Dilli Response** — `lang=tr/en/ar` desteği ve sadeleştirilmiş alan adları *(v2 ile geldi)*
+- [x] **Coğrafi koordinat desteği**: enlem ve boylamla ilçe ve namaz vakti sorgulama
+- [ ] **Ramazan ve özel vakitler entegrasyonu**
+- [ ] **Güneş, ay ve kıble verileri**
+- [ ] **Websocket üzerinden gerçek zamanlı bildirimler**
+- [ ] **Mobil SDK'lar (Android/iOS)**
+- [ ] **Hesaplama yöntemlerine göre namaz vakitleri verisi**
 
