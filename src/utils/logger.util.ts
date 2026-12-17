@@ -1,4 +1,3 @@
-// logger.util.ts
 import * as winston from "winston";
 import "winston-daily-rotate-file";
 import { Request, Response } from "express";

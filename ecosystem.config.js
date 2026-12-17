@@ -15,10 +15,10 @@ module.exports = {
       },
       watch: true, 
       max_memory_restart: "20000M", 
-      out_file: "./logs/out.log", // Standart çıkışları loglar
-      error_file: "./logs/error.log", // Hataları loglar
-      merge_logs: true, // Logları birleştirir
-      autorestart: true, // Çökme durumunda otomatik yeniden başlatır
+      out_file: "./logs/out.log",
+      error_file: "./logs/error.log",
+      merge_logs: true,
+      autorestart: true,
     },
   ],
 };

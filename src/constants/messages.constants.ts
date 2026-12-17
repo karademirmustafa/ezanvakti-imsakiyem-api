@@ -10,7 +10,6 @@ export const MESSAGES = {
     NO_TIMES: "Bu aralık için vakit verisi yok.",
     NEARBY_TIMES: "İstenen aralık için yakındaki ilçelerde vakit verisi yok.",
   },
-  // Validation Messages
   VALIDATION: {
     REQUIRED: 'Bu alan zorunludur.',
     STRING_BASE: 'Bu alan bir metin olmalıdır.',
@@ -25,7 +24,6 @@ export const MESSAGES = {
     INVALID_VALUE:'Geçersiz değer girdiniz.'
   },
 
-  // Response Messages
   RESPONSE: {
     SUCCESS: 'İşlem başarıyla tamamlandı.',
     CREATED: 'Kayıt başarıyla oluşturuldu.',
@@ -38,7 +36,6 @@ export const MESSAGES = {
     RATE_LIMIT_EXCEEDED: 'Çok fazla istek gönderdiniz. Lütfen daha sonra tekrar deneyin.',
   },
 
-  // Error Messages
   ERROR: {
     INTERNAL_SERVER_ERROR: 'Sunucu hatası oluştu. Lütfen daha sonra tekrar deneyin.',
     BAD_REQUEST: 'Geçersiz istek. Lütfen girdi bilgilerinizi kontrol edin.',
@@ -51,7 +48,6 @@ export const MESSAGES = {
     NOT_DETAIL:'Ek bilgi verilmemiştir.'
   },
 
-  // Endpoint-Specific Messages
   ENDPOINT: {
     COUNTRY_NOT_FOUND: "Ülke bulunamadı.",
     COUNTRIES_FETCHED: "Ülkeler başarıyla getirildi.",

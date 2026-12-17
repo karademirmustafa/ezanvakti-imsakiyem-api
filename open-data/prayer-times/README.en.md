@@ -11,7 +11,9 @@ The 2027 file covers **1,023 districts** (1,003 in Türkiye and 20 in Northern C
 
 For 134 Turkish districts, the timetable is shared with a city center. For example, Gölbaşı retains its own ID (`100008`). The district's `copied_from` and each row's `meta.copied_from` identify Ankara Merkez (`9206`). Display the district's own name, not the source name. Use `display_name` when present (e.g. `ANKARA MERKEZ`). The date string represents a local calendar day. Do not convert midnight UTC to a different date.
 
-2027 file: `prayer-times.2027.json` (205,539,663 bytes). Check [GitHub Releases](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases) for published files.
+2027 file: [prayer-times.2027.json](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.1.0/prayer-times.2027.json) (205,539,663 bytes).
+
+SHA-256: `a3a127154916fa2c86dc4264d29e3ab2f2b8beb65f3b5a1f3f2e36235ee16f02`
 
 SHA-256: `a3a127154916fa2c86dc4264d29e3ab2f2b8beb65f3b5a1f3f2e36235ee16f02`
 

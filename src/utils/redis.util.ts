@@ -4,9 +4,6 @@ const CACHE_TIMEOUT_MS = 100;
 const RETRY_DELAY_MS = 1000;
 let retryAt = 0;
 
-// isReady does not detect an open but stalled socket. Limit waiting and avoid
-// queueing more commands during a stall. Expiry in the cached payload also
-// prevents late writes from extending the lifetime of a prayer response.
 async function tryCache<T>(execute: () => Promise<T>): Promise<T | null> {
   if (!redisClient.isReady || Date.now() < retryAt) return null;
   let timer: NodeJS.Timeout;

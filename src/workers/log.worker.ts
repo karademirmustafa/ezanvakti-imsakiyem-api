@@ -22,7 +22,6 @@ export class LogWorker {
       return;
     }
 
-    // Log dosyalarını oku
     const files = fs
       .readdirSync(logDir)
       .filter((file) => file.endsWith(".log"));
@@ -65,7 +64,6 @@ export class LogWorker {
       console.log(`İşlendi ve dosya temizlendi: ${file}`);
     }
 
-    // Veritabanına kayıt işlemi
     for (const log of Object.values(allLogs)) {
       await this.logService.createLog(log);
     }

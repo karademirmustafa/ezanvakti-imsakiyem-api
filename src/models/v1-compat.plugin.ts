@@ -1,7 +1,5 @@
 import { Schema } from "mongoose";
 
-// v2 için eklenen alanlar. v1 yanıtları bu alanları içermemeli (geriye uyumluluk);
-// v2 sorguları .setOptions({ v2: true }) ile bu temizliği atlar.
 export const V2_ONLY_FIELDS = [
   "coordinates", "coordinates_confidence", "location", "timezone", "display_name",
   "name_normalized", "name_search", "names", "geonameid", "iso2", "copied_from",

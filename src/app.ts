@@ -25,7 +25,6 @@ import { notFoundMiddleware } from "./middlewares/not-found.middleware";
 import { sanitizeInput } from "./utils/sanitize.util";
 import { LogWorker } from "./workers/log.worker";
 
-// renderMarkdown yardımcı fonksiyonunu import etme
 import { renderMarkdown } from "./utils/markdown.util";
 import path from "path";
 

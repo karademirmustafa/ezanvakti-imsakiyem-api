@@ -67,7 +67,6 @@ export class LocationV2Repository {
     return { state, country };
   }
 
-  // Liste yanıtları için eyalet/ülke adlarını tek seferde (2 sorgu) getirir
   async parentMaps(rows: any[]) {
     const sIds = [...new Set(rows.map((r) => r.state_id))];
     const cIds = [...new Set(rows.map((r) => r.country_id))];

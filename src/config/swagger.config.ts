@@ -1,7 +1,4 @@
-import swaggerJSDoc from "swagger-jsdoc";
-
-const options = {
-  definition: {
+export const swaggerSpec = {
     openapi: "3.0.0",
     info: {
       title: "Ezan Vakti API - İmsakiyem",
@@ -18,10 +15,5 @@ const options = {
         description: "Development server",
       },
     ],
-  },
-  apis: ["./src/docs/*.ts"],
+    ...require("../../src/docs/openapi.json"),
 };
-
-const swaggerSpec = swaggerJSDoc(options);
-
-export { swaggerSpec };

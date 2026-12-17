@@ -32,7 +32,6 @@ export class DistrictRepository extends BaseRepository<IDistrict> {
     return this.model.find({ state_id: stateId }).sort({ name: 1 }).lean();
   }
 
-  // v2: ilçeyi state + country hiyerarşisiyle birlikte getirir.
   async findByIdWithHierarchy(districtId: string) {
     return this.model
       .findById(districtId)

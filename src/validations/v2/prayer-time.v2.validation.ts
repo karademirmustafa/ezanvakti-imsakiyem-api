@@ -17,13 +17,11 @@ const districtIdParam = Joi.object({
 });
 
 export const prayerTimeV2ValidationSchemas = {
-  // today / week / month / year kısayolları: sadece districtId + lang
   scope: {
     params: districtIdParam,
     query: Joi.object({ lang: langField }),
   },
 
-  // tarih aralığı: from & to zorunlu, sayfalama opsiyonel
   range: {
     params: districtIdParam,
     query: Joi.object({

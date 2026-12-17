@@ -1,11 +1,9 @@
-version: '3.8'
-
 services:
   redis:
-    image: redis:7.0
+    image: redis:7-alpine
     restart: always
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     volumes:
       - redis-data:/data
     command: >
@@ -13,7 +11,6 @@ services:
       --appendonly yes
       --maxmemory 1024mb
       --maxmemory-policy allkeys-lru
-      --replica-read-only no
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -21,10 +18,10 @@ services:
       retries: 5
 
   mongo:
-    image: mongo:6.0
+    image: mongo:7.0
     restart: always
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     volumes:
       - mongo-data:/data/db
 

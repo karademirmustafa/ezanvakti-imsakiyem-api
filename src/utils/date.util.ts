@@ -30,16 +30,8 @@ export function calculateDateRange(period: string, startDateStr?: string) {
 }
 
 
-// Türkiye için varsayılan zaman dilimi
 const DEFAULT_TIMEZONE = "Europe/Istanbul";
 
-/**
- * Verilen tarihi belirli bir zaman dilimine çevirir ve günün başlangıç/bitiş saatini ayarlar.
- * @param date - Tarih (string veya Date)
- * @param timezone - Zaman dilimi (opsiyonel, varsayılan Türkiye)
- * @param isEndOfDay - Gün sonu için true, gün başı için false (varsayılan)
- * @returns Ayarlanmış tarih (Date)
- */
 export const adjustDateToTimezone = (
   date: Date | string,
   timezone: string = DEFAULT_TIMEZONE,
@@ -49,7 +41,6 @@ export const adjustDateToTimezone = (
 
   const momentDate = moment.tz(date, timezone);
 
-  // Eğer gün sonu isteniyorsa 23:59:59.999'a ayarlar
   const adjustedDate = isEndOfDay
     ? momentDate.endOf("day").toDate()
     : momentDate.startOf("day").toDate();

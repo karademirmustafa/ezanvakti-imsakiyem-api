@@ -12,7 +12,6 @@ interface ValidationSchema {
 export function validate(schema: ValidationSchema) {
   return (req: Request, res: Response, next: NextFunction) => {
     try {
-      // Params doğrulaması
       if (schema.params) {
         const { error: paramsError, value: paramsValue } = schema.params.validate(
           req.params,
@@ -28,7 +27,6 @@ export function validate(schema: ValidationSchema) {
         req.params = paramsValue;
       }
 
-      // Query doğrulaması
       if (schema.query) {
         const { error: queryError, value: queryValue } = schema.query.validate(
           req.query,
@@ -44,7 +42,6 @@ export function validate(schema: ValidationSchema) {
         req.query = queryValue;
       }
 
-      // Body doğrulaması
       if (schema.body) {
         const { error: bodyError, value: bodyValue } = schema.body.validate(
           req.body,

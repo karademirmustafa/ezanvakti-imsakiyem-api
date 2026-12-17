@@ -11,7 +11,9 @@
 
 Türkiye'de 134 ilçenin vakitleri bağlı oldukları merkezle aynıdır. Örneğin Gölbaşı kendi `100008` ID'sini korur. İlçedeki `copied_from` ve günlük kayıttaki `meta.copied_from` Ankara Merkez'i (`9206`) gösterir. Kullanıcıya kaynak merkezin değil, seçilen ilçenin adını gösterin. Varsa `display_name` alanını kullanın (ör. `ANKARA MERKEZ`). Tarih yerel takvim gününü temsil eder. UTC saatini dönüştürerek günü kaydırmayın.
 
-2027 dosyası: `prayer-times.2027.json` (205.539.663 bayt). Yayımlanan dosyalar için [GitHub Releases](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases) sayfasına bakın.
+2027 dosyası: [prayer-times.2027.json](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.1.0/prayer-times.2027.json) (205.539.663 bayt).
+
+SHA-256: `a3a127154916fa2c86dc4264d29e3ab2f2b8beb65f3b5a1f3f2e36235ee16f02`
 
 SHA-256: `a3a127154916fa2c86dc4264d29e3ab2f2b8beb65f3b5a1f3f2e36235ee16f02`
 

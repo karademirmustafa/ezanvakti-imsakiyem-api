@@ -17,12 +17,6 @@ import {
   transformPrayerTime,
 } from "../../utils/v2-transform.util";
 
-/**
- * v2 namaz vakti uçları (RESTful kısayollar).
- * /api/v2/districts/:districtId/prayer-times/today|week|month|year
- * /api/v2/districts/:districtId/prayer-times?from=&to=&page=&limit=
- * Konum bilgisi yanıtta bir kez verilir; her kayıtta tekrar etmez.
- */
 @controller("/api/v2/districts")
 export class PrayerTimeV2Controller extends BaseController {
   constructor(
@@ -118,7 +112,6 @@ export class PrayerTimeV2Controller extends BaseController {
     );
   }
 
-  // ---- helpers ----
   private async buildLocation(districtId: string, lang: Languages) {
     const district = await this.locationService.districtWithParents(
       districtId

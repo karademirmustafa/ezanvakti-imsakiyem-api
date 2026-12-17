@@ -40,7 +40,6 @@ function responseTTL(req: Request, body: any): number {
   if (!path.includes("/prayer-times") && path !== "/api/v2/times") {
     return path.startsWith("/api/v2/locations") ? Math.min(long, 3600) : long;
   }
-  // A missing import must become visible on the next request.
   const times = Array.isArray(body.data) ? body.data : body.data?.times;
   if (!times?.length) return 0;
   const timezone = body.meta?.timezone || body.data?.location?.district?.timezone || "Europe/Istanbul";
@@ -62,7 +61,6 @@ export const globalCacheMiddleware = () => {
     const v2 = /^\/api\/v2\//i.test(req.path);
     if (v2) res.vary("Accept-Language");
     if (req.method !== "GET") return next();
-    // Keep coordinates out of Redis keys. The original URL is also used by v1 pagination links.
     const lang = v2 ? resolveLanguage(req) : "";
     const key = "api:2:" + createHash("sha256").update(lang + ":" + req.originalUrl).digest("hex");
 
@@ -75,7 +73,6 @@ export const globalCacheMiddleware = () => {
         res.set("Cache-Control", `public, max-age=${ttl}`);
         res.type("application/json").send(entry.body);
       } else {
-        // Reattach this request's identifiers, never those of the cache writer.
         res.json(data);
       }
       return true;
@@ -109,7 +106,6 @@ export const globalCacheMiddleware = () => {
         }
       }
     } catch {
-      // A malformed cache entry is replaceable from the database.
     }
     res.set("X-Cache", "MISS");
     const json = res.json.bind(res);
@@ -124,7 +120,6 @@ export const globalCacheMiddleware = () => {
         return json(body);
       }
       const entry = { body: JSON.stringify(body), expires: Date.now() + ttl * 1000 };
-      // The local promise spans the database query and Redis write, not just the lookup.
       void setToCache(key, JSON.stringify(entry), ttl).finally(() => finish(entry));
       res.removeListener("close", onAbort);
       if (compact) {

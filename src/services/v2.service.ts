@@ -20,7 +20,6 @@ export function normalizeQuery(s: string): string {
     .trim();
 }
 
-// Arama için ilçe adı anahtarları süreç belleğinde tutulur (~19 bin kayıt); Mongo'da tam tarama yapılmaz
 type SearchItem = { id: string; country: string; state: string; region?: string; keys: string[] };
 const SEARCH_INDEX_TTL_MS = 60 * 60 * 1000;
 let searchIndexCache: { at: number; items: SearchItem[] } | null = null;
@@ -86,7 +85,6 @@ export class V2Service {
     return { items, total };
   }
 
-  // Bellek içi indekste ada göre eşleşen ilçe ID'leri (en iyi eşleşme önce)
   private async matchIds(nq: string, f: { countryId?: string; stateId?: string; region?: string }) {
     const index = await searchIndex(this.locations);
     const scored: { id: string; score: number }[] = [];

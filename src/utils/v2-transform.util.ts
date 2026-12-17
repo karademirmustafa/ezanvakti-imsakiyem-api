@@ -2,11 +2,6 @@ import { Languages } from "../constants/enums";
 import { hijriMonth } from "./v2-location.util";
 import { districtTimezone } from "./v2-dates.util";
 
-/**
- * v2 dönüşüm yardımcıları.
- * DB dökümanlarını (lean) sade, dile duyarlı v2 çıktısına çevirir.
- * lang=en ise yerelleştirilmiş `name` alanı name_en değerini taşır.
- */
 
 const localizedName = (
   doc: { name?: string; name_en?: string; names?: Record<string, string> },
@@ -70,10 +65,6 @@ export const transformHijri = (h: any, lang: Languages) => {
   };
 };
 
-/**
- * Tek bir namaz vakti kaydını sadeleştirir (konum bilgisi hariç —
- * konum üst seviyede bir kez verilir).
- */
 export const transformPrayerTime = (p: any, lang: Languages) => {
   if (!p) return null;
   return {
@@ -83,10 +74,6 @@ export const transformPrayerTime = (p: any, lang: Languages) => {
   };
 };
 
-/**
- * Populate edilmiş bir namaz vakti kaydından konum hiyerarşisini çıkarır.
- * (district_id -> state_id, country_id populate edilmiş olmalı)
- */
 export const extractLocationFromPrayerTime = (p: any, lang: Languages) => {
   const district = p?.district_id;
   if (!district || typeof district !== "object") return null;

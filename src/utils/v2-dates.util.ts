@@ -7,7 +7,6 @@ export const MAX_RANGE_DAYS = 366;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 export function districtTimezone(d: any): string | undefined {
-  // Near a border, the closest geocoded point may belong to another time zone.
   const countryId = d.country_id?._id ?? d.country_id;
   return countryId === "2" ? DEFAULT_TZ : d.timezone;
 }
@@ -16,7 +15,6 @@ export function localToday(tz: string): string {
   return moment.tz(new Date(), tz).format("YYYY-MM-DD");
 }
 
-// vakit kayıtları yerel gün 00:00Z olarak saklanır; bu yüzden tarih karşılaştırması UTC ile yapılır
 export function dayToDate(day: string): Date {
   return new Date(`${day}T00:00:00.000Z`);
 }

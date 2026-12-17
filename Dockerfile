@@ -1,4 +1,4 @@
-FROM node:22-bookworm-slim AS build
+FROM node:24.24.0-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --include=dev
@@ -7,14 +7,22 @@ COPY src ./src
 RUN npm run build
 RUN npm prune --omit=dev
 
-FROM node:22-bookworm-slim
+FROM alpine:3.25 AS runtime-libs
+RUN apk add --no-cache --initdb --root /runtime --no-scripts \
+    --repositories-file /etc/apk/repositories --keys-dir /etc/apk/keys \
+    alpine-release libstdc++ ca-certificates-bundle tzdata
+RUN mkdir -p /runtime/app/logs /runtime/tmp && chmod 1777 /runtime/tmp && chown 1000:1000 /runtime/app/logs
+
+FROM scratch
+COPY --from=runtime-libs /runtime/ /
+COPY --from=build /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
-RUN npm install pm2@7.1.4 -g
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json README*.md ./
 COPY src/docs ./src/docs
 COPY open-data/prayer-times/README*.md ./open-data/prayer-times/
-ENV LISTEN_HOST=0.0.0.0
+ENV NODE_ENV=production LISTEN_HOST=0.0.0.0
+USER 1000:1000
 
-CMD ["pm2-runtime", "dist/server.js"]
+CMD ["/usr/local/bin/node", "dist/server.js"]

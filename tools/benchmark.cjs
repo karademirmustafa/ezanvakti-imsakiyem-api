@@ -1,4 +1,3 @@
-// Only run against the isolated loopback test instance with 2027 data and its own Redis.
 const { performance } = require("node:perf_hooks");
 const { randomUUID } = require("node:crypto");
 const { mkdirSync, writeFileSync } = require("node:fs");
@@ -36,7 +35,6 @@ async function read(url) {
 }
 
 async function measure(name, count, concurrency, path, warm = false) {
-  // Use a fresh namespace per scenario without deleting any Redis keys.
   const urls = Array.from({ length: count }, (_, i) => {
     const route = path(i);
     return base + route + (route.includes("?") ? "&" : "?") + "bench=" + runId + name;

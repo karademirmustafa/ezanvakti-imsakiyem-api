@@ -3,7 +3,7 @@ import { LocationTypes } from "../constants/enums";
 
 export async function handleLocationRequest(
   service: LocationService,
-  type: LocationTypes, // ✅ Enum kullanımı
+  type: LocationTypes,
   id?: string,
   query?: string,
   parentId?: string

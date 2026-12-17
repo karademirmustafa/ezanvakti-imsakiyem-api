@@ -9,16 +9,8 @@ export class PrayerService {
     private prayerTimeRepo: PrayerTimeRepository
   ) {}
 
-  // async getPrayerTimes(districtId: string, date: Date = new Date()) {
-  //   const prayerTimes = await this.prayerTimeRepo.findByDistrictAndDate(
-  //     districtId,
-  //     date
-  //   );
 
-  //   if (!prayerTimes) throw new Error("Namaz vakitleri bulunamadı");
 
-  //   return prayerTimes;
-  // }
 
   
 async getPrayerTimesBetweenDates(
@@ -55,7 +47,6 @@ async getPrayerTimesBetweenDates(
     );
   }
 
-  // v2: konum populate edilmeden sadece vakit kayıtlarını getirir.
   async getRawPrayerTimesBetweenDates(
     districtId: string,
     startDate: Date,
@@ -78,24 +69,6 @@ async getPrayerTimesBetweenDates(
       limit
     );
   }
-  // async getWeeklyPrayerTimes(districtId: string) {
-  //   const today = new Date();
-  //   const endDate = new Date(today);
-  //   endDate.setDate(today.getDate() + 7);
-  //   return this.getPrayerTimesBetweenDates(districtId, today, endDate);
-  // }
 
-  // async getMonthlyPrayerTimes(districtId: string) {
-  //   const today = new Date();
-  //   const endDate = new Date(today);
-  //   endDate.setMonth(today.getMonth() + 1);
-  //   return this.getPrayerTimesBetweenDates(districtId, today, endDate);
-  // }
 
-  // async getYearlyPrayerTimes(districtId: string) {
-  //   const today = new Date();
-  //   const endDate = new Date(today);
-  //   endDate.setFullYear(today.getFullYear() + 1);
-  //   return this.getPrayerTimesBetweenDates(districtId, today, endDate);
-  // }
 }

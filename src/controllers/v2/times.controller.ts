@@ -20,7 +20,6 @@ export class V2TimesController extends BaseController {
     super();
   }
 
-  // district ya da lat+lon ile ilçeyi seçer; aralık için verisi olan ilk adayı döner
   private async pick(req: Request, instant?: Date): Promise<Picked> {
     const q = req.query as any;
     const lang = resolveLanguage(req);
@@ -52,7 +51,6 @@ export class V2TimesController extends BaseController {
       if (!r.rows.length) throw new V2Error(404, "NO_TIMES_FOR_RANGE", MESSAGES.V2.NO_TIMES, { from: r.from, to: r.to });
       return { lang, d, ...r };
     }
-    // En yakın aday verisi olmayabilir (ör. Diyanet'ten kalkmış ilçe): ilk 5 adaydan verisi olan seçilir
     const candidates = await this.svc.nearest(q.lat, q.lon, q.radius_km, 5);
     if (!candidates.length)
       throw new V2Error(404, "NO_DISTRICT_NEARBY", MESSAGES.V2.NO_DISTRICT(q.radius_km), { radius_km: q.radius_km });
@@ -64,9 +62,6 @@ export class V2TimesController extends BaseController {
     throw new V2Error(404, "NO_TIMES_FOR_RANGE", MESSAGES.V2.NEARBY_TIMES);
   }
 
-  // GET /api/v2/times?district=9541            → bugün
-  // GET /api/v2/times?lat=41&lon=29&period=monthly&date=2027-03-01
-  // GET /api/v2/times?district=9541&from=2027-01-01&to=2027-01-31
   @httpGet("/", validate(geoSchemas.times))
   async times(req: Request, res: Response) {
     const { lang, d, match, rows, from, to } = await this.pick(req);
@@ -75,7 +70,6 @@ export class V2TimesController extends BaseController {
       undefined, 200, { count: rows.length, from, to, timezone: districtTimezone(d) || DEFAULT_TZ });
   }
 
-  // GET /api/v2/times/next?district=9541 → şu anki ve sıradaki vakit
   @httpGet("/next", validate(geoSchemas.next))
   async next(req: Request, res: Response) {
     const instant = new Date();
@@ -84,7 +78,6 @@ export class V2TimesController extends BaseController {
     const tz = districtTimezone(d) || DEFAULT_TZ;
     const now = moment.tz(instant, tz);
 
-    // Gün içinde saatler artan sıradadır; gece yarısını aşan değer (ör. yatsı 01:10) ertesi güne kaydırılır
     const seq: { name: string; at: moment.Moment }[] = [];
     rows.forEach((r) => {
       const base = moment.tz(r.date.toISOString().slice(0, 10), "YYYY-MM-DD", tz);

@@ -27,7 +27,6 @@ export class LocationController extends BaseController {
   async searchLocations(req: Request, res: Response, next: NextFunction) {
     const { type } = req.params;
     const query = req.query.q as string;
-    // TODO : Dönüş kısmı validationError olarak dönecek şekilde yapılmalı.
     if (!Object.values(LocationTypes).includes(type as LocationTypes)) {
       return res.notFound(MESSAGES.ERROR.NOT_FOUND);
     }

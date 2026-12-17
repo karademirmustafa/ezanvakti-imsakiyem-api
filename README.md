@@ -2,6 +2,8 @@
 ---
 *v1.1.0 | Belge güncellemesi: 17 Aralık 2026*
 
+[Swagger UI](https://ezanvakti.imsakiyem.com/api-docs/) · [OpenAPI JSON](https://ezanvakti.imsakiyem.com/api-docs/json) · [2025 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.0.0/prayer-times.2025.json) · [2026 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.0.0/prayer-times.2026.json) · [2027 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.1.0/prayer-times.2027.json)
+
 **2027 namaz vakitleri (Türkiye ve KKTC):** 373.395 kaydın `updated_at` alanına göre veritabanındaki son güncelleme **25 Ekim 2026 saat 20:39:28**. JSON dosyası **17 Aralık 2026 saat 18:55:47** tarihinde oluşturuldu. Saatler Türkiye saatidir (UTC+3). Bunlar Diyanet'in yayım tarihini değil, kendi kayıt ve dışa aktarım tarihlerimizi gösterir.
 
 **Language / Dil:** [🇹🇷 Türkçe](README.md) | [🇬🇧 English](README.en.md)
@@ -14,7 +16,24 @@ Ezan Vakti İmsakiyem API, T.C. Diyanet İşleri Başkanlığı tarafından yay�
 
 ---
 
-## **Hızlı Başlangıç**  
+## Konumdan vakitlere
+
+1. [Yüksekova yakınındaki ilçeleri bulun](https://ezanvakti.imsakiyem.com/api/v2/locations/nearest?lat=37.54627&lon=44.25827&limit=1). İlk sonuçta `district_id` değeri `9509` ve uzaklık `0` km olmalı. Koordinatlar bir ilçe merkezine aittir; idari sınır kontrolü yapılmaz.
+2. [İlçe ID'siyle 1 Ocak 2027 vakitlerini alın](https://ezanvakti.imsakiyem.com/api/v2/times?district=9509&date=2027-01-01). Aynı gün için [koordinatla sorgu](https://ezanvakti.imsakiyem.com/api/v2/times?lat=37.54627&lon=44.25827&date=2027-01-01) aynı altı vakti döndürür.
+3. Konum seçildikten sonra ID'yi saklayın. [Lefke için Ocak ayını](https://ezanvakti.imsakiyem.com/api/v2/times?district=15153&date=2027-01-01&period=monthly) tek istekle alın. [Gölbaşı](https://ezanvakti.imsakiyem.com/api/v2/times?district=100008&date=2027-01-01) örneğinde ilçe ID'si ile vakitlerin kaynak merkezi farklıdır.
+
+```js
+const url = new URL("https://ezanvakti.imsakiyem.com/api/v2/times");
+url.search = new URLSearchParams({ district: "9509", date: "2027-01-01" });
+const response = await fetch(url);
+if (!response.ok) throw new Error(String(response.status));
+const { data } = await response.json();
+console.log(data.location.label, data.times[0].imsak);
+```
+
+Hesaplanamayan vakitlerde `/api/v2/times` ilgili alanı `null` ve `flags` içinde `no_time_computed` döndürür. Saat uydurmayın.
+
+## Hızlı başlangıç: v1
 ```bash
 # Ankara'nın ilçelerini listeleme
 curl -X GET "https://ezanvakti.imsakiyem.com/api/locations/districts?stateId=506" \
@@ -35,6 +54,8 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9220/yearly" \
 ---
 
 ## **📋 Güncellemeler**
+
+**17 Aralık 2026:** 2027 Türkiye ve KKTC açık verisi, koordinat ve ilçe bazlı v2 sorguları, çok dilli yanıtlar ve merkez eşleştirmeleri eklendi. v1 adresleri geçerlidir.
 
 **3 Ocak 2026:**
 - ✅ 2026 yılı namaz vakitleri verileri eklendi
@@ -206,7 +227,7 @@ Hata, öneri, istek ve şikayet ne varsa alttaki iletişim kanallarından ileteb
 
 
 
-## **🆕 v2 kısayolları (yerel önizleme)**
+## v2 kısayolları
 
 Yukarıdaki v2 konum ve vakit uçlarından ayrı olan bu kısayollar, daha basit ve keşfedilebilir (RESTful) uçlar ile **çok dilli yanıt** (`?lang=tr|en|ar`, varsayılan `tr`) sunar. Yanıt alanları sadeleştirilmiş camelCase formatındadır ve namaz vakti yanıtlarında konum bilgisi tek seferde döner.
 
@@ -232,7 +253,7 @@ Yukarıdaki v2 konum ve vakit uçlarından ayrı olan bu kısayollar, daha basit
 
 **Örnek:**
 ```bash
-curl -X GET "http://localhost:3000/api/v2/districts/9220/prayer-times/today?lang=en" \
+curl -X GET "https://ezanvakti.imsakiyem.com/api/v2/districts/9220/prayer-times/today?lang=en" \
 -H "Accept: application/json"
 ```
 

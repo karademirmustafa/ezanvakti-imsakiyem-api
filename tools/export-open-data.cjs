@@ -42,7 +42,6 @@ async function run() {
       total_records: districts.length * days, generated_at: new Date().toISOString() };
     fs.writeSync(fd, JSON.stringify({ meta }, null, 2).slice(0, -2) + ',\n  "data": [\n');
     let count = 0;
-    // Keep queries and memory bounded, ordered by the unique district/date index.
     for (let i = 0; i < districts.length; i += 32) {
       const batch = districts.slice(i, i + 32);
       const cursor = db.collection("prayer_times").find({
@@ -70,7 +69,6 @@ async function run() {
     }
     if (count !== meta.total_records) throw new Error("Incomplete year");
     fs.writeSync(fd, "\n  ]\n}\n");
-    // Preserve historical order and extended JSON dates in the reference file.
     const known = new Set(previous.map(d => d._id));
     const refs = previous.map(d => {
       const current = byId.get(d._id);

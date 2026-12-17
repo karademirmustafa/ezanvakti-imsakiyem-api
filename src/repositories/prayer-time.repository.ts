@@ -40,8 +40,6 @@ export class PrayerTimeRepository extends BaseRepository<IPrayerTime> {
     }).exec();
   }
 
-  // v2: konum bilgisi üst seviyede bir kez verildiği için populate yapmadan
-  // sadece vakit kayıtlarını döndürür (daha hafif yanıt).
   async findRawBetweenDates(
     districtId: string,
     startDate: Date,

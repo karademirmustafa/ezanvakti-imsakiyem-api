@@ -30,24 +30,39 @@ export const renderMarkdown = (filePath: string, lang: string = "tr"): string =>
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>${path.basename(filePath)}</title>
+        <title>İmsakiyem API | ${path.basename(path.dirname(filePath)) === "prayer-times" ? (lang === "tr" ? "Açık veri" : "Open data") : (lang === "tr" ? "Dokümantasyon" : "Documentation")}</title>
         <style>
           body {
-            font-family: Arial, sans-serif;
+            font-family: system-ui, sans-serif;
             line-height: 1.6;
-            margin: 20px;
-            padding: 0;
+            margin: 0 auto;
+            color: #183831;
+            max-width: 960px;
+            padding: 20px;
+            overflow-wrap: anywhere;
           }
           h1, h2, h3 {
             color: #333;
           }
           a {
-            color: #007BFF;
-            text-decoration: none;
+            color: #006b61;
+            text-underline-offset: 3px;
           }
           a:hover {
             text-decoration: underline;
           }
+          table {
+            display: block;
+            overflow-x: auto;
+            border-collapse: collapse;
+          }
+          td, th {
+            text-align: left;
+            padding: 8px 12px;
+            border-bottom: 1px solid #d6e4e1;
+          }
+          th { background: #edf6f4; }
+          tr td:first-child code { white-space: nowrap; }
           pre {
             background-color: #f4f4f4;
             padding: 10px;

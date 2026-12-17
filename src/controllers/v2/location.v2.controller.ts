@@ -14,11 +14,6 @@ import {
   transformDistrict,
 } from "../../utils/v2-transform.util";
 
-/**
- * v2 RESTful konum uçları.
- * Hiyerarşi: /countries -> /countries/:id/states -> /states/:id/districts -> /districts/:id
- * Çok dilli: ?lang=tr|en|ar (varsayılan tr)
- */
 @controller("/api/v2")
 export class LocationV2Controller extends BaseController {
   constructor(
@@ -28,7 +23,6 @@ export class LocationV2Controller extends BaseController {
     super();
   }
 
-  // ---- Countries ----
   @httpGet("/countries", validate(locationV2ValidationSchemas.langQuery))
   async getCountries(req: Request, res: Response) {
     const lang = resolveLanguage(req);
@@ -73,7 +67,6 @@ export class LocationV2Controller extends BaseController {
     );
   }
 
-  // ---- States ----
   @httpGet(
     "/states/:stateId",
     validate(locationV2ValidationSchemas.stateId),
@@ -106,7 +99,6 @@ export class LocationV2Controller extends BaseController {
     );
   }
 
-  // ---- Districts ----
   @httpGet(
     "/districts/:districtId",
     validate(locationV2ValidationSchemas.districtId),
@@ -134,7 +126,6 @@ export class LocationV2Controller extends BaseController {
     );
   }
 
-  // ---- Search ----
   @httpGet("/search", validate(locationV2ValidationSchemas.search))
   async search(req: Request, res: Response) {
     const lang = resolveLanguage(req);

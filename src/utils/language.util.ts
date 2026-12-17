@@ -1,11 +1,6 @@
 import { Request } from "express";
 import { Languages } from "../constants/enums";
 
-/**
- * İstekten dil tercihini çözer.
- * Öncelik: ?lang query → Accept-Language header → varsayılan (tr).
- * Desteklenmeyen değerler varsayılana düşer.
- */
 export const resolveLanguage = (req: Request): Languages => {
   const fromQuery = typeof req.query.lang === "string" ? req.query.lang.toLowerCase() : undefined;
   if (fromQuery && isSupportedLanguage(fromQuery)) {

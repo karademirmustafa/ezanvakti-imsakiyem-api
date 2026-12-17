@@ -2,6 +2,8 @@
 ---
 *v1.1.0 | Documentation updated: December 17, 2026*
 
+[Swagger UI](https://ezanvakti.imsakiyem.com/api-docs/) · [OpenAPI JSON](https://ezanvakti.imsakiyem.com/api-docs/json) · [2025 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.0.0/prayer-times.2025.json) · [2026 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.0.0/prayer-times.2026.json) · [2027 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.1.0/prayer-times.2027.json)
+
 **2027 prayer times (Türkiye and Northern Cyprus):** last database update on October 25, 2026 at 20:39:28 (UTC+3), based on `updated_at` across all 373,395 records. JSON exported on December 17, 2026 at 18:55:47 (UTC+3). These dates describe our database and export, not the date of publication by Diyanet.
 
 **Language / Dil:** [🇹🇷 Türkçe](README.md) | [🇬🇧 English](README.en.md)
@@ -35,6 +37,8 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9220/yearly" \
 ---
 
 ## **📋 Updates**
+
+**December 17, 2026:** Added 2027 Türkiye and Northern Cyprus data, v2 coordinate and district lookup, localized responses and city-center mappings. Existing v1 routes remain available.
 
 **January 3, 2026:**
 - ✅ 2026 prayer times data added
@@ -205,7 +209,15 @@ You can contact us through the following channels for errors, suggestions, reque
 
 
 
-## Local preview
+## From coordinates to prayer times
+
+1. [Find the nearest district](https://ezanvakti.imsakiyem.com/api/v2/locations/nearest?lat=37.54627&lon=44.25827&limit=1). Expect Yüksekova, ID `9509`, at 0 km. Nearest means closest center, not containment within district boundaries.
+2. [Query January 1 by ID](https://ezanvakti.imsakiyem.com/api/v2/times?district=9509&date=2027-01-01) or [by coordinates](https://ezanvakti.imsakiyem.com/api/v2/times?lat=37.54627&lon=44.25827&date=2027-01-01). Compare all six times.
+3. Store the selected ID. Fetch [January in Lefke](https://ezanvakti.imsakiyem.com/api/v2/times?district=15153&date=2027-01-01&period=monthly) in one request. For [Gölbaşı](https://ezanvakti.imsakiyem.com/api/v2/times?district=100008&date=2027-01-01), display the selected district, not the center that supplies its timetable.
+
+When a time cannot be computed, `/api/v2/times` returns `null` and includes `no_time_computed` in `flags`.
+
+## v2 shortcuts
 
 Additional hierarchy and prayer-time shortcuts such as `GET /api/v2/districts/9206/prayer-times/week` use camelCase fields. These are separate from the public v2 routes above.
 

@@ -13,14 +13,12 @@ export enum LocationTypes {
     RANGE = "range"
   }
 
-  // v2 için desteklenen diller
   export enum Languages {
     TR = "tr",
     EN = "en",
     AR = "ar",
   }
 
-  // v2 namaz vakti kısayolları (RESTful, basit isimler)
   export enum PrayerTimeScopes {
     TODAY = "today",
     WEEK = "week",

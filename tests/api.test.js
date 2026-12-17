@@ -2,7 +2,6 @@ require("reflect-metadata");
 const request = require("supertest");
 const { InversifyExpressServer } = require("inversify-express-utils");
 
-// Build the real controllers without starting the listener, cron or any network clients.
 jest.mock("../dist/utils/redis.util", () => ({
   getFromCache: jest.fn(), setToCache: jest.fn(),
 }));

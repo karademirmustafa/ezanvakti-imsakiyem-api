@@ -5,7 +5,6 @@ import { buildPaginationQuery } from "../utils/query.util";
 
 export function extendResponse() {
   return (req: any, res: Response, next: any) => {
-    // Başarılı yanıt için success metodu
     res.success = function (
       data: any = null,
       message: string = MESSAGES.RESPONSE.SUCCESS,
@@ -24,7 +23,6 @@ export function extendResponse() {
       });
     };
 
-    // Pagination desteği için paginate metodu
     res.paginate = function (
       data: any[] = [],
       totalCount: number,
@@ -58,7 +56,6 @@ export function extendResponse() {
       
     };
 
-    // Hata yanıtı için error metodu
     res.error = function (
       message: string = MESSAGES.ERROR.INTERNAL_SERVER_ERROR,
       statusCode: number = 500,
@@ -74,7 +71,6 @@ export function extendResponse() {
       });
     };
 
-    // Doğrulama hatası yanıtı
     res.validationError = function (
       errors: any[],
       message: string = MESSAGES.ERROR.VALIDATION_FAILED
@@ -87,7 +83,6 @@ export function extendResponse() {
       });
     };
 
-    // Yetkilendirme hatası yanıtı
     res.unauthorized = function (
       message: string = MESSAGES.ERROR.UNAUTHORIZED
     ) {
@@ -98,7 +93,6 @@ export function extendResponse() {
       });
     };
 
-    // Kaynak bulunamadı yanıtı
     res.notFound = function (message: string = MESSAGES.ERROR.NOT_FOUND) {
       this.status(404).json({
         success: false,
@@ -107,7 +101,6 @@ export function extendResponse() {
       });
     };
 
-    // Çakışma hatası yanıtı
     res.conflict = function (message: string = MESSAGES.ERROR.CONFLICT) {
       this.status(409).json({
         success: false,
@@ -115,7 +108,6 @@ export function extendResponse() {
         message: message,
       });
     };
-    // Rate limit hatası yanıtı
     res.rateLimitExceeded = function () {
       this.status(429).json({
         success: false,

@@ -4,7 +4,6 @@ export const LANGS = ["tr", "en", "ar"] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = "tr";
 
-// Seçilen dilde ad; yoksa Türkçe, o da yoksa Diyanet'in orijinal adı
 export function pickName(names: any, lang: Lang, fallback?: string): string | undefined {
   return names?.[lang] || names?.tr || fallback;
 }
@@ -20,14 +19,11 @@ export const TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 export const PRAYERS = ["imsak", "gunes", "ogle", "ikindi", "aksam", "yatsi"] as const;
 export type PrayerName = (typeof PRAYERS)[number];
 
-// null/undefined alanlar çıktıdan atılır; yanıt kısa ve okunur kalır
 function compact<T extends Record<string, unknown>>(o: T): T {
   return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined)) as T;
 }
 
 export function toLocation(d: any, state?: any, country?: any, match?: Record<string, unknown>, lang: Lang = DEFAULT_LANG) {
-  // Diyanet tek eyaletli ülkelerde eyalet adı yerine ülke adını kullanır (ör. AVUSTURYA/AVUSTURYA);
-  // bu durumda gerçek idari bölge (admin_region) eyalet olarak gösterilir.
   const placeholder = !!state && !!country && state.name === country.name;
   const st = placeholder
     ? d.admin_region
@@ -66,7 +62,6 @@ export function toSource(d: any) {
     : { type: "diyanet", provider: "Diyanet İşleri Başkanlığı" };
 }
 
-// Diyanet'in hesaplanamayan günleri ("1.00:" gibi) null olur ve flags'e yazılır.
 export function toTimeRow(r: any, lang: Lang = DEFAULT_LANG) {
   const flags: string[] = [];
   const row: Record<string, unknown> = {

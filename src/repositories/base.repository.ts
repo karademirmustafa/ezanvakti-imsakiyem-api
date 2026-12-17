@@ -20,7 +20,7 @@ export abstract class BaseRepository<T extends object> {
   }
 
   async update(id: string, data: Partial<T>): Promise<T | null> {
-    return this.model.findByIdAndUpdate(id, data, { new: true });
+    return this.model.findByIdAndUpdate(id, data, { returnDocument: "after" });
   }
 
   async delete(id: string): Promise<void> {
