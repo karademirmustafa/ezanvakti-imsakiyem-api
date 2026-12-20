@@ -1,6 +1,6 @@
 # **Ezan Vakti İmsakiyem API Dokümantasyonu** 
 ---
-*v1.1.0 | Belge güncellemesi: 17 Aralık 2026*
+*v1.1.0 | Belge güncellemesi: 20 Aralık 2026*
 
 [Swagger UI](https://ezanvakti.imsakiyem.com/api-docs/) · [OpenAPI JSON](https://ezanvakti.imsakiyem.com/api-docs/json) · [2025 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.0.0/prayer-times.2025.json) · [2026 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.0.0/prayer-times.2026.json) · [2027 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.1.0/prayer-times.2027.json)
 
@@ -15,6 +15,12 @@ Ezan Vakti İmsakiyem API, T.C. Diyanet İşleri Başkanlığı tarafından yay�
 ✅ Namaz vakitleri için dinamik zaman aralığı seçeneği  
 
 ---
+
+## Ticari kullanım ve kaynak gösterme
+
+İmsakiyem API’yi ücretli veya reklam içeren uygulamalarda, web sitelerinde ve diğer ticari projelerde ücretsiz kullanabilirsiniz. **İmsakiyem’i kaynak göstermeniz, logomuzu kullanmanız veya sitemize bağlantı vermeniz gerekmez.**
+
+Bu izin, API’ye istek göndererek hizmeti kullanmanız için geçerlidir. Bu depodaki kaynak kodunu da kopyalıyor veya dağıtıyorsanız MIT lisansındaki telif hakkı ve izin bildirimlerini koruyun.
 
 ## Konumdan vakitlere
 

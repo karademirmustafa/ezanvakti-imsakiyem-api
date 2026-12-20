@@ -1,6 +1,6 @@
 # **Prayer Times İmsakiyem API Documentation**
 ---
-*v1.1.0 | Documentation updated: December 17, 2026*
+*v1.1.0 | Documentation updated: December 20, 2026*
 
 [Swagger UI](https://ezanvakti.imsakiyem.com/api-docs/) · [OpenAPI JSON](https://ezanvakti.imsakiyem.com/api-docs/json) · [2025 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.0.0/prayer-times.2025.json) · [2026 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.0.0/prayer-times.2026.json) · [2027 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.1.0/prayer-times.2027.json)
 
@@ -16,7 +16,13 @@ Prayer Times İmsakiyem API is a **free** API service that provides daily, weekl
 
 ---
 
-## **Quick Start**  
+## Commercial use and attribution
+
+You may use the İmsakiyem API free of charge in paid or ad-supported apps, websites, and other commercial projects. **You do not need to credit İmsakiyem, display our logo, or link to our website.**
+
+This permission applies to calling the hosted API. If you also copy or distribute source code from this repository, retain the copyright and permission notices in the MIT License.
+
+## **Quick Start**
 ```bash
 # List districts of Ankara
 curl -X GET "https://ezanvakti.imsakiyem.com/api/locations/districts?stateId=506" \
