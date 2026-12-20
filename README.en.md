@@ -185,12 +185,10 @@ Server logs may include IP addresses, URLs, query parameters and timing. Prefer 
  [Open Data Set](open-data/prayer-times/README.en.md) - JSON format prayer times data for Türkiye and KKTC ([GitHub Releases](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases))
 
 ## 📝 License
-This project is licensed under the GNU General Public License v3.0 (GPL-3.0). You may use, modify, and distribute this software. However:
 
-- You must share the source code
-- You must document changes
-- You must use the same license
-- See LICENSE file for details.
+The API software is available under the [MIT License](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/blob/main/LICENSE). You may use, modify, and distribute it, including in commercial projects. Keep the copyright and permission notices in all copies or substantial portions of the software.
+
+This license does not change the terms of use for prayer time data from the Turkish Presidency of Religious Affairs (Diyanet).
 
 ## **Contact**  
 

@@ -19,7 +19,7 @@ COPY --from=build /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
-COPY package.json README*.md ./
+COPY package.json LICENSE README*.md ./
 COPY src/docs ./src/docs
 COPY open-data/prayer-times/README*.md ./open-data/prayer-times/
 ENV NODE_ENV=production LISTEN_HOST=0.0.0.0

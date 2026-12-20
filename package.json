@@ -1,6 +1,7 @@
 {
   "name": "ezanvakti-imsakiyem-api",
   "version": "1.1.0",
+  "license": "MIT",
   "private": true,
   "engines": {
     "node": ">=24.24.0"

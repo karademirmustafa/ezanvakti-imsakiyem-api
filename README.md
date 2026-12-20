@@ -202,12 +202,10 @@ Sunucu kayıtları IP adresi, URL, sorgu parametreleri ve yanıt süresini içer
  [Açık Veri Seti](open-data/prayer-times/README.md) - Türkiye ve KKTC için JSON formatında namaz vakitleri verileri ([GitHub Releases](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases))
 
 ## 📝 Lisans
-Bu proje GNU Genel Kamu Lisansı v3.0 (GPL-3.0) ile lisanslanmıştır. Bu yazılımı kullanabilir, değiştirebilir ve dağıtabilirsiniz. Ancak:
 
-- Kaynak kodunu paylaşmak zorundasınız
-- Değişiklikleri belgelendirmelisiniz
-- Aynı lisansı kullanmalısınız
-- Detaylı bilgi için LICENSE dosyasına bakınız.
+API yazılımı [MIT Lisansı](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/blob/main/LICENSE) ile sunulur. Yazılımı ticari projelerde kullanabilir, değiştirebilir ve dağıtabilirsiniz. Yazılımın tüm kopyalarında veya önemli bölümlerinde telif hakkı ve izin bildirimlerini koruyun.
+
+Bu lisans, Diyanet İşleri Başkanlığı kaynaklı namaz vakti verilerinin kullanım koşullarını değiştirmez.
 
 ## **İletişim**  
 
