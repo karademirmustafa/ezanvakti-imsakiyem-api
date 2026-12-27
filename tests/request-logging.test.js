@@ -129,3 +129,12 @@ test("MongoDB logs expire 14 days after request time", () => {
     { timestamp: 1 }, expect.objectContaining({ expireAfterSeconds: 1209600 }),
   ]);
 });
+
+test.each([200, 429])("records API templates even before routing (%s)", async status => {
+  const early = express();
+  early.use(requestLoggingMiddleware, (req, res) => res.sendStatus(status));
+  await request(early).get("/api/prayer-times/37.54321/daily?lon=44.23456").expect(status);
+  const data = status === 200 ? logger.info.mock.calls[0][1] : failure(status);
+  expect(data.url).toBe("/api/prayer-times/{districtId}/{period}");
+  expect(JSON.stringify(data)).not.toMatch(/37\.54321|44\.23456/);
+});

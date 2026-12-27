@@ -5,6 +5,22 @@ import { randomUUID } from "node:crypto";
 import { STATUS_CODES } from "node:http";
 import { V2Error } from "../errors/v2.error";
 
+const apiRoutes = Object.keys(require("../../src/docs/openapi.json").paths)
+  .concat("/api/prayer-times/{districtId}")
+  .map(template => ({
+    template,
+    pattern: new RegExp("^" + template.replace(/\{[^}]+\}/g, "[^/]+") + "/?$", "i"),
+  }));
+
+function routeTemplate(req: Request): string {
+  const path = req.path;
+  if (path && /^\/api\//i.test(path)) {
+    return apiRoutes.find(route => route.pattern.test(path))?.template || "/api/unmatched";
+  }
+  const route = req.route?.path;
+  return typeof route === "string" && route !== "*" ? route : "unmatched";
+}
+
 const logger = winston.createLogger({
   levels: winston.config.syslog.levels,
   format: winston.format.combine(
@@ -46,13 +62,12 @@ const getLogData = (req: Request, res: Response, responseCode: number) => {
   const failed = responseCode >= 400;
   const error = res.locals.requestError;
   const errorName = error instanceof V2Error ? error.code : error?.name;
-  const route = req.route?.path;
   return {
     timestamp: new Date().toISOString(),
     logVersion: 2,
     requestId,
     method: req.method,
-    url: typeof route === "string" && route !== "*" ? route : "unmatched",
+    url: routeTemplate(req),
     responseCode,
     responseTime,
     cacheStatus: res.get("X-Cache") || "BYPASS",
