@@ -6,6 +6,9 @@ const fs = require("node:fs");
 test("all OpenAPI references resolve and legacy endpoints are retained", () => {
   expect(swaggerSpec.info.version).toBe(require("../package.json").version);
   expect(Object.keys(swaggerSpec.paths)).toHaveLength(21);
+  for (const path of Object.values(swaggerSpec.paths)) {
+    expect(path.get.responses[429].headers["X-RateLimit-Scope"].schema.enum).toEqual(["general", "miss"]);
+  }
   for (const key of ["/api/prayer-times/{districtId}/{period}", "/api/locations/{type}",
       "/api/v2/locations/nearest", "/api/v2/times", "/api/v2/times/next"]) {
     expect(swaggerSpec.paths[key].get.responses[429].headers["Retry-After"]).toBeDefined();

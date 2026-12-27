@@ -16,7 +16,7 @@ import { container } from "./config/inversify.config";
 
 import { errorHandler } from "./middlewares/error.middleware";
 import { extendResponse } from "./middlewares/response-extender.middleware";
-import { rateLimiter } from "./middlewares/rate-limit.middleware";
+import { rateLimiter, missRateLimiter } from "./middlewares/rate-limit.middleware";
 import { globalCacheMiddleware } from "./middlewares/cache.middleware";
 import { requestIdMiddleware } from "./middlewares/request-id.middleware";
 import { requestLoggingMiddleware } from "./middlewares/logger.middleware";
@@ -54,6 +54,7 @@ server.setConfig((app) => {
   app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
   
   app.use(globalCacheMiddleware());
+  app.use("/api", missRateLimiter);
 
   app.get(["/privacy", "/gizlilik", "/PRIVACY.md"], (req, res) => {
     res.send(renderMarkdown(path.join(__dirname, "../PRIVACY.md"), "tr"));

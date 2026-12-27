@@ -18,6 +18,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -59,6 +66,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -97,6 +111,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -138,6 +159,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -176,6 +204,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -217,6 +252,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -270,6 +312,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -326,6 +375,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -402,6 +458,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -457,6 +520,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -521,6 +591,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -627,6 +704,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -691,6 +775,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -770,6 +861,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -871,6 +969,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -1047,6 +1152,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -1142,6 +1254,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -1243,6 +1362,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -1307,6 +1433,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -1368,6 +1501,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",
@@ -1438,6 +1578,13 @@
           "429": {
             "description": "İstek sınırı aşıldı. Retry-After süresini bekleyin.",
             "headers": {
+              "X-RateLimit-Scope": {
+                "schema": {
+                  "type": "string",
+                  "enum": ["general", "miss"]
+                },
+                "description": "Aşılan kota: genel istekler veya önbellek dışı API işlemleri."
+              },
               "Retry-After": {
                 "schema": {
                   "type": "integer",

@@ -10,6 +10,7 @@ export interface ILog extends Document {
   responseTime?: number;
   cacheStatus?: string;
   retryAfter?: string;
+  rateLimitScope?: string;
   contentLength?: string;
   level: string;
   message: string;
@@ -30,6 +31,7 @@ const logSchema: Schema = new Schema(
     responseTime: { type: Number },
     cacheStatus: { type: String },
     retryAfter: { type: String },
+    rateLimitScope: { type: String },
     contentLength: { type: String },
     level: { type: String, required: true },
     message: { type: String, required: true },

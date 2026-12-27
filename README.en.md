@@ -163,7 +163,10 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9147/monthly?start
 **Note:** monthly and yearly return the month and year within the specified time range. (e.g., requesting monthly data for March 16 will return data for March 1-31)
 
 ## **⚠️ Usage Limitations**  
-- **Rate limit:** `ezanvakti.imsakiyem.com` allows **600 requests per IP per 5 minutes**. Self-hosted installations default to 100 requests per window. Server cache hits count toward the limit. Check `RateLimit-Remaining` for your remaining quota. On HTTP 429, wait the number of seconds in `Retry-After` before sending more requests from that IP.
+- **Rate limits:** On `ezanvakti.imsakiyem.com`, all endpoints share a **3,000 request** allowance per IP in the preceding 300 seconds. The general limit is checked before Redis. Each attempt admitted by that check counts, and at most **600** of those requests can proceed to API processing without a cached response. These allowances are not additive.
+- **Cache:** `X-Cache: HIT` and `COALESCED` use only the general allowance. Requests that cannot be served from cache, including Redis outages or a failed coalesced request that requires processing, also use the second allowance. Cached responses remain available up to the general limit when the second allowance is exhausted.
+- **Headers:** On success, `RateLimit-Remaining` shows the general allowance and `X-RateLimit-Miss-Remaining`, when present, shows the second allowance. On HTTP 429, `X-RateLimit-Scope` identifies the exhausted limit (`general` or `miss`). Wait the seconds specified by `Retry-After` for a slot to open, not a full quota reset. Use compression and reuse annual results locally.
+- **Self-hosting:** `RATE_LIMIT_MAX` defaults to 100. If omitted, `RATE_LIMIT_MISS_MAX` follows the general limit. `RATE_LIMIT_WINDOW_MS` defaults to 300000. Counters are held in process memory and not shared across processes.
 - Cache location lists on the device and combine identical concurrent requests. Use `period=monthly` instead of sending a request for each day of a month.
 - **Supported Format:** `application/json`  
 

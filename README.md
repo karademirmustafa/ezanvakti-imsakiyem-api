@@ -179,7 +179,10 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9147/monthly?start
 ---
 **Not:** monthly ve yearly bulunduğu zaman aralığında ki ayı ve yılı alır.(Örn: 16 Mart aylık veri almak istendiğinde, 1-31 Mart arasını verir)
 ## **⚠️ Kullanım Sınırlamaları**  
-- **İstek sınırı:** `ezanvakti.imsakiyem.com` üzerinde IP başına 5 dakikada **600 istek**. Kendi sunucunuza kurduğunuzda varsayılan sınır 100 istektir. Sunucu önbelleğinden dönen yanıtlar da sayılır. Kalan kotayı `RateLimit-Remaining` başlığından takip edin. HTTP 429 aldığınızda aynı IP'den yeniden denemeden önce `Retry-After` başlığında belirtilen saniye kadar bekleyin.
+- **İstek sınırı:** `ezanvakti.imsakiyem.com` her IP için son 300 saniyeye bakar. Tüm uçlar ortak **3.000 istek** kotasını paylaşır. Genel sınırı geçen istekler Redis'e ulaşmaz. Genel kotadan geçen her deneme sayılır; bunların en fazla **600** tanesi önbellekten karşılanmadan API işlemine devam edebilir. Bu iki kota toplanmaz.
+- **Önbellek:** `X-Cache: HIT` ve `COALESCED` yalnızca genel kotayı kullanır. Yanıt önbellekten alınamadığında, Redis devre dışıyken veya birleştirilen istek yeniden işlenirse ikinci kota da uygulanır. İkinci kota dolduğunda önbellekteki yanıtlar genel sınır içinde alınabilir.
+- **Başlıklar:** Başarılı yanıtlarda `RateLimit-Remaining` genel kotayı, varsa `X-RateLimit-Miss-Remaining` ikinci kotayı gösterir. HTTP 429 yanıtında `X-RateLimit-Scope` değeri `general` veya `miss` olur. `Retry-After` saniye cinsindendir; bu süreden sonra bir hak açılır, tüm kota sıfırlanmaz. Yıllık yanıtlar için sıkıştırma kullanın ve aynı sonucu cihazda tekrar kullanın.
+- **Kendi sunucunuzda:** `RATE_LIMIT_MAX` varsayılanı 100, `RATE_LIMIT_MISS_MAX` belirtilmezse genel sınırla aynıdır. `RATE_LIMIT_WINDOW_MS` varsayılanı 300000'dir. Sayaçlar süreç belleğindedir; birden çok süreç arasında paylaşılmaz.
 - Konum listelerini cihazda saklayın, aynı anda yapılan aynı sorguları tek istekte birleştirin. Bir ay için her günü ayrı ayrı sorgulamak yerine `period=monthly` kullanın.
 - **Desteklenen Format:** `application/json`  
 

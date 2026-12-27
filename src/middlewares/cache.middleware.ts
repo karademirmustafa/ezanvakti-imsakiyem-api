@@ -83,7 +83,11 @@ export const globalCacheMiddleware = () => {
     const waiting = pending.get(key);
     if (waiting) {
       const result = await waiting;
-      if (!result || !serve(result, "COALESCED")) next();
+      if (res.destroyed) return;
+      if (!result || !serve(result, "COALESCED")) {
+        res.set("X-Cache", "MISS");
+        next();
+      }
       return;
     }
 

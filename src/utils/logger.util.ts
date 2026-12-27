@@ -13,7 +13,7 @@ const apiRoutes = Object.keys(require("../../src/docs/openapi.json").paths)
   }));
 
 function routeTemplate(req: Request): string {
-  const path = req.path;
+  const path = req.originalUrl?.split("?", 1)[0];
   if (path && /^\/api\//i.test(path)) {
     return apiRoutes.find(route => route.pattern.test(path))?.template || "/api/unmatched";
   }
@@ -72,6 +72,7 @@ const getLogData = (req: Request, res: Response, responseCode: number) => {
     responseTime,
     cacheStatus: res.get("X-Cache") || "BYPASS",
     retryAfter: res.get("Retry-After"),
+    rateLimitScope: res.get("X-RateLimit-Scope"),
     error: failed ? {
       name: responseCode === 499 ? "ConnectionClosed" :
         (typeof errorName === "string" && /^[A-Za-z_]{1,64}$/.test(errorName) ? errorName : "HttpError"),
