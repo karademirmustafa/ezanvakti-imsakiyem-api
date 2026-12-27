@@ -18,6 +18,45 @@ Ezan Vakti İmsakiyem API, T.C. Diyanet İşleri Başkanlığı tarafından yay�
 
 ---
 
+## Mobil SDK’lar ve geliştirici portalı
+
+Android ve iOS SDK’ları **API anahtarı, hesap veya kendi sunucunuz olmadan** çalışır. [Geliştirici portalında](https://developer.imsakiyem.com/) kurulum adımlarını inceleyebilir, [canlı örnekte](https://imsakiyem.com/#mobil-sdk) vakitleri görebilirsiniz.
+
+### Android (Kotlin)
+
+[Kurulum](https://developer.imsakiyem.com/sdk#android) · [GitHub](https://github.com/karademirmustafa/imsakiyem-android) · [AAR 1.0.0](https://github.com/karademirmustafa/imsakiyem-android/releases/download/1.0.0/imsakiyem-1.0.0.aar)
+
+Android 8.0 ve üzeri için AAR dosyasını `app/libs` dizinine yerleştirin. Kılavuzdaki Gradle bağımlılıklarını ve internet iznini ekleyin. Aşağıdaki fonksiyon yanıtı JSON metni olarak döndürür.
+
+```kotlin
+import com.imsakiyem.sdk.Imsakiyem
+
+private val api = Imsakiyem()
+
+suspend fun today() = api.prayerTimes("9509")
+```
+
+### iOS (Swift)
+
+[Kurulum](https://developer.imsakiyem.com/sdk#ios) · [GitHub](https://github.com/karademirmustafa/imsakiyem-ios)
+
+iOS 15 ve üzeri için Xcode’da Swift Package Manager ile `https://github.com/karademirmustafa/imsakiyem-ios.git` paketini ekleyin ve `Imsakiyem` ürününü seçin. Fonksiyon JSON yanıtını `Data` olarak döndürür.
+
+```swift
+import Foundation
+import Imsakiyem
+
+private let api = Imsakiyem()
+
+func today() async throws -> Data {
+    try await api.prayerTimes(district: "9509")
+}
+```
+
+İki örnek de [Yüksekova’nın bugünkü vakitlerini](https://ezanvakti.imsakiyem.com/api/v2/times?district=9509&period=daily) getirir. Başka bir ilçe için `9509` yerine o ilçenin kimliğini kullanın.
+
+Standart IP kotası geçerlidir. HTTP `429` alırsanız `Retry-After` süresi dolmadan yeniden denemeyin. [Yüksek kota başvurusu](https://developer.imsakiyem.com/) yalnızca kendi sunucusundan istek gönderenler içindir. **Sunucu token’ını mobil uygulamaya gömmeyin.**
+
 ## Ticari kullanım ve kaynak gösterme
 
 İmsakiyem API’yi ücretli veya reklam içeren uygulamalarda, web sitelerinde ve diğer ticari projelerde ücretsiz kullanabilirsiniz. **İmsakiyem’i kaynak göstermeniz, logomuzu kullanmanız veya sitemize bağlantı vermeniz gerekmez.**
@@ -178,7 +217,17 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9147/monthly?start
 
 ---
 **Not:** monthly ve yearly bulunduğu zaman aralığında ki ayı ve yılı alır.(Örn: 16 Mart aylık veri almak istendiğinde, 1-31 Mart arasını verir)
-## **⚠️ Kullanım Sınırlamaları**  
+## İsteğe bağlı uygulama kotası
+
+[Kota başvurusu](https://developer.imsakiyem.com/) ücretsizdir. Onaydan sonra takip kodunuzla token'ı **bir kez**, başvurudan itibaren 90 gün içinde alın. Teslim alınan token iptal edilene kadar geçerlidir. İptal için yalnızca token kimliğini iletin.
+
+```sh
+curl -H "Authorization: Bearer $IMSAKIYEM_TOKEN" "https://ezanvakti.imsakiyem.com/api/v2/times?district=9509"
+```
+
+Token'ı yalnızca güvenli sunucunuzda kullanın. URL, kaynak kod, mobil paket veya tarayıcıya eklemeyin. Sunucunuz yoksa anahtarsız erişimi kullanın. `/api/` isteklerinde IP kotası yerine token'ın tüm istemcilerde ortak son 5 dakikalık toplam ve önbellek dışı kotaları uygulanır. İkinci kota birincinin içindedir. Geçersiz veya iptal edilmiş `imsk_` token'ı 401, geçici doğrulama sorunu 503 döndürür.
+
+## **⚠️ Kullanım Sınırlamaları**
 - **İstek sınırı:** `ezanvakti.imsakiyem.com` her IP için son 300 saniyeye bakar. Tüm uçlar ortak **3.000 istek** kotasını paylaşır. Genel sınırı geçen istekler Redis'e ulaşmaz. Genel kotadan geçen her deneme sayılır; bunların en fazla **600** tanesi önbellekten karşılanmadan API işlemine devam edebilir. Bu iki kota toplanmaz.
 - **Önbellek:** `X-Cache: HIT` ve `COALESCED` yalnızca genel kotayı kullanır. Yanıt önbellekten alınamadığında, Redis devre dışıyken veya birleştirilen istek yeniden işlenirse ikinci kota da uygulanır. İkinci kota dolduğunda önbellekteki yanıtlar genel sınır içinde alınabilir.
 - **Başlıklar:** Başarılı yanıtlarda `RateLimit-Remaining` genel kotayı, varsa `X-RateLimit-Miss-Remaining` ikinci kotayı gösterir. HTTP 429 yanıtında `X-RateLimit-Scope` değeri `general` veya `miss` olur. `Retry-After` saniye cinsindendir; bu süreden sonra bir hak açılır, tüm kota sıfırlanmaz. Yıllık yanıtlar için sıkıştırma kullanın ve aynı sonucu cihazda tekrar kullanın.
@@ -274,6 +323,6 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/v2/districts/9220/prayer-times/
 - [ ] **Ramazan ve özel vakitler entegrasyonu**
 - [ ] **Güneş, ay ve kıble verileri**
 - [ ] **Websocket üzerinden gerçek zamanlı bildirimler**
-- [ ] **Mobil SDK'lar (Android/iOS)**
+- [x] **[Mobil SDK’lar (Android/iOS)](https://developer.imsakiyem.com/sdk)**
 - [ ] **Hesaplama yöntemlerine göre namaz vakitleri verisi**
 

@@ -1,4 +1,5 @@
 {
+  "security": [{}, { "DeveloperToken": [] }],
   "paths": {
     "/api/v2/countries": {
       "get": {
@@ -991,7 +992,7 @@
     "/api/v2/times": {
       "get": {
         "summary": "Namaz vakitleri",
-        "description": "İlçe ID’si (district=9509) veya koordinat (lat=37.54627&lon=44.25827) gönderin. Koordinat kullanırken district alanını boş bırakın. En yakın beş adaydan, seçilen aralıkta kaydı olan ilk ilçe döner. Gölbaşı (100008) Ankara Merkez (9206) saatlerini kullanır. Hesaplanamayan vakit null olur ve flags içinde no_time_computed yer alır.",
+        "description": "İlçe ID’si (district=9509) veya koordinat (lat=37.54627&lon=44.25827) gönderin. Koordinat kullanırken district alanını boş bırakın. En yakın beş adaydan, seçilen aralıkta kaydı olan ilk ilçe döner. Gölbaşı (100008) Ankara Merkez (9206) saatlerini kullanır. Hesaplanamayan vakit null olur ve flags içinde no_time_computed yer alır.\n\nSend a district ID or coordinates, not both. For coordinates, the API returns the first of the five nearest districts with records in the requested range. Gölbaşı (100008) uses Ankara Merkez (9206) times. Unavailable times are null with no_time_computed in flags.\n\n**Yüksekova: anahtarsız günlük sorgu / Keyless daily request**\n\n`GET /api/v2/times?district=9509&period=daily`\n\n- [Android / Kotlin](https://developer.imsakiyem.com/sdk#android): `api.prayerTimes(\"9509\")`\n- [iOS / Swift](https://developer.imsakiyem.com/sdk#ios): `try await api.prayerTimes(district: \"9509\")`",
         "tags": [
           "v2 - Namaz Vakitleri"
         ],
@@ -1599,6 +1600,13 @@
     }
   },
   "components": {
+    "securitySchemes": {
+      "DeveloperToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "İsteğe bağlı. Mobil SDK’lar anahtarsız çalışır. imsk_ ile başlayan token’ı yalnızca kendi HTTPS sunucunuzda kullanın. Geçersiz veya iptal edilmiş token: 401.\n\nOptional. Mobile SDKs require no API key. Use the imsk_ token only on your own HTTPS backend. Invalid or revoked tokens return 401."
+      }
+    },
     "parameters": {
       "LangParam": {
         "in": "query",

@@ -18,6 +18,45 @@ Prayer Times İmsakiyem API is a **free** API service that provides daily, weekl
 
 ---
 
+## Mobile SDKs and developer portal
+
+The Android and iOS SDKs work **without an API key, an account, or your own backend**. Visit the [developer portal](https://developer.imsakiyem.com/) for setup instructions or try the [live demo](https://imsakiyem.com/#mobil-sdk).
+
+### Android (Kotlin)
+
+[Setup](https://developer.imsakiyem.com/sdk#android) · [GitHub](https://github.com/karademirmustafa/imsakiyem-android) · [AAR 1.0.0](https://github.com/karademirmustafa/imsakiyem-android/releases/download/1.0.0/imsakiyem-1.0.0.aar)
+
+For Android 8.0 or later, place the AAR in `app/libs`. Add the Gradle dependencies and internet permission listed in the guide. The function returns the response as a JSON string.
+
+```kotlin
+import com.imsakiyem.sdk.Imsakiyem
+
+private val api = Imsakiyem()
+
+suspend fun today() = api.prayerTimes("9509")
+```
+
+### iOS (Swift)
+
+[Setup](https://developer.imsakiyem.com/sdk#ios) · [GitHub](https://github.com/karademirmustafa/imsakiyem-ios)
+
+For iOS 15 or later, add `https://github.com/karademirmustafa/imsakiyem-ios.git` via Swift Package Manager in Xcode and select the `Imsakiyem` product. The function returns the JSON response as `Data`.
+
+```swift
+import Foundation
+import Imsakiyem
+
+private let api = Imsakiyem()
+
+func today() async throws -> Data {
+    try await api.prayerTimes(district: "9509")
+}
+```
+
+Both examples fetch [today’s prayer times for Yüksekova](https://ezanvakti.imsakiyem.com/api/v2/times?district=9509&period=daily). Replace `9509` with another district ID to change the location.
+
+Standard per-IP limits apply. On HTTP `429`, wait for the interval in `Retry-After` before retrying. [Higher quotas](https://developer.imsakiyem.com/) are only for requests from your own backend. **Never embed a server token in a mobile app.**
+
 ## Commercial use and attribution
 
 You may use the İmsakiyem API free of charge in paid or ad-supported apps, websites, and other commercial projects. **You do not need to credit İmsakiyem, display our logo, or link to our website.**
@@ -162,7 +201,17 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9147/monthly?start
 ---
 **Note:** monthly and yearly return the month and year within the specified time range. (e.g., requesting monthly data for March 16 will return data for March 1-31)
 
-## **⚠️ Usage Limitations**  
+## Optional application quota
+
+[Apply for a quota](https://developer.imsakiyem.com/) for free. Once approved, use your tracking code to retrieve your token **once**, within 90 days of applying. A claimed token remains valid until revoked. Send only the token ID when requesting revocation.
+
+```sh
+curl -H "Authorization: Bearer $IMSAKIYEM_TOKEN" "https://ezanvakti.imsakiyem.com/api/v2/times?district=9509"
+```
+
+Use a trusted backend. Never put the token in URLs, source code, mobile packages or browser scripts. Without a backend, use anonymous access. For `/api/` requests, all clients sharing a token share its rolling five-minute total and uncached quotas instead of IP quotas. Uncached requests also count towards the total. Invalid or revoked `imsk_` tokens return 401; temporary verification failures return 503.
+
+## **⚠️ Usage Limitations**
 - **Rate limits:** On `ezanvakti.imsakiyem.com`, all endpoints share a **3,000 request** allowance per IP in the preceding 300 seconds. The general limit is checked before Redis. Each attempt admitted by that check counts, and at most **600** of those requests can proceed to API processing without a cached response. These allowances are not additive.
 - **Cache:** `X-Cache: HIT` and `COALESCED` use only the general allowance. Requests that cannot be served from cache, including Redis outages or a failed coalesced request that requires processing, also use the second allowance. Cached responses remain available up to the general limit when the second allowance is exhausted.
 - **Headers:** On success, `RateLimit-Remaining` shows the general allowance and `X-RateLimit-Miss-Remaining`, when present, shows the second allowance. On HTTP 429, `X-RateLimit-Scope` identifies the exhausted limit (`general` or `miss`). Wait the seconds specified by `Retry-After` for a slot to open, not a full quota reset. Use compression and reuse annual results locally.
@@ -234,6 +283,5 @@ Additional hierarchy and prayer-time shortcuts such as `GET /api/v2/districts/92
 1. **Ramadan and special times integration**
 2. **Sun, moon and qibla data**
 3. **Real-time notifications via WebSocket**
-4. **Mobile SDKs (Android/iOS)**
-5. **Prayer times data by calculation methods**
+4. **Prayer times data by calculation methods**
 

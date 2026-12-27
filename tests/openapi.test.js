@@ -2,6 +2,8 @@ const { swaggerSpec } = require("../dist/config/swagger.config");
 const { toTimeRow } = require("../dist/utils/v2-location.util");
 const { geoSchemas } = require("../dist/validations/v2/geo.validation");
 const fs = require("node:fs");
+const { renderMarkdown } = require("../dist/utils/markdown.util");
+const { marked } = require("marked");
 
 test("all OpenAPI references resolve and legacy endpoints are retained", () => {
   expect(swaggerSpec.info.version).toBe(require("../package.json").version);
@@ -38,8 +40,37 @@ test.each(["README.md", "README.en.md"])("%s links to the annual data and intera
   expect(doc).toContain("/api/v2/locations/nearest?lat=37.54627&lon=44.25827");
 });
 
+test("mobile SDK examples and installation links are available without authentication", () => {
+  const portal = "https://developer.imsakiyem.com/";
+  const operation = swaggerSpec.paths["/api/v2/times"].get;
+  expect(operation.security ?? swaggerSpec.security).toContainEqual({});
+  expect(swaggerSpec.externalDocs.url).toBe(portal);
+  const tr = renderMarkdown("README.md", "tr");
+  const en = renderMarkdown("README.en.md", "en");
+  const intro = marked.parse(swaggerSpec.info.description);
+  for (const html of [tr, en, intro]) {
+    expect(html).toContain(`href="${portal}"`);
+    for (const platform of ["android", "ios"]) {
+      expect(html).toContain(`href="${portal}sdk#${platform}"`);
+      expect(html).toContain(`href="https://github.com/karademirmustafa/imsakiyem-${platform}"`);
+    }
+  }
+  expect(tr).toContain("API anahtarı");
+  expect(en).toContain("without an API key");
+  expect(intro).toContain("anahtarsız");
+  expect(intro).toContain("without an API key");
+  const path = "/api/v2/times?district=9509&period=daily";
+  expect(operation.description).toContain("GET " + path);
+  const query = Object.fromEntries(new URL(path, swaggerSpec.servers[0].url).searchParams);
+  expect(geoSchemas.times.query.validate(query).error).toBeUndefined();
+  for (const html of [tr, en]) {
+    expect(html).toContain("language-kotlin");
+    expect(html).toContain("language-swift");
+    expect(html.replaceAll("&amp;", "&")).toContain(`href="${swaggerSpec.servers[0].url}${path}"`);
+  }
+});
+
 test.each(["tr", "en"])("published privacy notice is readable in %s", lang => {
-  const { renderMarkdown } = require("../dist/utils/markdown.util");
   const html = renderMarkdown(lang === "tr" ? "PRIVACY.md" : "PRIVACY.en.md", lang);
   expect(html).toContain(lang === "tr" ? "Gizlilik Politikası" : "Privacy Policy");
   expect(html).toContain(lang === "tr" ? "14 gün" : "14-day");
