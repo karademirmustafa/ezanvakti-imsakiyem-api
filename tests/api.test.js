@@ -139,6 +139,64 @@ test("Turkey local midnight expires implicit today at New Year", async () => {
   expect(svc.timesBetween).toHaveBeenLastCalledWith("9509", "2027-01-01", "2027-01-01");
 });
 
+test.each([
+  ["v2/times?district=9509", 43200],
+  ["v2/times?district=9509&period=weekly", 43200],
+  ["v2/times?district=9509&period=monthly", 86400],
+  ["v2/times?district=9509&period=yearly", 604800],
+  ["v2/times?district=9509&period=yearly&from=2027-01-01&to=2027-01-01", 3600],
+  ["prayer-times/9509", 86400],
+  ["prayer-times/9509/yearly?startDate=2027-01-01&endDate=2027-01-02", 3600],
+  ["v2/districts/9509/prayer-times/year", 604800],
+])("sets period-specific Redis TTL independently of HTTP freshness: %s", async (path, ttl) => {
+  setNow("2027-01-01T09:00:00Z");
+  v1.getPrayerTimesBetweenDates.mockResolvedValue([day("2027-01-01")]);
+  v1.getRawPrayerTimesBetweenDates.mockResolvedValue([day("2027-01-01")]);
+  const r = await get(path).expect(200);
+  expect(setToCache.mock.calls[0][2]).toBe(ttl);
+  if (path.startsWith("v2/times")) expect(r.headers["cache-control"]).toBe("public, max-age=3600");
+});
+
+test("implicit current month and year expire locally, fixed years remain valid", async () => {
+  setNow("2026-12-31T14:59:55Z");
+  svc.district.mockResolvedValue({ ...district, timezone: "Asia/Tokyo" });
+  for (const period of ["yearly", "monthly"]) {
+    await get("v2/times?district=9509&period=" + period).expect(200).expect("Cache-Control", "public, max-age=5");
+  }
+  await get(times + "&period=yearly").expect(200);
+  expect(setToCache.mock.calls.map(c => c[2])).toEqual([5, 5, 604800]);
+  jest.setSystemTime(new Date("2026-12-31T15:00:00Z"));
+  await get("v2/times?district=9509&period=yearly").expect("X-Cache", "MISS");
+  expect(svc.timesBetween).toHaveBeenLastCalledWith("9509", "2027-01-01", "2027-12-31");
+  await get(times + "&period=yearly").expect("X-Cache", "HIT");
+});
+
+test("annual coordinates remain short lived and private", async () => {
+  setNow("2027-02-03T07:00:00Z");
+  svc.nearest.mockResolvedValue([{ ...district, dist_m: 1234 }]);
+  await get("v2/times?lat=37.54&lon=44.25&period=yearly").expect(200).expect("Cache-Control", "no-store");
+  expect(setToCache.mock.calls[0][2]).toBe(300);
+});
+
+test("compressed v1 annual responses preserve rows, regenerate IDs and recover after corruption", async () => {
+  const path = "prayer-times/9509/yearly?startDate=2027-01-01";
+  const rows = Array.from({ length: 365 }, (_, i) => day(new Date(Date.UTC(2027, 0, i + 1)).toISOString().slice(0, 10)));
+  v1.getPrayerTimesBetweenDates.mockResolvedValue(rows);
+  const first = await get(path).set("X-Request-ID", "first").expect(200);
+  const second = await get(path).set("X-Request-ID", "second").expect(200);
+  expect(second.body.data).toEqual(first.body.data);
+  expect(second.body.requestId).toBe("second");
+  const hit = await get(path).expect("X-Cache", "HIT");
+  expect(hit.body.data).toEqual(first.body.data);
+  const [key, raw, ttl] = setToCache.mock.calls[0];
+  expect(ttl).toBe(604800);
+  expect(JSON.parse(raw).gzip).toBeTruthy();
+  expect(raw.length).toBeLessThan(first.text.length / 2);
+  cache.set(key, JSON.stringify({ expires: Date.now() + 10000, gzip: "corrupt" }));
+  await get(path).expect(200).expect("X-Cache", "MISS");
+  expect(v1.getPrayerTimesBetweenDates).toHaveBeenCalledTimes(2);
+});
+
 test("next cache does not outlive the next prayer", async () => {
   setNow("2027-01-01T02:43:57Z");
   const path = "v2/times/next?district=9509";

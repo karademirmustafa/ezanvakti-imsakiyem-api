@@ -3,6 +3,7 @@
 .git
 node_modules
 logs
+cache-state
 reports
 dist
 src/**/*.js

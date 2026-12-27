@@ -12,6 +12,7 @@
     "test": "npm run build && jest --runInBand",
     "security:scan": "node tools/security-scan.cjs",
     "benchmark:local": "node tools/benchmark.cjs",
+    "cache:refresh": "node tools/refresh-cache.cjs",
     "export:open-data": "node tools/export-open-data.cjs",
     "start": "node dist/server.js",
     "docker:dev": "docker-compose up --build",

@@ -3,6 +3,11 @@ import moment from "moment-timezone";
 import { resolveLanguage } from "../utils/language.util";
 import { Request, Response, NextFunction } from "express";
 import { getFromCache, setToCache } from "../utils/redis.util";
+import { prayerPeriod } from "../utils/request-route.util";
+import { Cached, decodeEntry, encodeEntry } from "../utils/cache-entry.util";
+import { cacheRevision } from "../utils/cache-revision.util";
+import { PrayerTimePeriods } from "../constants/enums";
+import { DEFAULT_TZ } from "../utils/v2-dates.util";
 
 export const cacheMiddleware = (
   keyPrefix: string,
@@ -27,25 +32,41 @@ export const cacheMiddleware = (
   };
 };
 
-type Cached = { body: string; expires: number };
 const pending = new Map<string, Promise<Cached | null>>();
+const day = 86400;
+const week = day * 7;
 
-function responseTTL(req: Request, body: any): number {
+function responseTTL(req: Request, body: any, period: string | undefined): number {
   const path = req.path.toLowerCase().replace(/\/$/, "");
   const short = Number(process.env.SHORT_CACHE_TIME || 3600);
-  const long = Number(process.env.LONG_CACHE_TIME || 86400);
+  const long = Number(process.env.LONG_CACHE_TIME || week);
   if (path === "/api/v2/times/next") {
     return Math.min(short, 15, body.data?.next?.remaining_seconds ?? 15);
   }
-  if (!path.includes("/prayer-times") && path !== "/api/v2/times") {
-    return path.startsWith("/api/v2/locations") ? Math.min(long, 3600) : long;
+  if (!period) {
+    return path.includes("/search") || path.endsWith("/nearest") ? Math.min(short, long) : long;
   }
   const times = Array.isArray(body.data) ? body.data : body.data?.times;
   if (!times?.length) return 0;
-  const timezone = body.meta?.timezone || body.data?.location?.district?.timezone || "Europe/Istanbul";
-  const now = moment.tz(timezone);
-  const midnight = now.clone().add(1, "day").startOf("day").diff(now, "seconds");
-  return Math.min(short, midnight, req.query.lat !== undefined ? 300 : short);
+  const timezone = body.meta?.timezone || body.data?.location?.district?.timezone || DEFAULT_TZ;
+  const start = moment.tz(req.startTime ?? Date.now(), timezone);
+  const until = (unit: "day" | "month" | "year") =>
+    Math.floor((start.add(1, unit).startOf(unit).valueOf() - Date.now()) / 1000);
+  switch (period) {
+    case PrayerTimePeriods.YEARLY: {
+      const ttl = Math.min(week, Number(process.env.YEARLY_CACHE_TIME || week));
+      const fixed = path === "/api/v2/times" ? req.query.date :
+        path.startsWith("/api/prayer-times/") && req.query.startDate;
+      return fixed ? ttl : Math.min(ttl, until("year"));
+    }
+    case PrayerTimePeriods.MONTHLY:
+      return Math.min(day, until("month"));
+    case PrayerTimePeriods.DAILY:
+    case PrayerTimePeriods.WEEKLY:
+      return until("day");
+    default:
+      return Math.min(short, until("day"));
+  }
 }
 
 export const globalCacheMiddleware = () => {
@@ -63,8 +84,11 @@ export const globalCacheMiddleware = () => {
     if (req.method !== "GET") return next();
     const lang = v2 ? resolveLanguage(req) : "";
     const geo = req.query.lat !== undefined || req.query.lon !== undefined;
-    const key = (geo ? "api:2:geo:" : "api:2:") + createHash("sha256").update(lang + ":" + req.originalUrl).digest("hex");
-    const cacheControl = (ttl: number) => geo ? "no-store" : `public, max-age=${ttl}`;
+    const revision = await cacheRevision();
+    if (res.destroyed) return;
+    const key = (geo ? "api:2:geo:" : "api:2:") + createHash("sha256").update(revision + lang + ":" + req.originalUrl).digest("hex");
+    const cacheControl = (ttl: number) => geo ? "no-store" : `public, max-age=${Math.min(3600, ttl)}`;
+    if (geo) res.set("Cache-Control", "no-store");
 
     function serve(entry: Cached, source: string) {
       const ttl = Math.floor((entry.expires - Date.now()) / 1000);
@@ -105,8 +129,9 @@ export const globalCacheMiddleware = () => {
       const raw = await getFromCache(key);
       if (res.destroyed) return;
       if (raw) {
-        const entry = JSON.parse(raw);
-        if (typeof entry?.body === "string" && Number.isFinite(entry.expires) && serve(entry, "HIT")) {
+        const entry = await decodeEntry(raw);
+        if (res.destroyed) return;
+        if (entry && serve(entry, "HIT")) {
           finish(entry);
           return;
         }
@@ -120,13 +145,17 @@ export const globalCacheMiddleware = () => {
         finish(null);
         return json(body);
       }
-      const ttl = Math.floor(Math.min(responseTTL(req, body), geo ? 300 : Infinity));
-      if (!(ttl > 0)) {
+      const period = prayerPeriod(req);
+      const ttl = Math.floor(Math.min(responseTTL(req, body, period), geo ? 300 : Infinity));
+      if (!Number.isSafeInteger(ttl) || ttl <= 0) {
         finish(null);
         return json(body);
       }
       const entry = { body: JSON.stringify(body), expires: Date.now() + ttl * 1000 };
-      void setToCache(key, JSON.stringify(entry), ttl).finally(() => finish(entry));
+      void encodeEntry(entry, period === PrayerTimePeriods.YEARLY)
+        .then(value => setToCache(key, value, ttl))
+        .catch(() => undefined)
+        .finally(() => finish(entry));
       res.removeListener("close", onAbort);
       if (compact) {
         res.set("Cache-Control", cacheControl(ttl));

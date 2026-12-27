@@ -40,6 +40,7 @@ Thumbs.db
 dist/**/*
 src/**/*.js
 /reports/
+/cache-state/
 open-data/prayer-times/tr-kktc/*.json.partial
 
 # ignore yarn.lock

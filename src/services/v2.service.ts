@@ -3,6 +3,7 @@ import { LocationV2Repository } from "../repositories/location-v2.repository";
 import { DistrictRepository } from "../repositories/district.repository";
 import { PrayerTimeRepository } from "../repositories/prayer-time.repository";
 import { dayToDate } from "../utils/v2-dates.util";
+import { cacheRevision } from "../utils/cache-revision.util";
 
 export function normalizeQuery(s: string): string {
   return s
@@ -22,13 +23,14 @@ export function normalizeQuery(s: string): string {
 
 type SearchItem = { id: string; country: string; state: string; region?: string; keys: string[] };
 const SEARCH_INDEX_TTL_MS = 60 * 60 * 1000;
-let searchIndexCache: { at: number; items: SearchItem[] } | null = null;
-let searchIndexLoading: Promise<SearchItem[]> | null = null;
+let searchIndexCache: { at: number; revision: string; items: SearchItem[] } | null = null;
+let searchIndexLoading: { revision: string; items: Promise<SearchItem[]> } | null = null;
 
 async function searchIndex(repo: LocationV2Repository): Promise<SearchItem[]> {
-  if (searchIndexCache && Date.now() - searchIndexCache.at < SEARCH_INDEX_TTL_MS) return searchIndexCache.items;
-  if (!searchIndexLoading) {
-    searchIndexLoading = (async () => {
+  const revision = await cacheRevision();
+  if (searchIndexCache?.revision === revision && Date.now() - searchIndexCache.at < SEARCH_INDEX_TTL_MS) return searchIndexCache.items;
+  if (searchIndexLoading?.revision !== revision) {
+    const loading = (async () => {
       const rows: any[] = await repo.searchKeys();
       const items = rows.map((r) => ({
         id: r._id as string,
@@ -37,13 +39,14 @@ async function searchIndex(repo: LocationV2Repository): Promise<SearchItem[]> {
         region: r.admin_region as string | undefined,
         keys: [r.name_normalized, ...(r.name_search || []), ...[r.name, r.name_en, ...Object.values(r.names || {})].filter(Boolean).map(normalizeQuery)].filter((k): k is string => typeof k === "string" && k.length > 0),
       }));
-      searchIndexCache = { at: Date.now(), items };
+      if (searchIndexLoading?.revision === revision) searchIndexCache = { at: Date.now(), revision, items };
       return items;
     })().finally(() => {
-      searchIndexLoading = null;
+      if (searchIndexLoading?.revision === revision) searchIndexLoading = null;
     });
+    searchIndexLoading = { revision, items: loading };
   }
-  return searchIndexLoading;
+  return searchIndexLoading.items;
 }
 
 @injectable()
