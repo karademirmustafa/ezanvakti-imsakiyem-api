@@ -1,5 +1,5 @@
 import { Request } from "express";
-import { PrayerTimePeriods, PrayerTimeScopes } from "../constants/enums";
+import { LocationTypes, PrayerTimePeriods, PrayerTimeScopes } from "../constants/enums";
 
 const apiRoutes = Object.keys(require("../../src/docs/openapi.json").paths)
   .concat("/api/prayer-times/{districtId}")
@@ -25,12 +25,49 @@ const scopePeriods = new Map<string, PrayerTimePeriods>([
   [PrayerTimeScopes.YEAR, PrayerTimePeriods.YEARLY],
 ]);
 
-function lastSegment(req: Request): string {
-  const path = req.originalUrl.split("?", 1)[0].replace(/\/$/, "");
+function decodeSegment(value: string): string {
   try {
-    return decodeURIComponent(path.slice(path.lastIndexOf("/") + 1));
+    return decodeURIComponent(value);
   } catch {
     return "";
+  }
+}
+
+function lastSegment(req: Request): string {
+  const path = req.originalUrl.split("?", 1)[0].replace(/\/$/, "");
+  return decodeSegment(path.slice(path.lastIndexOf("/") + 1));
+}
+
+const locationTypes = Object.values(LocationTypes);
+
+function knownLocationType(value: unknown): LocationTypes | "unknown" {
+  return locationTypes.find(type => type === value) ?? "unknown";
+}
+
+export function locationType(req: Request, route: string) {
+  switch (route) {
+    case "/api/locations/{type}":
+    case "/api/locations/search/{type}":
+      return knownLocationType(lastSegment(req));
+    case "/api/locations/{type}/{id}":
+      return knownLocationType(decodeSegment(req.originalUrl.split("/", 4)[3]));
+    case "/api/v2/search":
+      return knownLocationType(req.query?.type);
+    case "/api/v2/countries":
+    case "/api/v2/countries/{countryId}":
+    case "/api/v2/locations/countries":
+    case "/api/v2/locations/countries/{id}":
+      return LocationTypes.COUNTRIES;
+    case "/api/v2/countries/{countryId}/states":
+    case "/api/v2/states/{stateId}":
+      return LocationTypes.STATES;
+    case "/api/v2/states/{stateId}/districts":
+    case "/api/v2/districts/{districtId}":
+    case "/api/v2/locations/districts":
+    case "/api/v2/locations/districts/{id}":
+    case "/api/v2/locations/search":
+    case "/api/v2/locations/nearest":
+      return LocationTypes.DISTRICTS;
   }
 }
 

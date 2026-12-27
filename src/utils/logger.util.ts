@@ -4,7 +4,7 @@ import { Request, Response } from "express";
 import { randomUUID } from "node:crypto";
 import { STATUS_CODES } from "node:http";
 import { V2Error } from "../errors/v2.error";
-import { prayerPeriod, routeTemplate } from "./request-route.util";
+import { locationType, prayerPeriod, routeTemplate } from "./request-route.util";
 
 const logger = winston.createLogger({
   levels: winston.config.syslog.levels,
@@ -54,6 +54,7 @@ const getLogData = (req: Request, res: Response, responseCode: number) => {
     requestId,
     method: req.method,
     url,
+    locationType: locationType(req, url),
     prayerPeriod: prayerPeriod(req, url),
     responseCode,
     responseTime,

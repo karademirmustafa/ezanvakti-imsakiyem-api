@@ -1,5 +1,5 @@
 import mongoose, { Schema, Document } from "mongoose";
-import { PrayerTimePeriods } from "../constants/enums";
+import { LocationTypes, PrayerTimePeriods } from "../constants/enums";
 
 export interface ILog extends Document {
   timestamp: Date;
@@ -7,6 +7,7 @@ export interface ILog extends Document {
   requestId?: string;
   method?: string;
   url?: string;
+  locationType?: LocationTypes | "unknown";
   prayerPeriod?: PrayerTimePeriods | "unknown";
   responseCode?: number;
   responseTime?: number;
@@ -29,6 +30,7 @@ const logSchema: Schema = new Schema(
     requestId: { type: String },
     method: { type: String },
     url: { type: String },
+    locationType: { type: String, enum: [...Object.values(LocationTypes), "unknown"] },
     prayerPeriod: { type: String, enum: [...Object.values(PrayerTimePeriods), "unknown"] },
     responseCode: { type: Number },
     responseTime: { type: Number },

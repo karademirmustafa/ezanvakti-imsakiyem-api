@@ -14,7 +14,7 @@ We do not write submitted coordinates, query strings or full request URLs to app
 
 The server sees the IP address during the connection. To prevent abuse, the application uses a temporary secret to derive an in-memory counter key from the IP address. The rate limit window is five minutes. We do not write the IP or counter key to application logs.
 
-To monitor availability, diagnose errors and manage capacity, we may record the time, HTTP method, route template, requested timetable period (daily, weekly, monthly, yearly or custom range), random server-generated request ID, status, duration, response size, cache result, error type and retry delay. We exclude request bodies, referrers, user agent strings and client-supplied tracking IDs from these logs.
+To monitor availability, diagnose errors and manage capacity, we may record the time, HTTP method, route template, requested location type (country, state or district, without location IDs), requested timetable period (daily, weekly, monthly, yearly or custom range), random server-generated request ID, status, duration, response size, cache result, error type and retry delay. We exclude request bodies, referrers, user agent strings and client-supplied tracking IDs from these logs.
 
 ## Retention
 

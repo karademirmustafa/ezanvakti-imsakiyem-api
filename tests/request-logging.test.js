@@ -174,3 +174,55 @@ test.each([
   await doc.validate();
   expect(doc.prayerPeriod).toBe(expected);
 });
+
+test.each([
+  ["/locations/countries", "countries"],
+  ["/locations/%73tates/?countryId=private-value", "states"],
+  ["/locations/districts?stateId=private-value", "districts"],
+  ["/locations/countries/private-value", "countries"],
+  ["/locations/states/private-value", "states"],
+  ["/locations/search/districts?q=private-value", "districts"],
+  ["/locations/private-value/countries", "unknown"],
+  ["/locations/%ZZ", "unknown"],
+  ["/v2/countries", "countries"],
+  ["/v2/countries/private-value", "countries"],
+  ["/v2/countries/private-value/states", "states"],
+  ["/v2/states/private-value", "states"],
+  ["/v2/states/private-value/districts", "districts"],
+  ["/v2/districts/private-value", "districts"],
+  ["/v2/search?type=states&q=private-value", "states"],
+  ["/v2/search?type=private-value", "unknown"],
+  ["/v2/search?type=countries&type=states", "unknown"],
+  ["/v2/locations/countries", "countries"],
+  ["/v2/locations/countries/private-value", "countries"],
+  ["/v2/locations/districts?countryId=private-value", "districts"],
+  ["/v2/locations/districts/private-value", "districts"],
+  ["/v2/locations/search?q=private-value", "districts"],
+  ["/v2/locations/nearest?lat=37.54321&lon=44.23456", "districts"],
+  ["/v2/districts/private-value/prayer-times/year", undefined],
+  ["/v2/times?district=private-value&type=states", undefined],
+])("logs only the location category before routing: %s", async (path, expected) => {
+  const early = express();
+  early.use(requestLoggingMiddleware, (req, res) => res.set("X-Cache", "COALESCED").end());
+  await request(early).get("/api" + path).expect(200);
+  const data = logger.info.mock.calls[0][1];
+  expect(data.locationType).toBe(expected);
+  expect(JSON.stringify(data)).not.toMatch(/37\.54321|44\.23456|private-value|%ZZ/);
+  const doc = new Log({ ...data, level: "info", message: "Request Logged" });
+  await doc.validate();
+  expect(doc.locationType).toBe(expected);
+});
+
+test.each(["general", "miss"])("keeps the location type but not the ID for %s limits", async scope => {
+  const early = express();
+  early.use(requestLoggingMiddleware, (req, res) => res.set("X-RateLimit-Scope", scope).sendStatus(429));
+  await request(early).get("/api/locations/districts?stateId=private-value").expect(429);
+  expect(failure(429)).toMatchObject({
+    url: "/api/locations/{type}", locationType: "districts", rateLimitScope: scope,
+  });
+});
+
+test("MongoDB rejects unrecognized location categories", async () => {
+  const doc = new Log({ timestamp: new Date(), level: "info", message: "Request Logged", locationType: "private-value" });
+  await expect(doc.validate()).rejects.toMatchObject({ errors: { locationType: expect.anything() } });
+});
