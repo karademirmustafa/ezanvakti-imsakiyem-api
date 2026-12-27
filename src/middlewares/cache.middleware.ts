@@ -63,7 +63,7 @@ export const globalCacheMiddleware = () => {
     if (req.method !== "GET") return next();
     const lang = v2 ? resolveLanguage(req) : "";
     const geo = req.query.lat !== undefined || req.query.lon !== undefined;
-    const key = (geo ? "geo:3:" : "api:2:") + createHash("sha256").update(lang + ":" + req.originalUrl).digest("hex");
+    const key = (geo ? "api:2:geo:" : "api:2:") + createHash("sha256").update(lang + ":" + req.originalUrl).digest("hex");
     const cacheControl = (ttl: number) => geo ? "no-store" : `public, max-age=${ttl}`;
 
     function serve(entry: Cached, source: string) {

@@ -116,7 +116,7 @@ test("nearest stores only a short-lived result under an opaque key, with no brow
   await get(path).expect(200).expect("Cache-Control", "no-store").expect("X-Cache", "MISS");
   await get(path).expect(200).expect("Cache-Control", "no-store").expect("X-Cache", "HIT");
   const [key, data, ttl] = setToCache.mock.calls[0];
-  expect(key).toMatch(/^geo:3:[a-f0-9]{64}$/);
+  expect(key).toMatch(/^api:2:geo:[a-f0-9]{64}$/);
   expect(data).not.toMatch(/37\.54321|44\.45678/);
   expect(ttl).toBe(300);
 });
