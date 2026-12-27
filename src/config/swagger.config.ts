@@ -7,7 +7,7 @@ export const swaggerSpec = {
         name: require("../../package.json").license,
         url: "https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/blob/main/LICENSE",
       },
-      description: "T.C. Diyanet İşleri Başkanlığı tarafından yayınlanan, dünya genelindeki ülkelerin ezan vakitlerini haftalık, aylık ve yıllık olarak sunan API hizmetidir.Kaynak kodlarına GitHub üzerinden ulaşabilirsiniz: [GitHub Repository](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api)",
+      description: "Diyanet İşleri Başkanlığı kaynaklı namaz vakitleri ve konumlar.\n\n[Gizlilik politikası](https://ezanvakti.imsakiyem.com/privacy) · [Privacy policy](https://ezanvakti.imsakiyem.com/privacy/en) · [GitHub](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api)",
     },
     servers: [
       {

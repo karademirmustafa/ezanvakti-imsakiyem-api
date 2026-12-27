@@ -1,0 +1,131 @@
+const express = require("express");
+const request = require("supertest");
+const { EventEmitter } = require("node:events");
+
+jest.mock("winston-daily-rotate-file", () => ({}));
+jest.mock("winston", () => ({
+  ...jest.requireActual("winston"),
+  transports: { DailyRotateFile: jest.fn(), Console: jest.fn() },
+  createLogger: () => ({ add: jest.fn(), info: jest.fn(), error: jest.fn() }),
+}));
+
+const { logger } = require("../dist/utils/logger.util");
+const { requestLoggingMiddleware } = require("../dist/middlewares/logger.middleware");
+const { requestIdMiddleware } = require("../dist/middlewares/request-id.middleware");
+const { extendResponse } = require("../dist/middlewares/response-extender.middleware");
+const { errorHandler } = require("../dist/middlewares/error.middleware");
+const { notFoundMiddleware } = require("../dist/middlewares/not-found.middleware");
+const { V2Error } = require("../dist/errors/v2.error");
+const Log = require("../dist/models/log.model").default;
+
+const app = express();
+app.use(requestLoggingMiddleware, express.json(), requestIdMiddleware, extendResponse());
+app.get("/ok/:cache", (req, res) => res.set("X-Cache", req.params.cache).success());
+app.get("/compact", (req, res, next) => {
+  res.locals.compactV2 = true;
+  next(new V2Error(400, "INVALID_DATE", "private-value"));
+});
+app.get("/failure", () => { throw new Error("private-value"); });
+app.use(notFoundMiddleware, errorHandler);
+
+beforeEach(() => jest.clearAllMocks());
+
+function failure(status) {
+  expect(logger.error).toHaveBeenCalledTimes(1);
+  const [message, data] = logger.error.mock.calls[0];
+  expect(message).toBe("Request Failed");
+  expect(data).toMatchObject({
+    responseCode: status,
+    responseTime: expect.any(Number),
+    requestId: expect.any(String),
+  });
+  expect(JSON.stringify(data)).not.toContain("private-value");
+  return data;
+}
+
+test.each(["HIT", "MISS", "COALESCED"])("records %s exactly once", async cacheStatus => {
+  const r = await request(app).get("/ok/" + cacheStatus).expect(200);
+  expect(logger.error).not.toHaveBeenCalled();
+  expect(logger.info).toHaveBeenCalledTimes(1);
+  expect(logger.info.mock.calls[0][1]).toMatchObject({
+    responseCode: 200, cacheStatus, requestId: r.headers["x-request-id"],
+  });
+});
+
+test("records 304 without marking it as a failure", async () => {
+  await request(app).get("/ok/HIT").set("If-None-Match", "*").expect(304);
+  expect(logger.error).not.toHaveBeenCalled();
+  expect(logger.info.mock.calls[0][1]).toMatchObject({ responseCode: 304, cacheStatus: "HIT" });
+});
+
+test.each([["/compact", 400], ["/missing", 404], ["/failure", 500]])(
+  "records final status for %s without raw error, query or referrer", async (path, status) => {
+    const r = await request(app).get(path + "?key=private-value")
+      .set("Referer", "https://example.com/?key=private-value").expect(status);
+    expect(logger.info).not.toHaveBeenCalled();
+    const data = failure(status);
+    expect(data.url).toBe(status === 404 ? "unmatched" : path);
+    expect(data.requestId).toBe(r.headers["x-request-id"]);
+    if (status === 400) expect(data.error.name).toBe("INVALID_DATE");
+    expect(data.error.stack).toBeUndefined();
+  }
+);
+
+test("records early JSON parsing errors with a generated ID", async () => {
+  await request(app).post("/").type("json").send("{private-value").expect(400);
+  failure(400);
+});
+
+test("records 429 and retry window even when the limiter ends the response", async () => {
+  const limit = process.env.RATE_LIMIT_MAX;
+  process.env.RATE_LIMIT_MAX = "1";
+  const { rateLimiter } = require("../dist/middlewares/rate-limit.middleware");
+  if (limit === undefined) delete process.env.RATE_LIMIT_MAX;
+  else process.env.RATE_LIMIT_MAX = limit;
+  const limited = express();
+  limited.use(requestLoggingMiddleware, requestIdMiddleware, rateLimiter);
+  limited.get("/", (req, res) => res.send("ok"));
+  await request(limited).get("/").expect(200);
+  const r = await request(limited).get("/?key=private-value").expect(429);
+  expect(logger.info).toHaveBeenCalledTimes(1);
+  expect(failure(429)).toMatchObject({
+    cacheStatus: "BYPASS", retryAfter: r.headers["retry-after"],
+  });
+  expect(Number(r.headers["retry-after"])).toBeGreaterThan(0);
+});
+
+test("an interrupted response logs 499 only once", () => {
+  const res = Object.assign(new EventEmitter(), { locals: {}, get: () => undefined, statusCode: 200 });
+  requestLoggingMiddleware({ originalUrl: "/?key=private-value", headers: {} }, res, jest.fn());
+  res.emit("close");
+  res.emit("finish");
+  expect(failure(499).error.name).toBe("ConnectionClosed");
+  expect(logger.info).not.toHaveBeenCalled();
+});
+
+test.each([["/ok/MISS", 200], ["/compact", 400], ["/unknown/37.54321", 404], ["/failure", 500]])(
+  "only server metadata reaches logs for %s", async (path, status) => {
+    const r = await request(app).get(path + "?lat=37.54321&lon=44.23456&token=private-value")
+      .set("X-Forwarded-For", "203.0.113.12")
+      .set("X-Request-ID", "37.54321")
+      .set("X-Correlation-ID", "203.0.113.12")
+      .set("Referer", "https://example.com/?lon=44.23456")
+      .set("User-Agent", "private-value")
+      .expect(status);
+    expect(r.headers["x-request-id"]).toBe("37.54321");
+    const data = status === 200 ? logger.info.mock.calls[0][1] : failure(status);
+    expect(data.logVersion).toBe(2);
+    expect(JSON.stringify(data)).not.toMatch(/37\.54321|44\.23456|203\.0\.113\.12|private-value|127\.0\.0\.1/);
+    for (const key of ["ipAddress", "userAgent", "referrer", "query", "params", "correlationId"]) {
+      expect(data).not.toHaveProperty(key);
+      expect(Log.schema.path(key)).toBeUndefined();
+    }
+    if (status === 200) expect(data.url).toBe("/ok/:cache");
+  }
+);
+
+test("MongoDB logs expire 14 days after request time", () => {
+  expect(Log.schema.indexes()).toContainEqual([
+    { timestamp: 1 }, expect.objectContaining({ expireAfterSeconds: 1209600 }),
+  ]);
+});

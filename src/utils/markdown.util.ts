@@ -23,6 +23,11 @@ export const renderMarkdown = (filePath: string, lang: string = "tr"): string =>
 
     const fileContent = fs.readFileSync(filePath, "utf8");
     const htmlContent = marked.parse(fileContent);
+    const title = path.basename(filePath).startsWith("PRIVACY.")
+      ? (lang === "tr" ? "Gizlilik Politikası" : "Privacy Policy")
+      : path.basename(path.dirname(filePath)) === "prayer-times"
+        ? (lang === "tr" ? "Açık veri" : "Open data")
+        : (lang === "tr" ? "Dokümantasyon" : "Documentation");
 
     return `
       <!DOCTYPE html>
@@ -30,7 +35,7 @@ export const renderMarkdown = (filePath: string, lang: string = "tr"): string =>
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>İmsakiyem API | ${path.basename(path.dirname(filePath)) === "prayer-times" ? (lang === "tr" ? "Açık veri" : "Open data") : (lang === "tr" ? "Dokümantasyon" : "Documentation")}</title>
+        <title>İmsakiyem API | ${title}</title>
         <style>
           body {
             font-family: system-ui, sans-serif;

@@ -6,12 +6,25 @@ const requestLoggingMiddleware = (
   res: Response,
   next: NextFunction
 ) => {
-  res.on("finish", () => {
-    const logData = getLogData(req, res);
-    if (res.statusCode >= 200 && res.statusCode < 300) {
+  req.startTime = Date.now();
+  const record = (status: number) => {
+    const logData = getLogData(req, res, status);
+    if (status >= 400) {
+      logger.error("Request Failed", logData);
+    } else {
       logger.info("Request Logged", logData);
     }
-  });
+  };
+  const onClose = () => {
+    res.removeListener("finish", onFinish);
+    record(499);
+  };
+  const onFinish = () => {
+    res.removeListener("close", onClose);
+    record(res.statusCode);
+  };
+  res.once("close", onClose);
+  res.once("finish", onFinish);
 
   next();
 };

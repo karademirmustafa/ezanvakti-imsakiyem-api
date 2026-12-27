@@ -1,6 +1,8 @@
 # **Ezan Vakti İmsakiyem API Dokümantasyonu** 
 ---
-*v1.1.0 | Belge güncellemesi: 20 Aralık 2026*
+*v1.1.0 | Belge güncellemesi: 27 Aralık 2026*
+
+[Gizlilik politikası](https://ezanvakti.imsakiyem.com/privacy) · [Privacy policy](https://ezanvakti.imsakiyem.com/privacy/en)
 
 [Swagger UI](https://ezanvakti.imsakiyem.com/api-docs/) · [OpenAPI JSON](https://ezanvakti.imsakiyem.com/api-docs/json) · [2025 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.0.0/prayer-times.2025.json) · [2026 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.0.0/prayer-times.2026.json) · [2027 JSON](https://github.com/karademirmustafa/ezanvakti-imsakiyem-api/releases/download/v1.1.0/prayer-times.2027.json)
 

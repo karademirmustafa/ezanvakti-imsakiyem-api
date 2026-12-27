@@ -4,7 +4,7 @@ export const requestIdMiddleware = (req: any, res: any, next: any) => {
   req.id = req.headers["x-request-id"] || uuidv4();
 
   req.correlationId = req.headers["x-correlation-id"] || req.id;
-  req.startTime = Date.now();
+  req.startTime ??= Date.now();
 
   res.setHeader("x-request-id", req.id);
   res.setHeader("x-correlation-id", req.correlationId);

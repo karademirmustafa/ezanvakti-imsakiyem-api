@@ -31,7 +31,7 @@ export class LogWorker {
       return;
     }
 
-    const allLogs: { [key: string]: ILog } = {};
+    const allLogs = new Map<string, ILog>();
     const errorLogs: Set<string> = new Set();
 
     for (const file of files) {
@@ -47,16 +47,17 @@ export class LogWorker {
       for (const entry of logEntries) {
         try {
           const logData: ILog = JSON.parse(entry);
+          if (logData.logVersion !== 2 || !logData.requestId) continue;
           const requestId = logData.requestId;
 
           if (file.includes("errors")) {
             errorLogs.add(requestId);
-            allLogs[requestId] = logData;
+            allLogs.set(requestId, logData);
           } else if (!errorLogs.has(requestId)) {
-            allLogs[requestId] = logData;
+            allLogs.set(requestId, logData);
           }
         } catch (error) {
-          console.error(`Log satırı işlenemedi: ${entry}`);
+          console.error("Log satırı işlenemedi.");
         }
       }
 
@@ -64,7 +65,7 @@ export class LogWorker {
       console.log(`İşlendi ve dosya temizlendi: ${file}`);
     }
 
-    for (const log of Object.values(allLogs)) {
+    for (const log of allLogs.values()) {
       await this.logService.createLog(log);
     }
 

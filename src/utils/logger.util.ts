@@ -1,6 +1,9 @@
 import * as winston from "winston";
 import "winston-daily-rotate-file";
 import { Request, Response } from "express";
+import { randomUUID } from "node:crypto";
+import { STATUS_CODES } from "node:http";
+import { V2Error } from "../errors/v2.error";
 
 const logger = winston.createLogger({
   levels: winston.config.syslog.levels,
@@ -37,21 +40,28 @@ if (process.env.NODE_ENV !== "production") {
   );
 }
 
-const getLogData = (req: Request, res: Response) => {
+const getLogData = (req: Request, res: Response, responseCode: number) => {
   const responseTime = req.startTime ? Date.now() - req.startTime : undefined;
+  const requestId = !req.headers["x-request-id"] && req.id ? req.id : randomUUID();
+  const failed = responseCode >= 400;
+  const error = res.locals.requestError;
+  const errorName = error instanceof V2Error ? error.code : error?.name;
+  const route = req.route?.path;
   return {
     timestamp: new Date().toISOString(),
-    correlationId: req.correlationId,
-    requestId: req.id,
+    logVersion: 2,
+    requestId,
     method: req.method,
-    url: req.originalUrl,
-    query: req.query || {},
-    params: req.params,
-    responseCode: res.statusCode,
+    url: typeof route === "string" && route !== "*" ? route : "unmatched",
+    responseCode,
     responseTime,
-    userAgent: req.headers["user-agent"] || "Unknown",
-    ipAddress: req.ip || "Unknown",
-    referrer: req.get("Referrer") || req.get("Referer") || "Direct",
+    cacheStatus: res.get("X-Cache") || "BYPASS",
+    retryAfter: res.get("Retry-After"),
+    error: failed ? {
+      name: responseCode === 499 ? "ConnectionClosed" :
+        (typeof errorName === "string" && /^[A-Za-z_]{1,64}$/.test(errorName) ? errorName : "HttpError"),
+      message: responseCode === 499 ? "Connection closed before finish" : STATUS_CODES[responseCode],
+    } : undefined,
     contentLength: res.get("Content-Length"),
   };
 };

@@ -109,6 +109,18 @@ test("coordinates skip candidates without data, use bounded TTL and no raw coord
   expect(setToCache.mock.calls[0][2]).toBeLessThanOrEqual(300);
 });
 
+test("nearest stores only a short-lived result under an opaque key, with no browser caching", async () => {
+  const path = "v2/locations/nearest?lat=37.54321&lon=44.45678";
+  svc.nearest.mockResolvedValue([{ ...district, dist_m: 200 }]);
+  svc.parentMaps = jest.fn().mockResolvedValue(() => ({}));
+  await get(path).expect(200).expect("Cache-Control", "no-store").expect("X-Cache", "MISS");
+  await get(path).expect(200).expect("Cache-Control", "no-store").expect("X-Cache", "HIT");
+  const [key, data, ttl] = setToCache.mock.calls[0];
+  expect(key).toMatch(/^geo:3:[a-f0-9]{64}$/);
+  expect(data).not.toMatch(/37\.54321|44\.45678/);
+  expect(ttl).toBe(300);
+});
+
 test.each(["", "district=9509&lat=2&lon=1", "lat=91&lon=1", "district=9509&date=2027-02-29",
   "district=9509&from=2027-01-01", "district=9509&from=2027-01-01&to=2028-01-02",
   "district=9509&lang=bad"])("rejects invalid input without caching: %s", async query => {

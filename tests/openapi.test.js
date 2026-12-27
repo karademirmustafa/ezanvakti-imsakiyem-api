@@ -31,5 +31,15 @@ test.each(["README.md", "README.en.md"])("%s links to the annual data and intera
   const doc = fs.readFileSync(file, "utf8");
   for (const year of [2025, 2026, 2027]) expect(doc).toContain("prayer-times." + year + ".json");
   expect(doc).toContain("/api-docs/json");
+  expect(doc).toContain("https://ezanvakti.imsakiyem.com/privacy");
   expect(doc).toContain("/api/v2/locations/nearest?lat=37.54627&lon=44.25827");
+});
+
+test.each(["tr", "en"])("published privacy notice is readable in %s", lang => {
+  const { renderMarkdown } = require("../dist/utils/markdown.util");
+  const html = renderMarkdown(lang === "tr" ? "PRIVACY.md" : "PRIVACY.en.md", lang);
+  expect(html).toContain(lang === "tr" ? "Gizlilik Politikası" : "Privacy Policy");
+  expect(html).toContain(lang === "tr" ? "14 gün" : "14-day");
+  expect(html).toContain("mailto:karademirbayburt@gmail.com");
+  expect(swaggerSpec.info.description).toContain("https://ezanvakti.imsakiyem.com/privacy");
 });

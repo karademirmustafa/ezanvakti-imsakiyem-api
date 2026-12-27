@@ -2,7 +2,6 @@ import { Request, Response, NextFunction } from "express";
 import { MESSAGES } from "../constants/messages.constants";
 import { ValidationError, NotFoundError } from "../errors";
 import { V2Error } from "../errors/v2.error";
-import { logger, getLogData } from "../utils/logger.util";
 
 export function errorHandler(
   err: any,
@@ -10,6 +9,17 @@ export function errorHandler(
   res: Response,
   next: NextFunction
 ) {
+  res.locals.requestError = err;
+  if (res.headersSent) return next(new Error(MESSAGES.ERROR.INTERNAL_SERVER_ERROR));
+  if (!res.error) {
+    const status = err.statusCode || 500;
+    res.status(status).json({
+      success: false,
+      code: status,
+      message: status < 500 ? MESSAGES.ERROR.VALIDATION_FAILED : MESSAGES.ERROR.INTERNAL_SERVER_ERROR,
+    });
+    return;
+  }
   if (res.locals.compactV2 && (err instanceof V2Error || err instanceof ValidationError)) {
     const status = err instanceof V2Error ? err.status : 400;
     const error = err instanceof V2Error
@@ -25,16 +35,6 @@ export function errorHandler(
     process.env.NODE_ENV === "development"
       ? err.stack || MESSAGES.ERROR.NOT_DETAIL
       : MESSAGES.ERROR.NOT_DETAIL;
-
-  const logData = getLogData(req, res);
-  logger.error("Error Handled", {
-    ...logData,
-    error: {
-      name: err.name,
-      stack: err.stack,
-      message,
-    },
-  });
 
   if (err instanceof ValidationError) {
     return res.validationError(err.errors, err.message);

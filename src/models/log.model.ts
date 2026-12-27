@@ -2,23 +2,19 @@ import mongoose, { Schema, Document } from "mongoose";
 
 export interface ILog extends Document {
   timestamp: Date;
-  correlationId?: string;
+  logVersion?: number;
   requestId?: string;
   method?: string;
   url?: string;
-  query?: Record<string, any>;
-  params?: Record<string, any>;
   responseCode?: number;
   responseTime?: number;
-  userAgent?: string;
-  ipAddress?: string;
-  referrer?: string;
+  cacheStatus?: string;
+  retryAfter?: string;
   contentLength?: string;
   level: string;
   message: string;
   error?: {
     name?: string;
-    stack?: string;
     message?: string;
   };
 }
@@ -26,23 +22,19 @@ export interface ILog extends Document {
 const logSchema: Schema = new Schema(
   {
     timestamp: { type: Date, required: true },
-    correlationId: { type: String },
+    logVersion: { type: Number },
     requestId: { type: String },
     method: { type: String },
     url: { type: String },
-    query: { type: Object },
-    params: { type: Object },
     responseCode: { type: Number },
     responseTime: { type: Number },
-    userAgent: { type: String },
-    ipAddress: { type: String },
-    referrer: { type: String },
+    cacheStatus: { type: String },
+    retryAfter: { type: String },
     contentLength: { type: String },
     level: { type: String, required: true },
     message: { type: String, required: true },
     error: {
       name: { type: String },
-      stack: { type: String },
       message: { type: String },
     },
   },
@@ -51,5 +43,7 @@ const logSchema: Schema = new Schema(
     versionKey: false,
   }
 );
+
+logSchema.index({ timestamp: 1 }, { name: "logs_expire_14d", expireAfterSeconds: 14 * 86400 });
 
 export default mongoose.model<ILog>("Log", logSchema);

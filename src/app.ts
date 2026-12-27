@@ -55,6 +55,14 @@ server.setConfig((app) => {
   
   app.use(globalCacheMiddleware());
 
+  app.get(["/privacy", "/gizlilik", "/PRIVACY.md"], (req, res) => {
+    res.send(renderMarkdown(path.join(__dirname, "../PRIVACY.md"), "tr"));
+  });
+
+  app.get(["/privacy/en", "/PRIVACY.en.md"], (req, res) => {
+    res.send(renderMarkdown(path.join(__dirname, "../PRIVACY.en.md"), "en"));
+  });
+
   app.get("/", (req, res) => {
     const filePath = path.join(__dirname, "../README.md");
     const htmlContent = renderMarkdown(filePath, "tr");

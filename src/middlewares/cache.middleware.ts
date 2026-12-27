@@ -62,7 +62,9 @@ export const globalCacheMiddleware = () => {
     if (v2) res.vary("Accept-Language");
     if (req.method !== "GET") return next();
     const lang = v2 ? resolveLanguage(req) : "";
-    const key = "api:2:" + createHash("sha256").update(lang + ":" + req.originalUrl).digest("hex");
+    const geo = req.query.lat !== undefined || req.query.lon !== undefined;
+    const key = (geo ? "geo:3:" : "api:2:") + createHash("sha256").update(lang + ":" + req.originalUrl).digest("hex");
+    const cacheControl = (ttl: number) => geo ? "no-store" : `public, max-age=${ttl}`;
 
     function serve(entry: Cached, source: string) {
       const ttl = Math.floor((entry.expires - Date.now()) / 1000);
@@ -70,7 +72,7 @@ export const globalCacheMiddleware = () => {
       const data = compact ? entry.body : JSON.parse(entry.body);
       res.set("X-Cache", source);
       if (compact) {
-        res.set("Cache-Control", `public, max-age=${ttl}`);
+        res.set("Cache-Control", cacheControl(ttl));
         res.type("application/json").send(entry.body);
       } else {
         res.json(data);
@@ -114,7 +116,7 @@ export const globalCacheMiddleware = () => {
         finish(null);
         return json(body);
       }
-      const ttl = Math.floor(responseTTL(req, body));
+      const ttl = Math.floor(Math.min(responseTTL(req, body), geo ? 300 : Infinity));
       if (!(ttl > 0)) {
         finish(null);
         return json(body);
@@ -123,7 +125,7 @@ export const globalCacheMiddleware = () => {
       void setToCache(key, JSON.stringify(entry), ttl).finally(() => finish(entry));
       res.removeListener("close", onAbort);
       if (compact) {
-        res.set("Cache-Control", `public, max-age=${ttl}`);
+        res.set("Cache-Control", cacheControl(ttl));
         return res.type("application/json").send(entry.body);
       }
       return json(body);
