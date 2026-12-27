@@ -14,7 +14,7 @@ Gönderdiğiniz koordinatları, sorgu metnini veya tam istek adresini uygulaman�
 
 Ağ bağlantısı sırasında sunucu IP adresini görür. Kötüye kullanımı önlemek için uygulama, adresi geçici bir anahtarla dönüştürerek bellekte istek sayar. Hız sınırı penceresi 5 dakikadır. IP adresini veya bu sayaç anahtarını uygulama günlüklerine yazmayız.
 
-Hizmetin çalışmasını izlemek, hataları çözmek ve kapasiteyi yönetmek için zaman, HTTP yöntemi, uç nokta şablonu, sunucunun rastgele ürettiği istek kimliği, durum kodu, yanıt süresi ve boyutu, önbellek sonucu, hata türü ve yeniden deneme süresini kaydedebiliriz. İstek gövdesini, yönlendiren sayfayı, cihazın kullanıcı aracısı metnini veya istemcinin sağladığı takip kimliklerini bu kayıtlara eklemeyiz.
+Hizmetin çalışmasını izlemek, hataları çözmek ve kapasiteyi yönetmek için zaman, HTTP yöntemi, uç nokta şablonu, istenen vakit dönemi (günlük, haftalık, aylık, yıllık veya özel aralık), sunucunun rastgele ürettiği istek kimliği, durum kodu, yanıt süresi ve boyutu, önbellek sonucu, hata türü ve yeniden deneme süresini kaydedebiliriz. İstek gövdesini, yönlendiren sayfayı, cihazın kullanıcı aracısı metnini veya istemcinin sağladığı takip kimliklerini bu kayıtlara eklemeyiz.
 
 ## Saklama süresi
 

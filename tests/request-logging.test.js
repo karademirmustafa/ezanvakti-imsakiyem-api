@@ -136,5 +136,41 @@ test.each([200, 429])("records API templates even before routing (%s)", async st
   await request(early).get("/api/prayer-times/37.54321/daily?lon=44.23456").expect(status);
   const data = status === 200 ? logger.info.mock.calls[0][1] : failure(status);
   expect(data.url).toBe("/api/prayer-times/{districtId}/{period}");
+  expect(data.prayerPeriod).toBe("daily");
   expect(JSON.stringify(data)).not.toMatch(/37\.54321|44\.23456/);
+});
+
+test.each([
+  ["/prayer-times/12345", "monthly"],
+  ["/prayer-times/12345/%64aily/", "daily"],
+  ["/prayer-times/12345/weekly?startDate=2027-01-01", "weekly"],
+  ["/prayer-times/12345/monthly", "monthly"],
+  ["/prayer-times/12345/yearly", "yearly"],
+  ["/prayer-times/12345/daily?startDate=2027-01-01&endDate=2027-02-01", "range"],
+  ["/prayer-times/12345/range", "range"],
+  ["/prayer-times/12345/private-value", "unknown"],
+  ["/prayer-times/12345/%ZZ", "unknown"],
+  ["/v2/districts/12345/prayer-times/today", "daily"],
+  ["/v2/districts/12345/prayer-times/week", "weekly"],
+  ["/v2/districts/12345/prayer-times/month", "monthly"],
+  ["/v2/districts/12345/prayer-times/year", "yearly"],
+  ["/v2/districts/12345/prayer-times?from=2027-01-01&to=2027-02-01", "range"],
+  ["/v2/times?lat=37.54321&lon=44.23456", "daily"],
+  ["/v2/times?period=yearly", "yearly"],
+  ["/v2/times?period=weekly&from=2027-01-01&to=2027-02-01", "range"],
+  ["/v2/times?period=private-value", "unknown"],
+  ["/v2/times?period=daily&period=weekly", "unknown"],
+  ["/v2/times?from=2027-01-01", "unknown"],
+  ["/v2/times/next", undefined],
+  ["/v2/countries?period=daily", undefined],
+])("logs only a normalized period before routing: %s", async (path, expected) => {
+  const early = express();
+  early.use(requestLoggingMiddleware, (req, res) => res.set("X-Cache", "HIT").end());
+  await request(early).get("/api" + path).expect(200);
+  const data = logger.info.mock.calls[0][1];
+  expect(data.prayerPeriod).toBe(expected);
+  expect(JSON.stringify(data)).not.toMatch(/\/12345|37\.54321|44\.23456|private-value|2027-0[12]-01(?!T)/);
+  const doc = new Log({ ...data, level: "info", message: "Request Logged" });
+  await doc.validate();
+  expect(doc.prayerPeriod).toBe(expected);
 });

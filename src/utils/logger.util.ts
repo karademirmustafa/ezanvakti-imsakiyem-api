@@ -4,6 +4,7 @@ import { Request, Response } from "express";
 import { randomUUID } from "node:crypto";
 import { STATUS_CODES } from "node:http";
 import { V2Error } from "../errors/v2.error";
+import { PrayerTimePeriods, PrayerTimeScopes } from "../constants/enums";
 
 const apiRoutes = Object.keys(require("../../src/docs/openapi.json").paths)
   .concat("/api/prayer-times/{districtId}")
@@ -19,6 +20,46 @@ function routeTemplate(req: Request): string {
   }
   const route = req.route?.path;
   return typeof route === "string" && route !== "*" ? route : "unmatched";
+}
+
+const periods = new Set<string>(Object.values(PrayerTimePeriods));
+const scopePeriods = new Map<string, PrayerTimePeriods>([
+  [PrayerTimeScopes.TODAY, PrayerTimePeriods.DAILY],
+  [PrayerTimeScopes.WEEK, PrayerTimePeriods.WEEKLY],
+  [PrayerTimeScopes.MONTH, PrayerTimePeriods.MONTHLY],
+  [PrayerTimeScopes.YEAR, PrayerTimePeriods.YEARLY],
+]);
+
+function lastSegment(req: Request): string {
+  const path = req.originalUrl.split("?", 1)[0].replace(/\/$/, "");
+  try {
+    return decodeURIComponent(path.slice(path.lastIndexOf("/") + 1));
+  } catch {
+    return "";
+  }
+}
+
+function prayerPeriod(req: Request, route: string) {
+  const query = req.query || {};
+  switch (route) {
+    case "/api/prayer-times/{districtId}":
+    case "/api/prayer-times/{districtId}/{period}": {
+      if (query.startDate && query.endDate) return PrayerTimePeriods.RANGE;
+      if (route.endsWith("{districtId}")) return PrayerTimePeriods.MONTHLY;
+      const period = lastSegment(req);
+      return periods.has(period) ? period : "unknown";
+    }
+    case "/api/v2/districts/{districtId}/prayer-times/{scope}":
+      return scopePeriods.get(lastSegment(req).toLowerCase()) ?? "unknown";
+    case "/api/v2/districts/{districtId}/prayer-times":
+      return PrayerTimePeriods.RANGE;
+    case "/api/v2/times": {
+      if (query.from || query.to) return query.from && query.to ? PrayerTimePeriods.RANGE : "unknown";
+      const period = query.period ?? PrayerTimePeriods.DAILY;
+      return typeof period === "string" && periods.has(period) && period !== PrayerTimePeriods.RANGE
+        ? period : "unknown";
+    }
+  }
 }
 
 const logger = winston.createLogger({
@@ -62,12 +103,14 @@ const getLogData = (req: Request, res: Response, responseCode: number) => {
   const failed = responseCode >= 400;
   const error = res.locals.requestError;
   const errorName = error instanceof V2Error ? error.code : error?.name;
+  const url = routeTemplate(req);
   return {
     timestamp: new Date().toISOString(),
     logVersion: 2,
     requestId,
     method: req.method,
-    url: routeTemplate(req),
+    url,
+    prayerPeriod: prayerPeriod(req, url),
     responseCode,
     responseTime,
     cacheStatus: res.get("X-Cache") || "BYPASS",
