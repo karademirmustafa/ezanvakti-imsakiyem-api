@@ -1,0 +1,31 @@
+# İmsakiyem | Ezan Vakti API
+
+> Free, keyless JSON API for Diyanet-based prayer times and district lookup. Türkçe, English and Arabic. Base: https://ezanvakti.imsakiyem.com
+
+Start with GET /api/v2/locations/search?q=yuksekova&country=2, then GET /api/v2/times?district=9509. Use data.times and meta.timezone. Use district OR lat + lon, never both. Do not send private coordinates without consent.
+
+## Integration
+
+- [Integration skill](https://ezanvakti.imsakiyem.com/skills/imsakiyem-api/SKILL.md): Workflow, example code, time zones, caching and errors.
+- [Full text](https://ezanvakti.imsakiyem.com/llms-full.txt): Skill and bilingual documentation as Markdown.
+- [Public actions schema](https://ezanvakti.imsakiyem.com/openapi/actions.json): Four read-only operations, no authentication.
+- [Complete OpenAPI](https://ezanvakti.imsakiyem.com/api-docs/json): Full v1 and v2 contract.
+
+## Offline JSON
+
+- [Two-row fixture](https://ezanvakti.imsakiyem.com/samples/prayer-times.2027.json): Match data[].district_id and the first ten date characters. Read data[].times. Never upload local files.
+- [Çevrimdışı veri](https://ezanvakti.imsakiyem.com/open-data/prayer-times/README.md): Türkiye ve KKTC yıllık JSON dosyaları ve kullanım örnekleri.
+
+## Examples
+
+- [District search](https://ezanvakti.imsakiyem.com/api/v2/locations/search?q=yuksekova&country=2): Pick a district_id by label.
+- [Daily prayer times](https://ezanvakti.imsakiyem.com/api/v2/times?district=9509&date=2027-01-01&lang=tr): Yüksekova on a fixed local date.
+- [Time range](https://ezanvakti.imsakiyem.com/api/v2/times?district=100008&from=2027-02-08&to=2027-02-09): Gölbaşı with Ankara as its source.
+
+## Optional
+
+- [Türkçe](https://ezanvakti.imsakiyem.com/): API ve mobil SDK örnekleri.
+- [English](https://ezanvakti.imsakiyem.com/README.en.md): SDKs, access and usage limits.
+- [Android and iOS](https://developer.imsakiyem.com/sdk): Keyless mobile setup.
+- [Open data](https://ezanvakti.imsakiyem.com/open-data/prayer-times/README.en.md): Türkiye and Northern Cyprus downloads.
+- [Privacy](https://ezanvakti.imsakiyem.com/privacy/en): How API requests are handled.

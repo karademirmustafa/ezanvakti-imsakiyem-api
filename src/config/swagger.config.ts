@@ -9,6 +9,7 @@ export const swaggerSpec = {
       },
       description: [
         "Diyanet İşleri Başkanlığı kaynaklı namaz vakitleri ve konumlar. / Prayer times and locations from Türkiye’s Presidency of Religious Affairs.",
+        "[Entegrasyon / Integration](https://ezanvakti.imsakiyem.com/skills/imsakiyem-api/SKILL.md) · [llms.txt](https://ezanvakti.imsakiyem.com/llms.txt) · [GPT Actions](https://ezanvakti.imsakiyem.com/openapi/actions.json) · [Örnek JSON / Offline sample](https://ezanvakti.imsakiyem.com/samples/prayer-times.2027.json)",
         "**Mobil SDK’lar / Mobile SDKs**",
         "- Android (Kotlin): [Kurulum / Setup](https://developer.imsakiyem.com/sdk#android) · [GitHub](https://github.com/karademirmustafa/imsakiyem-android)\n" +
         "- iOS (Swift): [Kurulum / Setup](https://developer.imsakiyem.com/sdk#ios) · [GitHub](https://github.com/karademirmustafa/imsakiyem-ios)",

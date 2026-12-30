@@ -26,6 +26,7 @@ import { sanitizeInput } from "./utils/sanitize.util";
 import { LogWorker } from "./workers/log.worker";
 
 import { renderMarkdown } from "./utils/markdown.util";
+import { registerResources } from "./docs/resources";
 import path from "path";
 
 const server = new InversifyExpressServer(container);
@@ -46,6 +47,7 @@ server.setConfig((app) => {
   app.use(extendResponse());
   app.use(sanitizeInput);
   app.use(rateLimiter);
+  registerResources(app);
 
   app.get("/api-docs/json", (req, res) => {
     res.setHeader("Content-Type", "application/json");

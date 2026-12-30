@@ -20,6 +20,9 @@ WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json LICENSE README*.md PRIVACY*.md ./
+COPY llms.txt ./
+COPY skills/imsakiyem-api/SKILL.md ./skills/imsakiyem-api/
+COPY samples/prayer-times.2027.json ./samples/
 COPY tools/refresh-cache.cjs ./tools/
 COPY src/docs ./src/docs
 COPY open-data/prayer-times/README*.md ./open-data/prayer-times/

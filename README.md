@@ -1,6 +1,8 @@
-# **Ezan Vakti İmsakiyem API Dokümantasyonu** 
+# İmsakiyem Namaz Vakitleri API
 ---
-*v1.1.0 | Belge güncellemesi: 27 Aralık 2026*
+*v1.1.0 | Belge güncellemesi: 31 Aralık 2026*
+
+İlçe adı veya koordinatla Diyanet kaynaklı günlük, haftalık, aylık ve yıllık namaz vakitlerini alın. API ücretsizdir ve anahtar gerektirmez. Çevrimdışı kullanım için [Türkiye ve KKTC yıllık JSON dosyaları](open-data/prayer-times/README.md) da mevcuttur.
 
 [Gizlilik politikası](https://ezanvakti.imsakiyem.com/privacy) · [Privacy policy](https://ezanvakti.imsakiyem.com/privacy/en)
 
@@ -10,13 +12,29 @@
 
 **Language / Dil:** [🇹🇷 Türkçe](README.md) | [🇬🇧 English](README.en.md)
 ---
-Ezan Vakti İmsakiyem API, T.C. Diyanet İşleri Başkanlığı tarafından yayınlanan dünya genelindeki ülkelerin ezan vakitlerini günlük,haftalık, aylık ve yıllık olarak sunan **ücretsiz** API hizmetidir.
 
-**Ana Özellikler:**  
-✅ Ülke/Şehir/İlçe hiyerarşik veri erişimi  
-✅ Namaz vakitleri için dinamik zaman aralığı seçeneği  
+## Kod asistanıyla hızlı başlangıç
 
----
+[SKILL.md](https://ezanvakti.imsakiyem.com/skills/imsakiyem-api/SKILL.md) · [llms.txt](https://ezanvakti.imsakiyem.com/llms.txt) · [Tam metin](https://ezanvakti.imsakiyem.com/llms-full.txt) · [Örnek JSON](https://ezanvakti.imsakiyem.com/samples/prayer-times.2027.json)
+
+**Doğrudan API:** ChatGPT, Claude veya Gemini’ye şu isteği verin. Bağlantı okuyamıyorsa SKILL.md dosyasını sohbete ekleyin.
+
+> https://ezanvakti.imsakiyem.com/llms.txt rehberini kullan. Mevcut uygulamamda ilçe araması ve günlük namaz vakitlerini ekle. Yüksekova için 1 Ocak 2027’yi test et. Anahtar isteme. Vakitleri ilçenin yerel saatinde göster, eksik saatleri ve 429 yanıtını işle.
+
+**Yerel JSON:** İndirdiğiniz yıllık dosyayla veya iki kayıtlık örnekle, dosyaya erişebilen bir kod asistanında:
+
+> Ağ isteği göndermeden yerel prayer-times.2027.json dosyasını oku. data dizisinde district_id değeri "9509" ve tarihi 2027-01-01 olan kaydı bul. times alanındaki altı vakti göster. Tarihi UTC’ye dönüştürme. Dosya büyükse akış halinde işle. İmsak 05:44 olmalı.
+
+**Proje kurulumu:** [SKILL.md](https://ezanvakti.imsakiyem.com/skills/imsakiyem-api/SKILL.md) dosyasını kullandığınız aracın aşağıdaki proje yoluna yerleştirin. Asistanı yeniden açın.
+
+| Araç | Proje yolu |
+| --- | --- |
+| Codex ve Gemini CLI | `.agents/skills/imsakiyem-api/SKILL.md` |
+| Claude Code | `.claude/skills/imsakiyem-api/SKILL.md` |
+
+**Özel GPT:** Actions bölümünde [dört okuma işlemi içeren şemayı](https://ezanvakti.imsakiyem.com/openapi/actions.json) URL’den içe aktarın. Kimlik doğrulama: None. [Gizlilik politikası](https://ezanvakti.imsakiyem.com/privacy). Çevrimdışı dosya için Actions gerekmez.
+
+**Kendi sunucunuz:** Aynı bilgisayarda çalışan API için taban adresi `http://127.0.0.1:3000` olarak yapılandırabilirsiniz. Telefonda bu adres telefonu gösterir. Yerel ağda yalnızca sizin sağladığınız erişilebilir sunucu adresini kullanın.
 
 ## Mobil SDK’lar ve geliştirici portalı
 
@@ -101,6 +119,8 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9220/yearly" \
 ---
 
 ## **📋 Güncellemeler**
+
+**31 Aralık 2026:** Canlı API ve yerel JSON ile entegrasyon rehberi, iki kayıtlık örnek dosya, Türkçe ve İngilizce komutlar ve anahtarsız işlem şeması eklendi. Mevcut API adresleri ve kotalar değişmedi.
 
 **17 Aralık 2026:** 2027 Türkiye ve KKTC açık verisi, koordinat ve ilçe bazlı v2 sorguları, çok dilli yanıtlar ve merkez eşleştirmeleri eklendi. v1 adresleri geçerlidir.
 
@@ -216,7 +236,8 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9147/monthly?start
 ```
 
 ---
-**Not:** monthly ve yearly bulunduğu zaman aralığında ki ayı ve yılı alır.(Örn: 16 Mart aylık veri almak istendiğinde, 1-31 Mart arasını verir)
+**Not:** `/api/v2/times` için `monthly` ve `yearly`, `date` ile seçilen takvim ayını veya yılını getirir. Örneğin `date=2027-03-16&period=monthly` mart ayının tamamını kapsar.
+
 ## İsteğe bağlı uygulama kotası
 
 [Kota başvurusu](https://developer.imsakiyem.com/) ücretsizdir. Onaydan sonra takip kodunuzla token'ı **bir kez**, başvurudan itibaren 90 gün içinde alın. Teslim alınan token iptal edilene kadar geçerlidir. İptal için yalnızca token kimliğini iletin.
@@ -277,8 +298,7 @@ Hata, öneri, istek ve şikayet ne varsa alttaki iletişim kanallarından ileteb
 
 ---
 
-**Not:** Tüm tarihler ISO 8601 (`YYYY-MM-DD`) formatında olmalıdır. Bölge verileri hiyerarşik erişim gerektirir:
-- **Ülke → Şehir → İlçe → Namaz Vakitleri**
+**Not:** İlçe kimliğini biliyorsanız doğrudan vakit sorgulayın. `/api/v2/times` yanıtında `data.times[0].imsak`, yıllık JSON dosyasındaki ilgili kayıtta ise `row.times.imsak` okunur. Tarih sorgularında `YYYY-MM-DD` kullanın.
 
 
 

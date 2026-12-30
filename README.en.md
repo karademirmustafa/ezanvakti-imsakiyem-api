@@ -1,6 +1,8 @@
-# **Prayer Times İmsakiyem API Documentation**
+# İmsakiyem Prayer Times API
 ---
-*v1.1.0 | Documentation updated: December 27, 2026*
+*v1.1.0 | Documentation updated: December 31, 2026*
+
+Find daily, weekly, monthly and yearly Diyanet prayer times by district or coordinates. The API is free and requires no key. [Annual JSON exports for Türkiye and Northern Cyprus](open-data/prayer-times/README.en.md) are available for offline use.
 
 [Privacy policy](https://ezanvakti.imsakiyem.com/privacy/en) · [Gizlilik politikası](https://ezanvakti.imsakiyem.com/privacy)
 
@@ -10,13 +12,29 @@
 
 **Language / Dil:** [🇹🇷 Türkçe](README.md) | [🇬🇧 English](README.en.md)
 ---
-Prayer Times İmsakiyem API is a **free** API service that provides daily, weekly, monthly, and yearly prayer times for countries worldwide, published by the Presidency of Religious Affairs of Türkiye.
 
-**Key Features:**  
-✅ Hierarchical Country/City/District data access  
-✅ Dynamic time range options for prayer times  
+## Quick start with a coding assistant
 
----
+[SKILL.md](https://ezanvakti.imsakiyem.com/skills/imsakiyem-api/SKILL.md) · [llms.txt](https://ezanvakti.imsakiyem.com/llms.txt) · [Full text](https://ezanvakti.imsakiyem.com/llms-full.txt) · [Sample JSON](https://ezanvakti.imsakiyem.com/samples/prayer-times.2027.json)
+
+**Public API:** Use this prompt with ChatGPT, Claude or Gemini. Attach SKILL.md if the assistant cannot read links.
+
+> Use https://ezanvakti.imsakiyem.com/llms.txt to add district search and daily prayer times to my existing app without an API key. Test Yüksekova on 2027-01-01. Show local times for the district and handle missing values and HTTP 429.
+
+**Offline JSON:** With a coding assistant that can access the downloaded annual file or the two-row sample:
+
+> Read the local prayer-times.2027.json without network access. In the data array, find district_id "9509" on 2027-01-01 and display all six fields in times. Keep the local date as written. Stream large files. Expect imsak to be 05:44.
+
+**Project installation:** Place [SKILL.md](https://ezanvakti.imsakiyem.com/skills/imsakiyem-api/SKILL.md) in the project location for your tool, then restart the assistant.
+
+| Tool | Project path |
+| --- | --- |
+| Codex and Gemini CLI | `.agents/skills/imsakiyem-api/SKILL.md` |
+| Claude Code | `.claude/skills/imsakiyem-api/SKILL.md` |
+
+**Custom GPT:** In Actions, import the [four read-only operations](https://ezanvakti.imsakiyem.com/openapi/actions.json) by URL. Authentication: None. [Privacy policy](https://ezanvakti.imsakiyem.com/privacy/en). Offline file access does not require Actions.
+
+**Self-hosting:** Set the base URL to `http://127.0.0.1:3000` if the API runs on the same machine. On a phone this points to the phone. For a LAN deployment, use your own reachable host.
 
 ## Mobile SDKs and developer portal
 
@@ -84,6 +102,8 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9220/yearly" \
 ---
 
 ## **📋 Updates**
+
+**December 31, 2026:** Added a public API and offline JSON integration guide, a two-row fixture, Turkish and English prompts, and a keyless actions schema. Existing API routes and quotas are unchanged.
 
 **December 17, 2026:** Added 2027 Türkiye and Northern Cyprus data, v2 coordinate and district lookup, localized responses and city-center mappings. Existing v1 routes remain available.
 
@@ -199,7 +219,8 @@ curl -X GET "https://ezanvakti.imsakiyem.com/api/prayer-times/9147/monthly?start
 ```
 
 ---
-**Note:** monthly and yearly return the month and year within the specified time range. (e.g., requesting monthly data for March 16 will return data for March 1-31)
+**Note:** On `/api/v2/times`, `monthly` and `yearly` select the calendar month or year containing `date`. For example, `date=2027-03-16&period=monthly` covers all of March.
+
 
 ## Optional application quota
 
@@ -260,8 +281,7 @@ You can contact us through the following channels for errors, suggestions, reque
 
 ---
 
-**Note:** All dates must be in ISO 8601 (`YYYY-MM-DD`) format. Regional data requires hierarchical access:
-- **Country → State → District → Prayer Times**
+**Note:** With a known district ID, fetch prayer times directly. Read `data.times[0].imsak` from `/api/v2/times` and `row.times.imsak` from the matching annual JSON record. Use `YYYY-MM-DD` in requests.
 
 
 

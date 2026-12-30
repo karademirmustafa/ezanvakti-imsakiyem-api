@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { marked } from "marked";
+import { origin, pages } from "../docs/pages";
 
 export const renderMarkdown = (filePath: string, lang: string = "tr"): string => {
   try {
@@ -23,11 +24,19 @@ export const renderMarkdown = (filePath: string, lang: string = "tr"): string =>
 
     const fileContent = fs.readFileSync(filePath, "utf8");
     const htmlContent = marked.parse(fileContent);
-    const title = path.basename(filePath).startsWith("PRIVACY.")
-      ? (lang === "tr" ? "Gizlilik Politikası" : "Privacy Policy")
+    const page = path.basename(filePath).startsWith("PRIVACY.")
+      ? pages.privacy
       : path.basename(path.dirname(filePath)) === "prayer-times"
-        ? (lang === "tr" ? "Açık veri" : "Open data")
-        : (lang === "tr" ? "Dokümantasyon" : "Documentation");
+        ? pages.data
+        : pages.api;
+    const [url, title, description] = lang === "en" ? page.en : page.tr;
+    const canonical = origin + url;
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": page === pages.api ? "WebAPI" : page === pages.data ? "Dataset" : "WebPage",
+      name: title, url: canonical, description, inLanguage: lang,
+      ...(page === pages.api && { documentation: origin + "/api-docs/", isAccessibleForFree: true }),
+    };
 
     return `
       <!DOCTYPE html>
@@ -35,7 +44,20 @@ export const renderMarkdown = (filePath: string, lang: string = "tr"): string =>
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>İmsakiyem API | ${title}</title>
+        <title>${title}</title>
+        <meta name="description" content="${description}">
+        <link rel="canonical" href="${canonical}">
+        <link rel="alternate" hreflang="tr" href="${origin}${page.tr[0]}">
+        <link rel="alternate" hreflang="en" href="${origin}${page.en[0]}">
+        <link rel="alternate" hreflang="x-default" href="${origin}${page.tr[0]}">
+        <link rel="alternate" type="text/plain" href="${origin}/llms.txt" title="API reference">
+        <meta property="og:title" content="${title}">
+        <meta property="og:description" content="${description}">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="${canonical}">
+        <meta property="og:site_name" content="İmsakiyem">
+        <meta name="twitter:card" content="summary">
+        <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>
         <style>
           body {
             font-family: system-ui, sans-serif;
@@ -55,6 +77,11 @@ export const renderMarkdown = (filePath: string, lang: string = "tr"): string =>
           }
           a:hover {
             text-decoration: underline;
+          }
+          blockquote {
+            border-left: 3px solid #006b61;
+            margin: 1rem 0;
+            padding-left: 1rem;
           }
           table {
             display: block;
@@ -77,7 +104,7 @@ export const renderMarkdown = (filePath: string, lang: string = "tr"): string =>
         </style>
       </head>
       <body>
-        ${htmlContent}
+        <main>${htmlContent}</main>
       </body>
     </html>
     `;

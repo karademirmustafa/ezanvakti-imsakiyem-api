@@ -1,6 +1,6 @@
 # **Türkiye ve KKTC Namaz Vakitleri Açık Veri Seti**
 ---
-*v1.1.0 | Belge güncellemesi: 17 Aralık 2026*
+*v1.1.0 | Belge güncellemesi: 31 Aralık 2026*
 
 **2027 namaz vakitleri (Türkiye ve KKTC):** 373.395 kaydın `updated_at` alanına göre veritabanındaki son güncelleme **25 Ekim 2026 saat 20:39:28**. JSON dosyası **17 Aralık 2026 saat 18:55:47** tarihinde oluşturuldu. Saatler Türkiye saatidir (UTC+3). Bunlar Diyanet'in yayım tarihini değil, kendi kayıt ve dışa aktarım tarihlerimizi gösterir.
 
@@ -15,7 +15,9 @@ Türkiye'de 134 ilçenin vakitleri bağlı oldukları merkezle aynıdır. Örne�
 
 SHA-256: `a3a127154916fa2c86dc4264d29e3ab2f2b8beb65f3b5a1f3f2e36235ee16f02`
 
-SHA-256: `a3a127154916fa2c86dc4264d29e3ab2f2b8beb65f3b5a1f3f2e36235ee16f02`
+**Çevrimdışı başlangıç:** Yıllık dosyayı indirmeden önce [iki kayıtlık örneği](https://ezanvakti.imsakiyem.com/samples/prayer-times.2027.json) deneyin. [Entegrasyon rehberiyle](https://ezanvakti.imsakiyem.com/skills/imsakiyem-api/SKILL.md) birlikte şu isteği kullanabilirsiniz:
+
+> Yalnızca yerel dosyayı kullan. data dizisini district_id ve date alanının ilk 10 karakterine göre indeksle. 9509 için 2027-01-01 gününün times alanını getir. Dosyayı gönderme veya API çağrısı yapma.
 
 ## 📁 Dosya Yapısı
 
@@ -265,5 +267,4 @@ Diğer ülkelerin namaz vakitleri verilerine ihtiyacınız varsa, yukarıdaki il
 
 ---
 
-**Not:** Tüm tarihler ISO 8601 (`YYYY-MM-DD`) formatında olmalıdır. Bölge verileri hiyerarşik erişim gerektirir:
-- **Ülke → Şehir → İlçe → Namaz Vakitleri**
+**Not:** Dosyada `data[].times`, API’de `data.times[]` kullanılır. Örnekler dosyaları belleğe yükler. Büyük dosyalarda JSON dizisini akış halinde okuyup ilçe ve yerel tarihe göre bir kez indeksleyin.

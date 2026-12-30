@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "year": 2027,
+    "country": "TR",
+    "sample": true,
+    "total_districts": 2,
+    "total_records": 2
+  },
+  "data": [
+    {
+      "district_id": "9509",
+      "date": "2027-01-01T00:00:00.000Z",
+      "hijri_date": {
+        "day": 23,
+        "month": 7,
+        "month_name": "Recep",
+        "month_name_en": "Rajab",
+        "year": 1448,
+        "full_date": "23 Recep 1448"
+      },
+      "times": {
+        "imsak": "05:44",
+        "gunes": "07:11",
+        "ogle": "12:11",
+        "ikindi": "14:41",
+        "aksam": "17:02",
+        "yatsi": "18:23"
+      },
+      "meta": {
+        "source": "Diyanet İşleri Başkanlığı"
+      }
+    },
+    {
+      "district_id": "100008",
+      "date": "2027-01-01T00:00:00.000Z",
+      "hijri_date": {
+        "day": 23,
+        "month": 7,
+        "month_name": "Recep",
+        "month_name_en": "Rajab",
+        "year": 1448,
+        "full_date": "23 Recep 1448"
+      },
+      "times": {
+        "imsak": "06:33",
+        "gunes": "08:03",
+        "ogle": "12:57",
+        "ikindi": "15:20",
+        "aksam": "17:40",
+        "yatsi": "19:05"
+      },
+      "meta": {
+        "source": "Diyanet İşleri Başkanlığı",
+        "copied_from": "9206"
+      }
+    }
+  ]
+}

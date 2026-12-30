@@ -1,6 +1,6 @@
 # **Türkiye and KKTC Prayer Times Open Data Set**
 ---
-*v1.1.0 | Documentation updated: December 17, 2026*
+*v1.1.0 | Documentation updated: December 31, 2026*
 
 **2027 prayer times (Türkiye and Northern Cyprus):** last database update on October 25, 2026 at 20:39:28 (UTC+3), based on `updated_at` across all 373,395 records. JSON exported on December 17, 2026 at 18:55:47 (UTC+3). These dates describe our database and export, not the date of publication by Diyanet.
 
@@ -15,7 +15,9 @@ For 134 Turkish districts, the timetable is shared with a city center. For examp
 
 SHA-256: `a3a127154916fa2c86dc4264d29e3ab2f2b8beb65f3b5a1f3f2e36235ee16f02`
 
-SHA-256: `a3a127154916fa2c86dc4264d29e3ab2f2b8beb65f3b5a1f3f2e36235ee16f02`
+**Offline quick start:** Try the [two-row sample](https://ezanvakti.imsakiyem.com/samples/prayer-times.2027.json) before downloading the annual file. Use the [integration skill](https://ezanvakti.imsakiyem.com/skills/imsakiyem-api/SKILL.md) with this prompt:
+
+> Use only the local file. Index the data array by district_id and the first ten characters of date. Return times for 9509 on 2027-01-01. Do not send the file or call an API.
 
 ## 📁 File Structure
 
@@ -264,6 +266,5 @@ If you need prayer times data for other countries, please contact us through the
 
 ---
 
-**Note:** All dates must be in ISO 8601 (`YYYY-MM-DD`) format. Regional data requires hierarchical access:
-- **Country → State → District → Prayer Times**
+**Note:** The export uses `data[].times`, not the API’s `data.times[]`. The examples load files into memory. For large datasets, stream the JSON array and index it once by district and local date.
 
